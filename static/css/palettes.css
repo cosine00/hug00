@@ -246,19 +246,17 @@ img[src$="#border"] { border-color: var(--border); box-shadow: 5px 5px 12px var(
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
 
-/* The sidebar poem doubles as an intentionally quiet font switch. */
+/* The sidebar poem doubles as an intentionally quiet font switch.
+   悬停只换来一个字色，跟站名那条链接一样 —— 没有底色、没有描边、不位移，
+   免得整块文本看起来像一颗按钮，把左栏那份安静压掉了。 */
 .masthead .tagline {
   padding: .3rem .45rem;
-  border-radius: 6px;
   cursor: pointer;
-  transition: color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  transition: color .2s ease;
 }
 .masthead .tagline:hover,
 .masthead .tagline:focus-visible {
   color: var(--accent-hover);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent);
-  transform: translateY(-1px);
 }
 .masthead .tagline:focus-visible { outline: 1px dashed var(--accent); outline-offset: 4px; }
 
