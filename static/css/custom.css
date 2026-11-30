@@ -929,3 +929,33 @@
 .view-image {
   z-index: 9500 !important;
 }
+
+/* 首页开场那段话末尾的闪烁光标：照 immmmm.com（LoveIt 主题里的 .logo__cursor）复刻。
+   原站是 18px 的字配 2px × 1.125rem 的竖条、左距 5px、1s 一轮「透→实→透」；
+   这里正文字号 16px，宽度和间距照原值，高度用 em 跟字身对齐。
+   挂在段落的 ::after 上，正文 markdown 一个字都不用动，以后换开场白也照样生效。 */
+body.home article.main > p:first-of-type::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.97em;
+  margin-left: 5px;
+  border-radius: 1px;
+  background: #fe5186;
+  vertical-align: -0.15em;
+  animation: hux-cursor-blink 1s infinite;
+}
+
+@keyframes hux-cursor-blink {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 关了动效偏好的人不该被一根闪不停的竖条绊住，给个常亮 */
+@media (prefers-reduced-motion: reduce) {
+  body.home article.main > p:first-of-type::after {
+    animation: none;
+    opacity: 1;
+  }
+}

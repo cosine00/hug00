@@ -205,7 +205,7 @@ const allCSS = `
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-rows: 2px;
     align-items: start;
-    column-gap: 26px;
+    column-gap: 20px;
     row-gap: 0;
     margin: 0;
     padding: 0;
@@ -747,7 +747,9 @@ function layoutBbWall() {
     .trim().split(/\s+/).filter(Boolean).length || 1;
   const maxSpan = Math.min(3, columns);
   const ROW = 2;
-  const GAP = 26; // 竖向缝，跟 column-gap 对齐；悬停时向下长出的 22px 住在里面
+  // 竖向缝，跟 column-gap 对齐。悬停时卡片向下长出的工具栏（34px）会盖住下面一截，
+  // 26px 那会儿也压 8px，收到 20px 后多压 6px —— 换来的是一整面墙明显收紧。
+  const GAP = 20;
 
   // 一、每种跨度的宽度都量一遍：宽度一变正文就重折行，高度只能真摆上去量。
   //    按 hAt[i][span] 存下来，退栏时直接取那一档，不靠事后估算。
@@ -780,12 +782,14 @@ function layoutBbWall() {
     return { c, top, hole, maxGap };
   }
 
-  function planFor(entry, tail) {
+  function planFor(entry) {
     const li = entry.li;
     const pin = li.classList.contains('bb-li-pin');
+    // 收尾那两张不再强制整行：原来那样是为了把最后一行铺平，但打乱顺序之后
+    // 它常被塞在中间，横跨两列会把旁边一列挖出上百像素的洞。统一按长度定跨度。
     const desired = pin
       ? Math.min(2, columns)
-      : tail ? columns : Math.min(bbCardSpan(li, columns), columns);
+      : Math.min(bbCardSpan(li, columns), columns);
     const narrowH = hAt[entry.i][1] || 0;
     const maxCol = Math.max.apply(null, colH);
     let best = null;
@@ -798,11 +802,16 @@ function layoutBbWall() {
       // 跨栏要等它跨的那几列都对齐，最矮那列会空出一截。空出太多就不值当，
       // 除非跨栏确实省下更多高度。收尾那两张另算：它们后面没有卡了，
       // 让宽卡把最后一行铺平，比留一格空格好看。
-      const cap = tail ? 9999 : 34;
+      // 洞的上限压到 16px：阈值再宽，随机顺序下迟早会有一张宽卡挑到
+      // 「旁边那列矮一大截」的位置，整面墙就破一块。宁可让这张退回一栏。
+      const cap = 16;
       for (let c = 0; c + span <= columns; c++) {
         const slot = slotAt(c, span);
         if (span > 1 && slot.maxGap > Math.min(cap, (narrowH - h) * 0.6)) continue;
-        const score = Math.max(maxCol, slot.top + h) + slot.hole * 0.5;
+        // top 那 0.01 的权重是拿来拆平局的：maxCol 比所有候选都高时，
+        // 分数会统统等于 maxCol，严格小于一直为假，于是永远选第一列 ——
+        // 第一列被塞满、中间那列空出一大截，就是打乱顺序后最难看的那种洞。
+        const score = Math.max(maxCol, slot.top + h) + slot.hole * 0.5 + slot.top * 0.01;
         if (!best || score < best.score) best = { span, slot, h, score };
       }
     }
@@ -834,9 +843,9 @@ function layoutBbWall() {
     for (let k = 0; k < p.span; k++) colH[p.slot.c + k] = top + p.h + GAP;
   }
 
-  // 三、按时间顺序一张张放。攒不成跨栏就老实占一栏 —— 顺序不动，
-  // 版面也不会因为「等宽卡对齐」在中间掏出一个洞。
-  items.forEach((li, i) => commit({ li, i }, planFor({ li, i }, i >= items.length - 2)));
+  // 三、按 DOM 顺序一张张放（首页那份顺序已经洗过牌，首条永远是置顶）。
+  //     攒不成跨栏就老实占一栏 —— 顺序不动，版面也不会因为「等宽卡对齐」在中间掏出一个洞。
+  items.forEach((li, i) => commit({ li, i }, planFor({ li, i })));
 
   // 四、贴着视口右边的卡片，悬停缩略图只能往左翻，否则撑出横向滚动条
   const vw = document.documentElement.clientWidth;
@@ -969,6 +978,22 @@ function tunePinnedPopup() {
   };
   if (host.updateComplete && host.updateComplete.then) host.updateComplete.then(apply);
   [60, 400, 1200].forEach(ms => setTimeout(apply, ms));
+}
+
+/* 首屏这一屏每次刷新都重新洗牌：置顶那条钉死第一位，其余走 Fisher-Yates。
+   只打乱前 pageSize 张 —— 也就是首页真正显示的这一段。
+   要是把全部几百条一起打乱，再 slice(0, limit) 就等于「随机抽 50 条」，
+   首页会冒出几个月前的哔哔，那不是打乱顺序，是换了一批内容。
+   洗牌区间是 [start, end)：有置顶时从下标 1 起，置顶本身不参与。 */
+function shuffleHomeWindow(list, size) {
+  const start = list.length && list[0].isPinned ? 1 : 0;
+  const end = Math.min(size, list.length);
+  for (let i = end - 1; i > start; i--) {
+    const j = start + Math.floor(Math.random() * (i - start + 1));
+    const tmp = list[i];
+    list[i] = list[j];
+    list[j] = tmp;
+  }
 }
 
 function renderMemosPaged(memos, page) {
@@ -1203,6 +1228,8 @@ function bootBbHome() {
       // --- 置顶逻辑结束 ---
 
       allMemos = data; 
+      // 首屏顺序每次刷新都不一样：置顶不动，其余真随机
+      shuffleHomeWindow(allMemos, pageSize);
       renderMemosPaged(allMemos, 0); 
     });
   }
