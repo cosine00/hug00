@@ -959,3 +959,47 @@ body.home article.main > p:first-of-type::after {
     opacity: 1;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   页面滚动条：细圆棒 + 主题色
+   造型沿用 FlareMo 主页（drafts.hux.ink）那套 —— 轨道 10px，滑块靠 2px 透明边框
+   + background-clip:padding-box 收到中间 6px，圆角 999px，看着是一根细圆棒浮在边上，
+   而不是一条方块；轨道和拐角全透明，没有轨道底色、没有箭头。
+   颜色不用中性灰，改用本站的 --accent（32%，悬停 62%）：
+   跟站里的链接、标签、置顶标记是同一支色，滚动条才像页面的一部分，
+   而不是浏览器塞进来的一根灰条。
+   --accent 在四套主题里各自不同（paper 靛蓝 / night 浅绿 / sepia 雾蓝 / mist 砖红），
+   换色时滚动条自动跟着走，不用另开变量。
+   --------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--accent) 62%, transparent);
+}
+
+/* Firefox 只认标准属性，做不出内缩那种「浮」的效果，退一档：
+   细一号的滚动条 + 同色滑块。用 -moz-appearance 圈住这段，
+   Chrome / Edge / Safari 解析不到，免得它们的 scrollbar-color
+   反过来盖掉上面那套 webkit 画法。 */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent;
+  }
+}
+

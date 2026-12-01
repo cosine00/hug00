@@ -182,7 +182,12 @@ hr {
 /* Layout */
 
 body {
+  /* 1040 是整套版面的基准画布：左栏 260 + 主栏 780。
+     但宽度写死之后，窗口一旦窄于 1040（iPad 横屏 1024、半屏的笔记本窗口）
+     页面就顶出视口，右侧多出一条横向滚动条。所以给它一个「不超过窗口」的上限：
+     宽于 1040 时保持原样，窄于 1040 时整体等比收缩。 */
   width: 1040px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 30px 0;
 }
@@ -194,7 +199,9 @@ body {
 }
 
 .main {
-  width: 780px;
+  /* 260 + 780 = 1040，正好铺满上面那块画布；
+     写成「画布减去左栏」之后，画布被窗口压窄时主栏跟着收，不会再溢出。 */
+  width: calc(100% - 260px);
   padding: 32px 10px 20px 30px;
   margin-left: 260px;
   border-left: 2px solid black;
@@ -208,8 +215,12 @@ body {
   margin-bottom: 34px;
   padding: 0;
   text-align: right;
-  font-size: 46px;
-  line-height: 58px;
+  /* 46px 在窄屏会把「Counting Stars」顶成两行、并把正文压到首屏之外；
+     下面 480px 断点里那条 h1{28px} 因为特异度低，一直被这里盖掉。
+     改用 clamp 直接夹住：桌面仍是 46px（8.5vw 在 961px 以上都超过 46），
+     手机宽度下自动收到 30~34px。line-height 换成倍数，46px 时正好等值 58px。 */
+  font-size: clamp(30px, 8.5vw, 46px);
+  line-height: 1.26;
 }
 
 .masthead h1 a {

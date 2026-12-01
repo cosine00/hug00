@@ -417,6 +417,13 @@
 
   /* 单列页（/bb/）的内联展开：跟改版前一样 —— 点一下在原条目下方长出评论区，
      再点收起。一条占整行，宽度够，不需要浮层。 */
+  function closeInlineThreads(except) {
+    document.querySelectorAll('#bber .cm-inline-thread').forEach(function (node) {
+      if (node.hidden || node === except) return;
+      node.hidden = true;
+    });
+  }
+
   function toggleInline(item, id) {
     var wrap = ensureInlineThread(item, id);
 
@@ -424,6 +431,9 @@
       wrap.hidden = true;
       return;
     }
+
+    // 同一时间只开一条：点开新的就把别的收起来，免得页面上一串评论框
+    closeInlineThreads(wrap);
 
     mountThread(wrap, id);
     wrap.hidden = false;
@@ -567,6 +577,45 @@
     });
     observer.observe(root, { childList: true, subtree: true });
   }
+
+  // 点页面空白处收起就地展开的评论（首页和 /bb/ 现在都走 inline 模式）。
+  // 原来只有「再点一次评论按钮」这一个出口，展开后想在别处继续看哔哔，
+  // 得回头找准那颗小药丸再点一下，手机上尤其别扭。
+  // 收起只是把线程藏起来（DOM 留在原位），写了一半的草稿不会丢，再点开还在。
+  document.addEventListener('click', function (event) {
+    var open = [];
+    document.querySelectorAll('#bber .cm-inline-thread').forEach(function (node) {
+      if (!node.hidden) open.push(node);
+    });
+    if (!open.length) return;
+
+    // 点在任意一条评论区内部（输入框、回复、表情）都不算空白
+    var path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+    for (var i = 0; i < open.length; i += 1) {
+      if (path.indexOf(open[i]) > -1) return;
+    }
+
+    // 大图还开着时，那一下点击是给它关的
+    var lightbox = document.querySelector('.view-image');
+    if (lightbox && lightbox.getBoundingClientRect().width > 0) return;
+
+    open.forEach(function (node) { node.hidden = true; });
+  });
+
+  // Esc 收起就地展开的评论：跟浮层保持同一套操作习惯
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' && event.key !== 'Esc') return;
+
+    // 大图开着时这一下 Esc 先归它
+    var lightbox = document.querySelector('.view-image');
+    if (lightbox && lightbox.getBoundingClientRect().width > 0) return;
+
+    var closed = false;
+    document.querySelectorAll('#bber .cm-inline-thread').forEach(function (node) {
+      if (!node.hidden) { node.hidden = true; closed = true; }
+    });
+    if (closed) event.preventDefault();
+  });
 
   // 点页面空白处也收起浮层：遮罩只铺在正文栏里，左侧导航那边点不到，
   // 所以在文档上补一层。点面板内部、点另一条评论按钮（切线程）都不算。

@@ -190,7 +190,7 @@ class EmojiReaction extends s {
             </path>
           </svg>
         </div>
-        <div class="anim-scale-in reaction-available-popup" @click=${this._closePopup} style="display: ${this.showAvailable ? 'flex' : 'none'}; user-select: none; position: absolute; top: -3rem; font-size: 0.875rem; border-radius: 0.375rem; padding: 0 0.125rem;">
+        <div class="anim-scale-in reaction-available-popup" @click=${this._closePopup} style="display: ${this.showAvailable ? 'flex' : 'none'}; flex-wrap: wrap; width: max-content; max-width: calc(100vw - 1rem); right: 0; user-select: none; position: absolute; top: -3rem; font-size: 0.875rem; border-radius: 0.375rem; padding: 0 0.125rem;">
           <!-- reactions available -->
           ${this.availableReactions.map(item => x`
             <span @click=${this._react} data-name="${item.reaction_name}" class="reaction-available-emoji ${item.meReacted ? 'reaction-available-emoji-reacted' : ''}" style="cursor: pointer; margin: 0.25rem 0.25rem; padding: 0.25rem 0.35rem; border-radius: 0.375rem;">${item.emoji}</span>
@@ -335,6 +335,10 @@ class EmojiReaction extends s {
   _showAvailable(e) {
     e.preventDefault();
     e.stopPropagation();
+    // 同一时间只留一个面板：点开另一条的笑脸，别让两个面板并排开着
+    document.querySelectorAll('emoji-reaction').forEach(el => {
+      if (el !== this) el.showAvailable = false;
+    });
     this.showAvailable = !this.showAvailable;
   }
   _readLocalReactions(storageKey) {
@@ -354,5 +358,21 @@ class EmojiReaction extends s {
   }
 }
 customElements.define('emoji-reaction', EmojiReaction);
+
+/* 点页面空白处收起表情面板。
+   原来面板只有两个出口：再点一次笑脸，或者点面板自身。笑脸只有 22px 宽，
+   又贴在卡片右端，展开后想收起得精确点回去，很容易点到别处、以为关不掉。
+   这里补一层全局监听：点任何既不属于笑脸、也不属于面板的地方就收起。
+   emaction 用 lit + shadow DOM，点击是 composed 事件，document 上收得到，
+   composedPath() 里也能看到 host（就是 <emoji-reaction> 本身），判断很直接。
+   用捕获阶段：评论按钮、图片角标这些自己会 stopPropagation，冒泡阶段收不到。 */
+document.addEventListener('click', function (event) {
+  var path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+  document.querySelectorAll('emoji-reaction').forEach(function (el) {
+    if (!el.showAvailable) return;
+    if (path.indexOf(el) > -1) return; // 笑脸或面板内部，交给组件自己处理
+    el.showAvailable = false;
+  });
+}, true);
 
 export { EmojiReaction };
