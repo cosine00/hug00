@@ -7,7 +7,7 @@
 <script type="text/javascript">
   var bbMemos = {
     memos : '/memos.json', // 使用本地json文件
-    limit : '13',           // 置顶 1 条 + 卡片墙 12 条（改这里就行了）
+    limit : '6',            // 单列时间线一屏 6 条，底下「更多哔话」跳 /bb/
     creatorId:'1',
     domId: '#bber',        // 必须指定为 #bber
     twiEnv:'{{ if $useNewComments }}{{ else }}https://i.hux.ink:2334/{{ end }}', // 旧 Twikoo 环境
@@ -19,7 +19,10 @@
     listIndex: '/bb/',
     adminHash: '{{ $adminHash }}',
     avatar: '{{ $avatar }}',
-    turnstileSiteKey: '{{ $turnstile }}'
+    turnstileSiteKey: '{{ $turnstile }}',
+    // 单列时间线：点评论在原条目下方就地展开（改版前就是这么展开的），
+    // 不用卡片墙那套提到 body 浮层的写法。
+    inline: true
   };
   {{ end }}
 </script>
@@ -36,9 +39,9 @@
 {{ end }}
 <script type="module" src="/js/emaction.js?v=20261027-16"></script>
 <script src="/js/bb-quote.js?v=20261110-01"></script>
-{{- /* 哔哔主页：卡片墙（bb-home.js）。改版前的单列版本已彻底移除，
-       不再保留 config 开关和 ?bb=classic 的临时入口。 */ -}}
-<script src="{{ "js/bb-home.js" | relURL }}?v=20261130-6"></script>
+{{- /* 哔哔主页：单列时间线（已恢复成改版前的样式）。
+       卡片墙那套排版逻辑随 bb-home.js 一起回退，其余改动（新评论系统等）不受影响。 */ -}}
+<script src="{{ "js/bb-home.js" | relURL }}?v=20261201-01"></script>
 
 <style>
 #bber{margin-top:2em;width:580px;}
