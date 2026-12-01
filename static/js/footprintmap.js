@@ -185,20 +185,156 @@
       map.addControl(new AMap.Scale({ position: { bottom: '20px', right: '20px' } }));
     });
 
-    renderCustomControls(container, map, locations);
+    /* 默认视野 = 一整幅中国地图。
+       以前用 setFitView 去套所有标记，最南的普吉岛会把视野一路拽到东南亚，
+       中国反倒被挤偏。这里直接按中国的经纬范围定框，地图多大都能铺满居中。
+       范围取大陆 + 海南 + 台湾（不含南沙那种要另画插图的远岛）。 */
+    const chinaBounds = new AMap.Bounds([73.4, 14.2], [135.2, 54.0]);
+
+    /* setBounds 是「几何居中」：把整个中国框摆在地图正中间。可画面里北边是实打实的
+       陆地、南边一大片海，看着就偏下，南面海域还容易顶着「集群显示」。
+       所以摆正之后再整体上抬一点（按容器高度取百分比，宽窄屏等比）。 */
+    const VIEW_LIFT = 0.04;
+    const resetView = () => {
+      map.setBounds(chinaBounds);
+      const dy = Math.round((container.clientHeight || 0) * VIEW_LIFT);
+      if (dy) map.panBy(0, -dy, 0);
+    };
+
+    resetView();
+    // 首帧图块就绪前调 setBounds 会被 AMap 自己的初始化覆盖掉，等它就绪再对一次。
+    // 用 once，避免每次图块加载完又触发一次 setBounds（那会陷入反复重载）。
+    map.once('complete', resetView);
+    renderCustomControls(container, map, resetView);
     highlightProvincesWithLayer(map, locations);
 
-    const infoWindow = new AMap.InfoWindow({ anchor: 'bottom-center' });
+    // autoMove 默认是 true，AMap 会自己平移地图「凑合」把卡片塞进视野，
+    // 但它只认容器边界、看不见筛选栏和底部开关，还会把我们算好的位置带偏。
+    // 交给下面的定位逻辑自己平移，这里关掉。
+    const infoWindow = new AMap.InfoWindow({ anchor: 'bottom-center', autoMove: false });
+
+    /* 详情卡片的位置。
+       AMap 的 InfoWindow 只会从标记往一个方向展开，它看不见地图上浮着的东西：
+       顶部筛选栏、「集群显示」开关、右上角按钮。之前只处理了「卡片压住筛选栏
+       → 翻到标记下方」，结果标记靠下时卡片翻下来又压住底部开关，顾头不顾尾。
+       现在的做法：先量，再挪。
+         1. 量出卡片的实际位置，看标记上方和下方哪边放得下，放不下上方就翻到下方；
+         2. 卡片要是还探出安全区，就把地图平移这个差值——卡片咬住标记一起走，
+            箭头始终指着标记，不会出现「卡片被挪开、箭头指偏」的情况。
+       安全区 = 地图容器去掉浮动控件后的矩形。AMap 自带的 autoMove 只会按容器边界
+       硬凑，反而把算好的位置带偏，所以关掉。 */
+    const MIN_ARROW = 16;  // 卡片与标记之间箭头的高度（量不到时的兜底）
+    const SAFE_PAD = 8;    // 安全区与容器 / 控件的呼吸间距
+
+    // 只有卡片横向真的和某个浮层「撞上了」，才需要为它让出纵向空间；
+    // 标记在右边时，左上角的筛选栏其实碍不着卡片。
+    const getSafeArea = (card) => {
+      const box = container.getBoundingClientRect();
+      const safe = {
+        top: box.top + SAFE_PAD,
+        bottom: box.bottom - SAFE_PAD,
+        left: box.left + SAFE_PAD,
+        right: box.right - SAFE_PAD,
+        controls: null
+      };
+      const crosses = (rect) => !!rect && !!card && card.left < rect.right && card.right > rect.left;
+
+      const bar = container.querySelector('.footprint-map__filters');
+      if (bar) {
+        const rect = bar.getBoundingClientRect();
+        if (crosses(rect)) safe.top = Math.max(safe.top, rect.bottom + SAFE_PAD);
+      }
+
+      const toggle = container.querySelector('.footprint-map__cluster-toggle');
+      if (toggle) {
+        const rect = toggle.getBoundingClientRect();
+        if (crosses(rect)) safe.bottom = Math.min(safe.bottom, rect.top - SAFE_PAD);
+      }
+
+      // 右上角那组按钮只占上半截，等卡片纵向位置定下来再看要不要让位
+      const controls = container.querySelector('.footprint-map__custom-controls');
+      if (controls) safe.controls = controls.getBoundingClientRect();
+
+      return safe;
+    };
+
+    const openInfoWindow = (point) => {
+      const at = [point.lng, point.lat];
+      const finish = () => {
+        setupPopupEvents();
+        suppressMapClose = false;
+      };
+
+      infoWindow.setOffset(new AMap.Pixel(0, 0));
+      infoWindow.setAnchor('bottom-center');
+      infoWindow.open(map, at);
+
+      let flipped = false;
+
+      const place = () => {
+        const popup = container.querySelector('.footprint-popup');
+        if (!popup) return finish();
+
+        const card = popup.getBoundingClientRect();
+        const box = container.getBoundingClientRect();
+        const safe = getSafeArea(card);
+        const marker = map.lngLatToContainer(at);
+        const my = box.top + marker.y;
+
+        // 默认从标记往上展开，先看看上方够不够高：不够就翻到下方（下方更窄时留在原处）
+        if (!flipped) {
+          const arrow = Math.max(my - card.bottom, MIN_ARROW); // 箭头占掉的那截
+          const above = my - arrow - safe.top;
+          const below = safe.bottom - my - arrow;
+          if (card.height > above && below > above) {
+            flipped = true;
+            infoWindow.setAnchor('top-center');
+            infoWindow.open(map, at);
+            return requestAnimationFrame(place);
+          }
+        }
+
+        // 纵向：卡片探出安全区多少，就把地图平移多少（卡片跟着标记走）
+        let dy = 0;
+        if (card.top < safe.top) dy = safe.top - card.top;
+        else if (card.bottom > safe.bottom) dy = safe.bottom - card.bottom;
+
+        // 横向：卡片要让开右上角那组按钮（只在对得上那一段高度时才让）
+        const willTop = card.top + dy;
+        const willBottom = card.bottom + dy;
+        const controls = safe.controls;
+        const right = controls && willTop < controls.bottom && willBottom > controls.top
+          ? Math.min(safe.right, controls.left - SAFE_PAD)
+          : safe.right;
+
+        let dx;
+        if (card.width > right - safe.left) {
+          dx = (safe.left + right) / 2 - (card.left + card.right) / 2; // 实在放不下，居中
+        } else if (card.left < safe.left) {
+          dx = safe.left - card.left;
+        } else if (card.right > right) {
+          dx = right - card.right;
+        } else {
+          dx = 0;
+        }
+
+        // 平移的是地图、不是卡片：标记和卡片一起走，箭头始终指着标记。
+        // panBy 默认是长动画，这里给个短时长，避免卡片在慢悠悠的滑动里晃半天。
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+          map.panBy(Math.round(dx), Math.round(dy), 220);
+        }
+
+        finish();
+      };
+
+      requestAnimationFrame(place);
+    };
 
     const createMarkerClick = (point) => (e) => {
       e?.stopPropagation?.();
       suppressMapClose = true;
       infoWindow.setContent(buildInfoWindow(point));
-      infoWindow.open(map, [point.lng, point.lat]);
-      setTimeout(() => {
-        setupPopupEvents();
-        suppressMapClose = false;
-      }, 0);
+      openInfoWindow(point);
     };
 
     let allMarkers = [];
@@ -278,16 +414,32 @@
       infoWindow.close();
     });
 
+    /* 点页面空白处也收起详情卡片。
+       原来只有两个出口：卡片右上角的 ×，或点地图里的空白（map 的 click 事件）。
+       卡片有 260px 宽，往往还挡着旁边的标记，想关掉得先挪回地图里再找 ×，
+       手机上尤其别扭。这里补一层全局监听，点卡片以外的任何地方都收起：
+       左侧导航、页面背景、地图里的空白，一处不用记。
+       卡片内部（链接、图片、轮播按钮）和标记本身除外——点标记是换一张卡片。 */
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+
+      const card = container.querySelector('.amap-info');
+      if (card && card.contains(target)) return;
+      if (target instanceof Element && target.closest('.amap-marker')) return;
+
+      infoWindow.close();
+    });
+
     const categories = [...new Set(locations.flatMap(l => l.categories))].filter(Boolean).sort();
     if (categories.length > 1) {
       renderFilters(container, categories, (cat) => {
         infoWindow.close();
         markerData = cat === FILTER_ALL ? locations : locations.filter(l => l.categories.includes(cat));
         updateClusters();
-        map.setFitView(null, false, [60, 80, 60, 80]);
+        if (cat === FILTER_ALL) resetView();
+        else map.setFitView(null, false, [60, 80, 60, 80]);
       });
-    } else {
-      map.setFitView(null, false, [60, 80, 60, 80]);
     }
 
     renderClusterToggle(container, (enabled) => {
@@ -354,10 +506,7 @@
     }
   }
 
-  function renderCustomControls(container, map, locations) {
-    const initialCenter = [locations[0].lng, locations[0].lat];
-    const initialZoom = 4;
-
+  function renderCustomControls(container, map, resetView) {
     const controlBox = document.createElement('div');
     controlBox.className = 'footprint-map__custom-controls';
     controlBox.style.cssText = `
@@ -388,10 +537,7 @@
       {
         title: '重置视角',
         icon: '&#x21BB;',
-        action: () => {
-          map.setZoomAndCenter(initialZoom, initialCenter);
-          map.setFitView(null, false, [60, 80, 60, 80]);
-        }
+        action: resetView
       },
       {
         title: '放大',

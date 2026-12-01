@@ -761,6 +761,144 @@
         "游记"
       ],
       "markerColor": "violet"
+    },
+    {
+      "name": "洛阳",
+      "coordinates": "112.453971,34.618641",
+      "provinceAdcode": "410000",
+      "description": "洛阳团建",
+      "date": "2026-11-25",
+      "url": "/posts/travel-to-luoyang/",
+      "urlLabel": "从古墓到古城",
+      "photos": [
+        "https://img.hux.ink/images/2026/11/w20261126234720-a01c87.jpg"
+      ],
+      "categories": [
+        "旅行",
+        "游记"
+      ],
+      "markerColor": "violet"
+    },
+    {
+      "name": "洛阳古墓博物馆",
+      "coordinates": "112.414442,34.733341",
+      "provinceAdcode": "410000",
+      "description": "洛阳团建",
+      "date": "2026-11-26",
+      "url": "/posts/travel-to-luoyang/",
+      "urlLabel": "从古墓到古城",
+      "photos": [
+        "https://img.hux.ink/images/2026/11/w20261126233903-6491cf.jpg"
+      ],
+      "categories": [
+        "旅行",
+        "游记"
+      ],
+      "markerColor": "violet"
+    },
+    {
+      "name": "应天门",
+      "coordinates": "112.457936,34.678058",
+      "provinceAdcode": "410000",
+      "description": "洛阳团建",
+      "date": "2026-11-26",
+      "url": "/posts/travel-to-luoyang/",
+      "urlLabel": "从古墓到古城",
+      "photos": [
+        "https://img.hux.ink/images/2026/11/w20261126234600-d83a6f.jpg",
+        "https://img.hux.ink/images/2026/11/w20261126234604-366d6d.jpg"
+      ],
+      "categories": [
+        "旅行",
+        "游记"
+      ],
+      "markerColor": "violet"
+    },
+    {
+      "name": "洛邑古城",
+      "coordinates": "112.481994,34.684243",
+      "provinceAdcode": "410000",
+      "description": "洛阳团建",
+      "date": "2026-11-26",
+      "url": "/posts/travel-to-luoyang/",
+      "urlLabel": "从古墓到古城",
+      "photos": [
+        "https://img.hux.ink/images/2026/11/w20261126234527-c96b09.jpg"
+      ],
+      "categories": [
+        "旅行",
+        "游记"
+      ],
+      "markerColor": "violet"
+    },
+    {
+      "name": "龙门石窟",
+      "coordinates": "112.476906,34.555998",
+      "provinceAdcode": "410000",
+      "description": "洛阳团建",
+      "date": "2026-11-27",
+      "url": "/posts/in-and-out-of-luoyang/",
+      "urlLabel": "出了点意外",
+      "photos": [
+        "https://img.hux.ink/images/2026/11/w20261127234818-bb7451.jpg",
+        "https://img.hux.ink/images/2026/11/w20261127234933-6e9eae.jpg"
+      ],
+      "categories": [
+        "旅行",
+        "游记"
+      ],
+      "markerColor": "violet"
+    },
+    {
+      "name": "少林寺",
+      "coordinates": "112.941221,34.507013",
+      "provinceAdcode": "410000",
+      "description": "洛阳团建",
+      "date": "2026-11-27",
+      "url": "/posts/in-and-out-of-luoyang/",
+      "urlLabel": "出了点意外",
+      "photos": [
+        "https://img.hux.ink/images/2026/11/w20261127235254-333dcc.jpg",
+        "https://img.hux.ink/images/2026/11/w20261127235403-d43137.jpg"
+      ],
+      "categories": [
+        "旅行",
+        "游记"
+      ],
+      "markerColor": "violet"
+    },
+    {
+      "name": "老君山",
+      "coordinates": "111.659119,33.743873",
+      "provinceAdcode": "410000",
+      "description": "洛阳团建",
+      "date": "2026-11-28",
+      "url": "/posts/laojun-mountain/",
+      "urlLabel": "远赴人间惊鸿宴",
+      "photos": [
+        "https://img.hux.ink/images/2026/11/w20261129093151-873364.jpg",
+        "https://img.hux.ink/images/2026/11/w20261129093253-8741b4.jpg"
+      ],
+      "categories": [
+        "旅行",
+        "游记"
+      ],
+      "markerColor": "violet"
+    },
+    {
+      "name": "秦始皇陵兵马俑",
+      "coordinates": "109.282754,34.386005",
+      "provinceAdcode": "610000",
+      "description": "洛阳团建·绕道西安",
+      "date": "2026-11-29",
+      "url": "/posts/terracotta-army/",
+      "urlLabel": "乘兴而来",
+      "photos": [],
+      "categories": [
+        "旅行",
+        "游记"
+      ],
+      "markerColor": "violet"
     }
   ]
 }

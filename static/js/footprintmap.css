@@ -8,7 +8,9 @@
 /* Map Container */
 .footprint-map {
     width: 100%;
-    min-height: 420px;
+    /* 高度跟着窗口走：桌面上一屏能看完整幅中国地图，不用滚；手机上按宽度收一点 */
+    height: clamp(380px, calc(100vh - 170px), 700px);
+    min-height: 0;
     border-radius: 12px;
     overflow: hidden;
     margin: 1.5rem 0;
@@ -91,6 +93,10 @@
 }
 
 @media (max-width: 640px) {
+    .footprint-map {
+        height: clamp(320px, 90vw, 480px);
+    }
+
     .footprint-marker {
         width: 18px;
         height: 18px;
@@ -156,6 +162,7 @@
 
 /* Info Popup */
 .footprint-popup {
+    box-sizing: border-box; /* 宽度按含内边距算，窄屏才真的塞得进地图 */
     width: 260px;
     max-width: calc(100vw - 16px);
     font-size: .95rem;
