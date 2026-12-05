@@ -1063,6 +1063,9 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
   .fold-tap{box-shadow:inset 0 .5px 0 rgba(255,255,255,.08),0 -18px 40px -30px rgba(0,0,0,.9)}
 }
 </style>
+<!-- AI 录音（Cue Studio）的样式。独立文件而不是塞进上面那坨内联：
+     这块会一直长（对比、导出、提示词、模型配置），混进来之后这段 style 就没法读了。 -->
+<link rel="stylesheet" href="/beta/css/cue.css?v=20261205-01">
 </head>
 <body>
 
@@ -1257,6 +1260,15 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
             </span>
             <svg class="mr-chev" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
           </button>
+          <button class="menu-row" data-go="cue">
+            <svg class="mr-ico" viewBox="0 0 24 24"><rect x="9.2" y="2.8" width="5.6" height="10.6" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0012.8 0"/><path d="M12 17.8V21"/><path d="M8.8 21h6.4"/></svg>
+            <span class="mr-main">
+              <span class="mr-title">AI 录音</span>
+              <span class="mr-sub" id="hpCueSub">MyCue 的转写，在这里整理</span>
+            </span>
+            <span class="mr-badge" id="hpCueNum"></span>
+            <svg class="mr-chev" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+          </button>
         </div>
         <button class="hp-new" id="hpNew" type="button">
           <span id="hpNewLabel">现在的想法是…</span>
@@ -1423,6 +1435,20 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       </div>
       <ul class="sp-list" id="spList"><li class="sp-empty">正在读…</li></ul>
     </div>
+  </div>
+</div>
+
+<!-- AI 录音（Cue Studio）。面板里的一切由 /beta/js/cue.js 生成，
+     这里只给外壳和统一的关闭路径，免得列表、详情、设备令牌三套 UI 各写一份。 -->
+<div class="sheet" id="sheetCue" aria-hidden="true">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cueTitle">
+    <div class="grabber"></div>
+    <div class="cue-head">
+      <h2 id="cueTitle">AI 录音</h2>
+      <p class="sub" id="cueSub">MyCue 的转写进来，先看原文，再交给 AI。</p>
+    </div>
+    <div class="cue-root" id="cueBody"></div>
   </div>
 </div>
 
@@ -3355,6 +3381,11 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     checkHealth();
     renderInstallTip();
     refreshSaveState();
+    // 同页面的独立模块（cue.js）靠这一行知道「刚刚登录成功了」，
+    // 否则它只能显示一句「请重新打开」—— 登录完本来就是为了接着用。
+    if (window.CueStudio && typeof window.CueStudio.onAuthChange === 'function') {
+      window.CueStudio.onAuthChange(authed);
+    }
   }
 
   /** 「这篇」那张抽屉：入口页上没有「这篇」，就别摆保存、发布、删除。 */
@@ -5063,7 +5094,17 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 
   $('hpMenu').addEventListener('click', function (event) {
     var row = event.target.closest('[data-go]');
-    if (row) openDocsAt(row.getAttribute('data-go'));
+    if (!row) return;
+    var go = row.getAttribute('data-go');
+    // AI 录音不是草稿抽屉里的一个 pane，它有自己的弹层和一套接口。
+    // 未登录也照样打开：面板里会摆一张「先登录」的卡片，
+    // 登录成功后 cue.js 收到 onAuthChange 自动接着加载，不用退出来重进。
+    if (go === 'cue') {
+      if (window.CueStudio) window.CueStudio.open();
+      openSheet('sheetCue');
+      return;
+    }
+    openDocsAt(go);
   });
 
   $('pkMore').addEventListener('click', function () { appendFeed(FEED_PAGE); });
@@ -6730,7 +6771,22 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       }
     });
   }
+
+  /* 给同页面的独立模块（cue.js）留一个窄口子。
+     只暴露这几个已经稳定的入口：请求封装（自带 Cookie 与 CSRF）、
+     开关弹层、当前登录态。csrf、草稿、编辑器这些内部状态一律不出这个闭包。 */
+  window.BetaBridge = {
+    api: api,
+    openSheet: openSheet,
+    closeSheet: closeSheet,
+    isAuthed: function () { return authed; },
+    refreshAuth: refreshAuth,
+    toast: toast
+  };
 })();
 </script>
+<!-- Cue Studio 的前端逻辑。defer：等上面那个主脚本（BetaBridge 在这里挂上）执行完再跑。
+     ?v= 必须改：Service Worker 对 /beta/* 是缓存优先，不换版本号的话改完看不到新版。 -->
+<script defer src="/beta/js/cue.js?v=20261205-01"></script>
 </body>
 </html>
