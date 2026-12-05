@@ -78,7 +78,8 @@
 {{- /* 最近 14 天：柱状图只关心「有没有动、动了多久」，所以给次数和公里数 */ -}}
 {{- $days := slice -}}
 {{- range $i := seq 0 13 -}}
-  {{- $key := ($now.AddDate 0 0 (sub $i 13)).Format "2006-01-02" -}}
+  {{- /* seq 与 sub 在模板里走的是 int64，AddDate 只吃 int：里外各转一次才过类型检查 */ -}}
+  {{- $key := ($now.AddDate 0 0 (int (sub (int $i) 13))).Format "2006-01-02" -}}
   {{- $n := 0 }}{{ $km := 0.0 -}}
   {{- range $all -}}
     {{- if hasPrefix .when $key -}}

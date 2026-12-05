@@ -125,6 +125,58 @@ const SCHEMA = [
      PRIMARY KEY (token_fp, bucket)
    )`,
   `CREATE INDEX IF NOT EXISTS idx_integration_rates_bucket ON integration_rates (bucket)`,
+  // ── Cue Studio（AI 录音文稿工作台）────────────────────────────────
+  // 三层数据刻意分开：录音档案 → 文稿版本 → （后续的）AI 处理任务。
+  // 原始转写进来就是一条 version_type='original' 的版本，之后任何优化都只新增版本，
+  // 绝不 UPDATE 原文 —— 「原始文稿不被覆盖」这条靠数据结构保证，不靠代码自觉。
+  `CREATE TABLE IF NOT EXISTS cue_recordings (
+     id                   TEXT PRIMARY KEY,
+     title                TEXT    NOT NULL DEFAULT '',
+     source_app           TEXT    NOT NULL DEFAULT '',
+     source_filename      TEXT    NOT NULL DEFAULT '',
+     recorded_at          INTEGER,
+     duration_ms          INTEGER,
+     import_id            TEXT    NOT NULL,
+     raw_hash             TEXT    NOT NULL DEFAULT '',
+     active_transcript_id TEXT,
+     char_count           INTEGER NOT NULL DEFAULT 0,
+     created_at           INTEGER NOT NULL DEFAULT (unixepoch()),
+     updated_at           INTEGER NOT NULL DEFAULT (unixepoch()),
+     deleted_at           INTEGER
+   )`,
+  // import_id 唯一：快捷指令重发、网络重试都不会长出第二条录音。
+  // 软删之后同一条再导入会被这个索引挡住 —— 那里走「恢复」而不是「报错」，见 imports.js。
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_cue_recordings_import ON cue_recordings (import_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_cue_recordings_created ON cue_recordings (deleted_at, created_at)`,
+  `CREATE TABLE IF NOT EXISTS cue_transcript_versions (
+     id            TEXT PRIMARY KEY,
+     recording_id  TEXT    NOT NULL,
+     version_no    INTEGER NOT NULL,
+     version_type  TEXT    NOT NULL DEFAULT 'original',
+     content       TEXT    NOT NULL,
+     char_count    INTEGER NOT NULL DEFAULT 0,
+     parent_id     TEXT,
+     source_run_id TEXT,
+     review_notes  TEXT,
+     is_confirmed  INTEGER NOT NULL DEFAULT 0,
+     confirmed_at  INTEGER,
+     created_at    INTEGER NOT NULL DEFAULT (unixepoch())
+   )`,
+  // 版本号在录音内唯一：并发插入时靠它拿真实版本序号，不靠前端算
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_cue_transcript_no ON cue_transcript_versions (recording_id, version_no)`,
+  `CREATE INDEX IF NOT EXISTS idx_cue_transcript_rec ON cue_transcript_versions (recording_id, created_at)`,
+  // 快捷指令的设备令牌。只存 sha256，和 admin_sessions 一个套路：
+  // 库被拖走也换不回能用的令牌。撤销 = 置 revoked_at，不物理删（留审计）。
+  `CREATE TABLE IF NOT EXISTS cue_import_tokens (
+     id           TEXT PRIMARY KEY,
+     token_hash   TEXT    NOT NULL,
+     device_name  TEXT    NOT NULL DEFAULT '',
+     scopes       TEXT    NOT NULL DEFAULT 'import',
+     created_at   INTEGER NOT NULL DEFAULT (unixepoch()),
+     last_used_at INTEGER,
+     revoked_at   INTEGER
+   )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_cue_import_tokens_hash ON cue_import_tokens (token_hash)`,
 ];
 
 // 已有库（CREATE TABLE 不会补列）需要单独加字段，报「重复列」时忽略即可
@@ -163,7 +215,8 @@ const SCHEMA_VERSION_KEY = 'schema:version';
 // 新表永远建不出来（首次请求直接 no such table）。
 // v6：write_drafts 多了 source / source_id / source_hash / source_at 四列（Drafts 导入用）
 // v7：新增 integration_rates（Drafts 令牌的分钟级限流记账）
-const SCHEMA_VERSION = '7';
+// v8：新增 cue_recordings / cue_transcript_versions / cue_import_tokens（Cue Studio 阶段 1）
+const SCHEMA_VERSION = '8';
 
 function normalizeArgs(args) {
   return args.map((v) => {

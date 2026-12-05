@@ -34,6 +34,15 @@
  *   POST /api/write/refresh              { task: 'friends' } 手工补抓博友 RSS
  *
  *   POST /api/integrations/drafts        Drafts 文稿 → Beta 草稿（单独令牌，只此一个动作）
+ *
+ *   POST /api/cue/imports/text           MyCue 转写导入（设备令牌 cue_…，不认后台口令）
+ *   GET  /api/cue/recordings             录音列表（?q=&limit=&offset=&status=）
+ *   GET  /api/cue/recordings/:id         录音详情 + 文稿版本列表
+ *   PATCH/DELETE /api/cue/recordings/:id 改标题 / 软删
+ *   GET  /api/cue/recordings/:id/transcripts
+ *   GET  /api/cue/transcripts/:id        单版本全文
+ *   GET/POST /api/cue/import-tokens      快捷指令设备令牌（明文只在生成时返回一次）
+ *   DELETE   /api/cue/import-tokens/:id  撤销设备令牌
  */
 
 import {
@@ -62,6 +71,8 @@ import { handleWriteMemo } from './memo.js';
 import { handleSportsGet, handleSportsSave, handleRefresh } from './sports.js';
 import { handleDraftsImport } from './drafts.js';
 import { handlePolish } from './ai.js';
+import { handleCue } from './cue/index.js';
+import { handleCueImport } from './cue/imports.js';
 import {
   buildSessionCookie,
   createSession,
@@ -85,7 +96,7 @@ import {
   validateCommentInput,
 } from './util.js';
 
-const CORS_METHODS = 'GET,POST,DELETE,OPTIONS';
+const CORS_METHODS = 'GET,POST,PATCH,DELETE,OPTIONS';
 // x-csrf-token 必须在白名单里，否则浏览器预检不会放行带它的写请求
 const CORS_HEADERS = 'Content-Type,x-admin-token,x-csrf-token,Authorization';
 
@@ -231,6 +242,20 @@ async function route(request, env, url, ctx) {
   // 影彩页：代理取 B 站 720P 直链（站外 iframe 播放器只给 360P）
   if (path === '/api/bili' || path === '/bili') {
     return handleBiliPlay(url, ctx);
+  }
+
+  // ── Cue Studio（AI 录音）───────────────────────────────────────
+  // 导入走设备令牌，在 imports.js 内部校验 —— 手机上的快捷指令拿不到会话 Cookie，
+  // 也不该拿到后台口令。这条路只此一个动作，进不了 /api/cue/* 的其他接口。
+  if (path === '/api/cue/imports/text') {
+    return handleCueImport(request, env);
+  }
+
+  // 其余全部是后台操作：录音、文稿、设备令牌，一律过 adminGate（含 CSRF）
+  if (path === '/api/cue' || path.startsWith('/api/cue/')) {
+    const gate = await adminGate(request, env);
+    if (!gate.ok) return gate.response;
+    return handleCue(request, env, url);
   }
 
   if (path === '/api/comments/count' || path === '/comments/count') {
