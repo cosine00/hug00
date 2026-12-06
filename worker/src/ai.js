@@ -177,7 +177,7 @@ const FREESTYLE_TECH = `【技术约束（与上文的风格偏好冲突时，�
 - 送入与送出的都是 Markdown 正文：front matter（文件开头 --- 之间的部分）、代码块内部内容、图片与链接地址一律原样保留，不改、不重排、不翻译。
 - 不要把正文再包一层代码围栏；不要在开头写「以下是整理后的文稿」这类说明性文字。`;
 
-const MODES = {
+export const MODES = {
   freestyle: {
     temperature: 0.6,
     system: FREESTYLE_SYSTEM,

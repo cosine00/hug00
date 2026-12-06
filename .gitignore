@@ -32,3 +32,6 @@ resources/_gen
 .chrome-*/
 .hugo-preview/
 static/write/__preview-seed.html
+
+# 提示词调优台的产出（本地跑 DeepSeek 的成稿，不入库）
+.bench/
