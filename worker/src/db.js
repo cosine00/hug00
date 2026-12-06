@@ -140,6 +140,9 @@ const SCHEMA = [
      raw_hash             TEXT    NOT NULL DEFAULT '',
      active_transcript_id TEXT,
      char_count           INTEGER NOT NULL DEFAULT 0,
+     -- 来源草稿：Beta 草稿箱里那一篇的 id。'' 表示不是从草稿转过来了，
+     -- 而是 MyCue / 设备令牌直接导入的。
+     source_draft_id      TEXT    NOT NULL DEFAULT '',
      created_at           INTEGER NOT NULL DEFAULT (unixepoch()),
      updated_at           INTEGER NOT NULL DEFAULT (unixepoch()),
      deleted_at           INTEGER
@@ -202,6 +205,11 @@ const MIGRATIONS = [
   `ALTER TABLE write_drafts ADD COLUMN source_id TEXT`,
   `ALTER TABLE write_drafts ADD COLUMN source_hash TEXT`,
   `ALTER TABLE write_drafts ADD COLUMN source_at INTEGER NOT NULL DEFAULT 0`,
+  // 草稿转录音要看得出「这条是从哪篇草稿来的」。
+  // 注意顺序：先加列，再建带这个列的索引 —— 老库里 CREATE INDEX 碰到不存在的列会
+  // 直接抛 "no such column"，把整条建表流程带崩（和上面 legacy_id 那个坑一样）。
+  `ALTER TABLE cue_recordings ADD COLUMN source_draft_id TEXT NOT NULL DEFAULT ''`,
+  `CREATE INDEX IF NOT EXISTS idx_cue_recordings_draft ON cue_recordings (source_draft_id)`,
 ];
 
 // 每个 isolate 只跑一次建表；失败则重置，下一请求重试
@@ -216,7 +224,8 @@ const SCHEMA_VERSION_KEY = 'schema:version';
 // v6：write_drafts 多了 source / source_id / source_hash / source_at 四列（Drafts 导入用）
 // v7：新增 integration_rates（Drafts 令牌的分钟级限流记账）
 // v8：新增 cue_recordings / cue_transcript_versions / cue_import_tokens（Cue Studio 阶段 1）
-const SCHEMA_VERSION = '8';
+// v9：cue_recordings 多了 source_draft_id（Beta 草稿「转为 AI 录音文稿」要能反查来源）
+const SCHEMA_VERSION = '9';
 
 function normalizeArgs(args) {
   return args.map((v) => {

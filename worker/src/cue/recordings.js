@@ -36,6 +36,8 @@ function serializeRecording(row) {
     durationMs: row.duration_ms || null,
     charCount: row.char_count || 0,
     activeTranscriptId: row.active_transcript_id || null,
+    // 从 Beta 草稿转过来的会带上来源草稿 id；MyCue 直接导入的是空串
+    sourceDraftId: row.source_draft_id || '',
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     // 阶段 1 只有原始转写；字段先留着，后面加优化稿时前端不用改结构
@@ -71,7 +73,7 @@ export async function listRecordings(env, url) {
   const rows = await all(
     env,
     `SELECT r.id, r.title, r.source_app, r.source_filename, r.recorded_at, r.duration_ms,
-            r.char_count, r.active_transcript_id, r.created_at, r.updated_at,
+            r.char_count, r.active_transcript_id, r.source_draft_id, r.created_at, r.updated_at,
             (SELECT count(*) FROM cue_transcript_versions v WHERE v.recording_id = r.id) AS versions,
             (SELECT count(*) FROM cue_transcript_versions v
                WHERE v.recording_id = r.id AND v.is_confirmed = 1) AS confirmed

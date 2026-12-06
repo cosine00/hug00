@@ -1264,7 +1264,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
             <svg class="mr-ico" viewBox="0 0 24 24"><rect x="9.2" y="2.8" width="5.6" height="10.6" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0012.8 0"/><path d="M12 17.8V21"/><path d="M8.8 21h6.4"/></svg>
             <span class="mr-main">
               <span class="mr-title">AI 录音</span>
-              <span class="mr-sub" id="hpCueSub">MyCue 的转写，在这里整理</span>
+              <span class="mr-sub" id="hpCueSub">草稿转过来，或 MyCue 导入</span>
             </span>
             <span class="mr-badge" id="hpCueNum"></span>
             <svg class="mr-chev" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
@@ -1446,7 +1446,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     <div class="grabber"></div>
     <div class="cue-head">
       <h2 id="cueTitle">AI 录音</h2>
-      <p class="sub" id="cueSub">MyCue 的转写进来，先看原文，再交给 AI。</p>
+      <p class="sub" id="cueSub">草稿转过来，或 MyCue 直接导入；先看原文，再交给 AI。</p>
     </div>
     <div class="cue-root" id="cueBody"></div>
   </div>
@@ -1530,6 +1530,8 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       <button class="row" id="rowOpen" hidden><span class="k">查看已发布文章</span><span class="v">↗</span></button>
       <button class="row" id="rowDetach" hidden><span class="k">另存为新文章</span><span class="v">不动原文件</span></button>
       <button class="row" id="rowPolish"><span class="k">AI 润色</span><span class="v">DeepSeek</span></button>
+      <!-- 草稿 → AI 录音文稿：只复制标题和正文过去，草稿本身留着不动 -->
+      <button class="row" id="rowToCue"><span class="k">转为 AI 录音文稿</span><span class="v">复制到 Cue</span></button>
       <button class="row" id="rowImport"><span class="k">导入 Markdown</span><span class="v">从文件 / iCloud</span></button>
       <button class="row" id="rowExport"><span class="k">导出 Markdown</span><span class="v">存到文件 / iCloud</span></button>
       <button class="row danger" id="rowClear"><span class="k">删除这篇草稿</span><span class="v">不可撤销</span></button>
@@ -3399,6 +3401,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 
     $('rowSave').hidden = paneClosed;
     $('rowPublish').hidden = paneClosed;
+    $('rowToCue').hidden = paneClosed;
     $('rowExport').hidden = paneClosed;
     $('rowClear').hidden = paneClosed;
     $('actionsBtn').setAttribute('aria-label', paneClosed ? '登录与设置' : '保存与发布');
@@ -6174,6 +6177,65 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     mdFileEl.value = '';
   });
 
+  /**
+   * 草稿 → AI 录音文稿。
+   *
+   * 界面上取即时值（bodyEl.value），不等 2.5 秒的自动保存：人刚写完就点转换，
+   * 拿到的必须是眼前这段，而不是上一次落盘的。草稿本身一个字段都不动 ——
+   * 不删、不发布、不标脏，所以这里不调 capture()/flushSave()。
+   *
+   * 去重由服务端按草稿 id 兜（import_id = draft:<id>）：连点两次只有一条。
+   * 草稿改过之后再转，服务端返回 409 而不是覆盖原文；这里问一句「另存一条」，
+   * 人明确同意才带 asNew 再发一次。
+   */
+  $('rowToCue').addEventListener('click', function () {
+    var draft = activeDraft();
+    if (!draft) return;
+    var content = bodyEl.value;
+    if (!content.trim()) { toast('这篇草稿还没有正文', 'error'); return; }
+
+    var draftId = String(draft.id || '');
+    var title = titleEl.value.trim();
+    var btn = this;
+
+    btn.disabled = true;
+    api('/api/cue/recordings/from-draft', {
+      method: 'POST',
+      body: { draftId: draftId, title: title, content: content }
+    })
+      .then(function (data) {
+        openCueRecording(data.recordingId, data.created ? '已转到 AI 录音' : '这条之前转过了，直接打开');
+      })
+      .catch(function (error) {
+        if (!error || error.code !== 'draft_changed') throw error;
+        var goOn = window.confirm(
+          (error.message || '这篇草稿改过了。') +
+            '\n\n要另存一条新的录音吗？已经转过的那条保持原样。'
+        );
+        if (!goOn) { btn.disabled = false; return null; }
+        return api('/api/cue/recordings/from-draft', {
+          method: 'POST',
+          body: { draftId: draftId, title: title, content: content, asNew: true }
+        }).then(function (data) {
+          openCueRecording(data.recordingId, '另存了一条新的录音');
+        });
+      })
+      .catch(function (error) {
+        btn.disabled = false;
+        toast((error && error.message) || '转换没成功，稍后再试', 'error');
+      });
+  });
+
+  /** 转换成功后：收起「这篇」，换成 AI 录音面板，并直接落到那条录音的详情。 */
+  function openCueRecording(recordingId, message) {
+    closeSheet($('sheetActions'));
+    if (window.CueStudio && typeof window.CueStudio.openAt === 'function') {
+      window.CueStudio.openAt(recordingId);
+    }
+    openSheet('sheetCue');
+    toast(message, 'ok');
+  }
+
   $('rowClear').addEventListener('click', function () {
     var draft = activeDraft();
     if (!draft) return;
@@ -6787,6 +6849,6 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 </script>
 <!-- Cue Studio 的前端逻辑。defer：等上面那个主脚本（BetaBridge 在这里挂上）执行完再跑。
      ?v= 必须改：Service Worker 对 /beta/* 是缓存优先，不换版本号的话改完看不到新版。 -->
-<script defer src="/beta/js/cue.js?v=20261205-01"></script>
+<script defer src="/beta/js/cue.js?v=20261206-01"></script>
 </body>
 </html>

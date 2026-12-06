@@ -37,6 +37,7 @@
  *
  *   POST /api/cue/imports/text           MyCue 转写导入（设备令牌 cue_…，不认后台口令）
  *   GET  /api/cue/recordings             录音列表（?q=&limit=&offset=&status=）
+ *   POST /api/cue/recordings/from-draft  Beta 草稿「转为 AI 录音文稿」（后台会话 + CSRF）
  *   GET  /api/cue/recordings/:id         录音详情 + 文稿版本列表
  *   PATCH/DELETE /api/cue/recordings/:id 改标题 / 软删
  *   GET  /api/cue/recordings/:id/transcripts

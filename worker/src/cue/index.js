@@ -10,6 +10,7 @@
  */
 
 import { fail } from '../util.js';
+import { importDraft } from './drafts.js';
 import {
   createImportToken,
   listImportTokens,
@@ -34,6 +35,12 @@ export async function handleCue(request, env, url) {
   if (parts.length === 1 && parts[0] === 'recordings') {
     if (method !== 'GET') return fail(405, 'method_not_allowed', '录音列表只接受 GET');
     return listRecordings(env, url);
+  }
+
+  // POST /api/cue/recordings/from-draft —— Beta 草稿「转为 AI 录音文稿」
+  // 必须排在 /recordings/:id 前面：否则会被当成 id 叫 "from-draft" 的录音去查/改/删。
+  if (parts.length === 2 && parts[0] === 'recordings' && parts[1] === 'from-draft') {
+    return importDraft(request, env);
   }
 
   // /api/cue/recordings/:id

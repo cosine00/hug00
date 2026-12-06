@@ -313,7 +313,9 @@
     if (when) meta.push(when);
     var dur = fmtDuration(rec.durationMs);
     if (dur) meta.push(dur);
-    if (rec.sourceApp) meta.push(rec.sourceApp);
+    // 草稿转过来的说「来自 Beta 草稿」，比显示 source_app 里的 beta-draft 好懂
+    if (rec.sourceDraftId) meta.push('来自 Beta 草稿');
+    else if (rec.sourceApp) meta.push(rec.sourceApp);
     if (rec.sourceFilename) meta.push(rec.sourceFilename);
 
     var versions = (rec.versions || []).map(function (v) {
@@ -617,6 +619,7 @@
           createdAt: data.recording.createdAt,
           sourceApp: data.recording.sourceApp,
           sourceFilename: data.recording.sourceFilename,
+          sourceDraftId: data.recording.sourceDraftId || '',
           versions: data.versions || []
         };
         state.activeVersionId = data.currentVersionId || '';
@@ -707,7 +710,7 @@
     var badge = $('hpCueNum');
     if (!sub) return;
     if (!signedIn()) {
-      sub.textContent = 'MyCue 的转写，在这里整理';
+      sub.textContent = '草稿转过来，或 MyCue 导入';
       if (badge) badge.textContent = '';
       return;
     }
@@ -782,6 +785,37 @@
           state.needAuth = true;
           render();
         });
+    },
+
+    /**
+     * 从草稿转过来之后直接落到那条录音的详情。
+     *
+     * 不调 open()：那个入口会把视图重置成列表再拉一遍，人还得自己找刚才那条。
+     * 登录态万一在别处失效了，这里也先问一次服务端，别把详情接口的 401 直接糊给人。
+     */
+    openAt: function (recordingId) {
+      var target = String(recordingId || '');
+      if (!root) root = $('cueBody');
+      state.newToken = '';
+      state.error = '';
+
+      if (!target) { CueStudio.open(); return; }
+
+      if (!signedIn() && bridge && typeof bridge.refreshAuth === 'function') {
+        state.needAuth = false;
+        root.innerHTML = '<div class="cue-loading">正在确认登录状态…</div>';
+        bridge.refreshAuth()
+          .then(function (authed) {
+            if (!authed) { state.needAuth = true; render(); return; }
+            state.needAuth = false;
+            openDetail(target);
+          })
+          .catch(function () { state.needAuth = true; render(); });
+        return;
+      }
+
+      state.needAuth = false;
+      openDetail(target);
     },
 
     /**
