@@ -534,33 +534,55 @@ export async function adminList(env, { status = 'all', threadKey = '', limit = 5
 /**
  * 写作台评论抽屉按「楼」取。
  * adminList 只给最近 N 条原始记录：里面可能混着楼中楼的回复，光有「+1」
- * 看不出在回谁；楼主不在窗口里时更是整段语境都丢了。这里先把最近 N 条
- * 摊开成楼号，再把每一楼的楼主和全部回复补齐，让页面按完整线程渲染，
- * 已经在楼里出现过的回复不再单独成行。
+ * 看不出在回谁；楼主不在窗口里时更是整段语境都丢了。这里按楼号取，
+ * 再把每一楼的楼主和全部回复补齐，让页面按完整线程渲染。
+ *
+ * 翻页也按「楼」而不是按条：一页 8 条如果切在原始记录上，很可能 8 条
+ * 全是同一楼的回复，用户滚到底只多看见一行。`offset` 跳过的楼数。
  */
-export async function adminThreads(env, { status = 'all', limit = 15 } = {}) {
+export async function adminThreads(env, { status = 'all', limit = 15, offset = 0 } = {}) {
   await ensureSchema(env);
   const size = Math.min(Math.max(Number(limit) || 15, 1), 50);
-  const where = [];
-  const args = [];
-  if (status && status !== 'all') {
-    where.push('c.status = ?');
-    args.push(status);
-  }
-  const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
+  const skip = Math.max(Number(offset) || 0, 0);
+  // 「all」在这个抽屉里等于「还看得见的」：deleted / spam 是管理动作的结果，
+  // 删完再列出来只会让人以为自己没删成功。要专门看它们就显式传 status。
+  const cond =
+    status && status !== 'all' ? 'c.status = ?' : `c.status NOT IN ('deleted', 'spam')`;
+  const clause = `WHERE ${cond}`;
+  const args = status && status !== 'all' ? [status] : [];
 
-  const recent = await all(
+  // 楼号 = root_id 为空时的自己；按「楼里最后一次动静」排，
+  // 老帖里刚被回复过的楼也能浮回最前面。
+  const roots = await all(
     env,
-    `SELECT c.id, c.root_id FROM comments c ${clause} ORDER BY c.created_at DESC LIMIT ?`,
-    [...args, size]
+    `SELECT COALESCE(c.root_id, c.id) AS root, MAX(c.created_at) AS last_at, MAX(c.id) AS last_id
+       FROM comments c ${clause}
+      GROUP BY COALESCE(c.root_id, c.id)
+      ORDER BY last_at DESC, last_id DESC
+      LIMIT ? OFFSET ?`,
+    [...args, size, skip]
   );
-  // 楼号按「最近有动静」排序：先见到的楼排前面
-  const rootIds = [];
-  recent.forEach((row) => {
-    const root = row.root_id == null ? Number(row.id) : Number(row.root_id);
-    if (!rootIds.includes(root)) rootIds.push(root);
-  });
-  if (!rootIds.length) return { groups: [], total: 0 };
+  const rootIds = roots.map((row) => Number(row.root));
+
+  const total = await first(env, `SELECT COUNT(*) AS c FROM comments c ${clause}`, args);
+  const threadCount = await first(
+    env,
+    `SELECT COUNT(*) AS c FROM (
+       SELECT 1 FROM comments c ${clause} GROUP BY COALESCE(c.root_id, c.id)
+     )`,
+    args
+  );
+  const threadTotal = Number(threadCount ? threadCount.c : 0);
+  const base = {
+    total: Number(total ? total.c : 0),
+    threads: threadTotal,
+    // 这一页实际消费掉的楼位：被删掉楼主的楼会被过滤掉，所以不能拿返回条数当游标
+    offset: skip + size,
+    // 用「楼总数」判到底，而不是「这一页刚好取满」——取满也可能是最后一页，
+    // 那样前端会多出一次「加载更多」点下去却什么都没有
+    hasMore: skip + rootIds.length < threadTotal,
+  };
+  if (!rootIds.length) return { groups: [], ...base, offset: skip, hasMore: false };
 
   const marks = rootIds.map(() => '?').join(',');
   const rows = await all(
@@ -569,7 +591,7 @@ export async function adminThreads(env, { status = 'all', limit = 15 } = {}) {
             c.status, c.is_admin, c.created_at,
             t.title AS thread_title, t.url AS thread_url
        FROM comments c LEFT JOIN threads t ON t.key = c.thread_key
-      WHERE (c.id IN (${marks}) OR c.root_id IN (${marks})) ${clause}
+      WHERE (c.id IN (${marks}) OR c.root_id IN (${marks}))${cond ? ` AND ${cond}` : ''}
       ORDER BY c.created_at ASC`,
     [...rootIds, ...rootIds, ...args]
   );
@@ -589,8 +611,7 @@ export async function adminThreads(env, { status = 'all', limit = 15 } = {}) {
     .filter((group) => group && group.root)
     .map((group) => ({ ...group.root, replies: group.replies }));
 
-  const total = await first(env, `SELECT COUNT(*) AS c FROM comments c ${clause}`, args);
-  return { groups, total: Number(total ? total.c : 0) };
+  return { groups, ...base };
 }
 
 /**

@@ -880,6 +880,7 @@ async function handleAdmin(request, env, url) {
       const threaded = await adminThreads(env, {
         status: url.searchParams.get('status') || 'all',
         limit: url.searchParams.get('limit') || 15,
+        offset: url.searchParams.get('offset') || 0,
       });
       return json({ ok: true, ...threaded });
     }

@@ -304,6 +304,25 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .cm-mine{margin-top:9px;padding:9px 11px;border-radius:11px;background:var(--field);
   border:.5px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--muted)}
 .cm-empty{padding:26px 0;text-align:center;font-size:12.5px;color:var(--faint)}
+/* 顶栏右侧的「管理」：抽屉里没有第二个按钮抢位置，就贴在标题右侧 */
+.cm-manage{position:absolute;top:calc(var(--sat) + 13px);right:14px;height:26px;padding:0 10px;
+  border-radius:8px;border:.5px solid var(--line);background:var(--field);color:var(--muted);
+  font:inherit;font-size:11.5px;line-height:1;cursor:pointer;touch-action:manipulation;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:color .16s var(--ease),border-color .16s var(--ease)}
+.cm-manage.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 38%,var(--line));
+  background:color-mix(in srgb,var(--accent) 10%,var(--field))}
+/* 删除按钮平时不占位：管理模式下才出现，避免手滑 */
+.cm-del{display:none;flex:0 0 auto;font:inherit;font-size:11px;color:var(--muted);background:none;
+  border:0;padding:3px 0;cursor:pointer;touch-action:manipulation;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cm-list.managing .cm-del{display:inline-block}
+.cm-del.arm{color:var(--danger)}
+.cm-del:disabled{opacity:.5}
+.cm-more{padding:14px 0 0;text-align:center}
+.cm-more-btn{font:inherit;font-size:12px;padding:8px 16px;border-radius:10px;border:.5px solid var(--line);
+  background:var(--field);color:var(--muted);cursor:pointer;touch-action:manipulation;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cm-more-btn:disabled{opacity:.6}
 
 .pk-stamp{flex:1;text-align:right;font-size:10.5px;color:var(--faint);font-variant-numeric:tabular-nums;
   background:none;border:0;box-shadow:none;padding:2px 0 2px 12px;
@@ -1365,8 +1384,12 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet-panel drawer-panel from-right" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
     <h2 id="cmTitle">最新评论</h2>
+    <button class="cm-manage" id="cmManage" type="button" aria-pressed="false">管理</button>
     <p class="sub" id="cmSub">加载中…</p>
     <div class="cm-list" id="cmList"></div>
+    <div class="cm-more" id="cmMore" hidden>
+      <button class="cm-more-btn" id="cmMoreBtn" type="button">加载更多（8 楼）</button>
+    </div>
     <div class="btns" style="margin-top:16px"><button class="btn btn-ghost" data-close>收起</button></div>
   </div>
 </div>
@@ -1579,7 +1602,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       <p class="ai-scope" id="aiScope"></p>
 
       <div class="ai-seg" id="aiModes" role="group" aria-label="润色模式">
-        <button type="button" data-mode="polish" class="on">自然润色</button>
+        <button type="button" data-mode="freestyle" class="on">FreeStyle</button>
         <button type="button" data-mode="tighten">精简表达</button>
         <button type="button" data-mode="proofread">仅纠错</button>
       </div>
@@ -4007,7 +4030,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
   var aiState = {
     open: false,
     busy: false,
-    mode: 'polish',
+    mode: 'freestyle',
     scope: 'document',
     source: '',
     start: 0,
@@ -5129,6 +5152,9 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 
   var SITE_ORIGIN = 'https://hux.ink';
   var commentsLoading = false;
+  var commentsManage = false;
+  // 翻页状态按「楼」记：offset 是已经消费掉的楼位数，由服务端回传，不靠页面自己数
+  var commentsPage = { offset: 0, hasMore: false, total: 0, threads: 0, deleted: 0 };
 
   function stampAgo(sec) {
     var ts = Number(sec) * 1000;
@@ -5164,31 +5190,155 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       openSheet('sheetLogin');
       return;
     }
+    // 每次打开都回到第一页、退出管理模式：抽屉关着的时候状态留着只会让人下一次误删
+    setCommentsManage(false);
+    commentsPage = { offset: 0, hasMore: false, total: 0, threads: 0, deleted: 0 };
     openSheet('sheetComments');
-    loadComments();
+    loadComments(false);
   }
 
-  function loadComments() {
+  /** 一到两行字的副标题：已加载多少楼、总共多少条。 */
+  function paintCommentsSub() {
+    var shown = $('cmList').querySelectorAll('.cm-thread').length;
+    var total = Math.max(commentsPage.total - commentsPage.deleted, shown);
+    if (!shown) {
+      $('cmSub').textContent = commentsManage ? '已经没有评论了' : '还没有人留言';
+      return;
+    }
+    // 管理模式也保留条数：删到一半心里得有个数
+    $('cmSub').textContent = commentsManage
+      ? '管理模式 · 共 ' + total + ' 条'
+      : '已加载 ' + shown + ' 楼 · 共 ' + total + ' 条';
+  }
+
+  function paintCommentsMore() {
+    var wrap = $('cmMore');
+    var btn = $('cmMoreBtn');
+    var shown = $('cmList').querySelectorAll('.cm-thread').length;
+    if (!shown || !commentsPage.hasMore) {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    btn.disabled = commentsLoading;
+    btn.textContent = commentsLoading ? '加载中…' : '加载更多（8 楼）';
+  }
+
+  function loadComments(more) {
     if (commentsLoading) return;
     commentsLoading = true;
-    $('cmSub').textContent = '加载中…';
+    var offset = more ? commentsPage.offset : 0;
+    // 首屏 15 楼，之后每次补 8 楼
+    var limit = more ? 8 : 15;
+    if (more) {
+      $('cmMoreBtn').disabled = true;
+      $('cmMoreBtn').textContent = '加载中…';
+    } else {
+      $('cmSub').textContent = '加载中…';
+      $('cmMore').hidden = true;
+    }
     // tree=1：服务端按「楼」取，窗口里出现的每一楼都补齐楼主与全部回复，
     // 页面拿到的每一组都是完整线程，不会出现只有一句「+1」却不知道在回谁
-    api('/api/comments/admin?status=all&limit=15&tree=1').then(function (data) {
-      var groups = data.groups || [];
-      $('cmSub').textContent = groups.length
-        ? '最新 ' + groups.length + ' 楼 · 共 ' + (data.total || groups.length) + ' 条'
-        : '还没有人留言';
-      renderComments(groups);
-    }).catch(function (error) {
-      $('cmSub').textContent = '读不出来：' + (error.message || '网络问题');
-    }).then(function () { commentsLoading = false; });
+    api('/api/comments/admin?status=all&limit=' + limit + '&offset=' + offset + '&tree=1')
+      .then(function (data) {
+        var groups = data.groups || [];
+        commentsPage.offset = Number(data.offset || offset + limit);
+        commentsPage.hasMore = !!data.hasMore;
+        commentsPage.total = Number(data.total || 0);
+        commentsPage.threads = Number(data.threads || groups.length);
+        if (!more) $('cmList').innerHTML = '';
+        renderComments(groups);
+        paintCommentsSub();
+        paintCommentsMore();
+      })
+      .catch(function (error) {
+        $('cmSub').textContent = '读不出来：' + (error.message || '网络问题');
+        $('cmMore').hidden = true;
+      })
+      .then(function () {
+        commentsLoading = false;
+        paintCommentsMore();
+      });
+  }
+
+  function setCommentsManage(on) {
+    commentsManage = !!on;
+    var list = $('cmList');
+    var btn = $('cmManage');
+    list.classList.toggle('managing', commentsManage);
+    btn.classList.toggle('on', commentsManage);
+    btn.textContent = commentsManage ? '完成' : '管理';
+    btn.setAttribute('aria-pressed', commentsManage ? 'true' : 'false');
+    // 退出管理时把「确认删除」的待确认态一起清掉，下一次点进来还是干净的
+    list.querySelectorAll('.cm-del.arm').forEach(function (del) {
+      if (del._disarm) del._disarm();
+    });
+    paintCommentsSub();
+  }
+
+  /**
+   * 删除一条：两段式，第一下只是把按钮变成「确认删除」，4 秒后自己退回。
+   * 手机上这一下很容易误触，弹原生 confirm 又丑又打断滚动，就地确认更好用。
+   */
+  function bindDelete(btn, row, body) {
+    var timer = 0;
+    function disarm() {
+      clearTimeout(timer);
+      timer = 0;
+      btn.classList.remove('arm');
+      btn.textContent = '删除';
+      btn.dataset.armed = '';
+    }
+    btn._disarm = disarm;
+
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        btn.classList.add('arm');
+        btn.textContent = '确认删除';
+        timer = setTimeout(disarm, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      var isRoot = body.classList.contains('cm-thread-body');
+      var threadEl = body.closest('.cm-thread');
+      var repliesCount = threadEl ? threadEl.querySelectorAll('.cm-replies .cm-body').length : 0;
+      btn.disabled = true;
+      btn.textContent = '删除中…';
+      api('/api/comments/admin', {
+        method: 'POST',
+        body: { action: 'delete', id: Number(row.id) }
+      }).then(function () {
+        if (isRoot) {
+          // 楼主被删，整楼都不该留：服务端也是这么处理的
+          if (threadEl) threadEl.remove();
+          commentsPage.deleted += 1 + repliesCount;
+        } else {
+          var rails = body.parentNode;
+          body.remove();
+          if (rails && rails.classList.contains('cm-replies') && !rails.querySelector('.cm-body')) {
+            rails.remove();
+          }
+          commentsPage.deleted += 1;
+        }
+        var list = $('cmList');
+        if (!list.querySelector('.cm-thread')) list.appendChild(el('div', 'cm-empty', '这里静悄悄的'));
+        paintCommentsSub();
+        paintCommentsMore();
+        toast('已删除', 'ok', 1400);
+      }).catch(function (error) {
+        disarm();
+        btn.disabled = false;
+        toast(error.message || '没删掉，再试一次', 'err', 3000);
+      });
+    });
   }
 
   /** 一条评论的正文（昵称、时间、内容、出处与回复按钮）。 */
   function commentBody(row, options) {
     var opts = options || {};
-    var body = el('div', 'cm-body' + (opts.sub ? ' cm-sub' : ''));
+    var body = el('div', 'cm-body' + (opts.sub ? ' cm-sub' : ' cm-thread-body'));
     body.dataset.id = String(row.id);
 
     var top = el('div', 'cm-top');
@@ -5222,22 +5372,28 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     var replyBtn = el('button', 'cm-reply', '回复');
     replyBtn.type = 'button';
     foot.appendChild(replyBtn);
+    // 删除按钮一直在 DOM 里，只是平时不显示：管理模式下不用重渲染整棵列表
+    var delBtn = el('button', 'cm-del', '删除');
+    delBtn.type = 'button';
+    delBtn.setAttribute('aria-label', '删除这条评论');
+    foot.appendChild(delBtn);
     body.appendChild(foot);
 
     replyBtn.addEventListener('click', function () {
       openReplyForm(opts.host || body, row, replyBtn, opts.sub);
     });
+    bindDelete(delBtn, row, body);
     return body;
   }
 
   function renderComments(groups) {
     var list = $('cmList');
-    list.innerHTML = '';
-    if (!groups.length) {
-      list.appendChild(el('div', 'cm-empty', '这里静悄悄的'));
-      return;
-    }
+    var empty = list.querySelector('.cm-empty');
+    if (empty) empty.remove();
     groups.forEach(function (group) {
+      // 按楼翻页理论上不会重出；但服务端会滤掉楼主已被删的楼，游标多走一格时
+      // 仍可能带回同一楼，这时以已经在页面上的那份为准
+      if (list.querySelector('.cm-thread[data-id="' + group.id + '"]')) return;
       var thread = el('div', 'cm-thread');
       thread.dataset.id = String(group.id);
       thread.appendChild(commentBody(group, {}));
@@ -5261,6 +5417,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       }
       list.appendChild(thread);
     });
+    if (!list.querySelector('.cm-thread')) list.appendChild(el('div', 'cm-empty', '这里静悄悄的'));
   }
 
   function openReplyForm(host, row, btn, inThread) {
@@ -5320,6 +5477,13 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       }
     });
   }
+
+  $('cmManage').addEventListener('click', function () {
+    setCommentsManage(!commentsManage);
+  });
+  $('cmMoreBtn').addEventListener('click', function () {
+    loadComments(true);
+  });
 
   function loadDesk(force) {
     if (deskLoading) return;

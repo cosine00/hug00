@@ -74,18 +74,36 @@ beforeEach(() => {
 /* ------------------------------ 提示词 ------------------------------ */
 
 test('三种模式各自带上自己的任务说明', () => {
-  const polish = buildMessages({ text: 'x', mode: 'polish' })[0].content;
+  const freestyle = buildMessages({ text: 'x', mode: 'freestyle' })[0].content;
   const tighten = buildMessages({ text: 'x', mode: 'tighten' })[0].content;
   const proofread = buildMessages({ text: 'x', mode: 'proofread' })[0].content;
 
-  assert.match(polish, /改动要克制/);
+  assert.match(freestyle, /个人写作风格规范/);
   assert.match(tighten, /删掉多余的修饰/);
   assert.match(proofread, /能不改就不改/);
-  assert.notEqual(polish, tighten);
+  assert.notEqual(freestyle, tighten);
 });
 
-test('系统提示里必须写明风格底线和 Markdown 硬约束', () => {
+test('FreeStyle 是默认模式，也是认不出的 mode 的落点', () => {
+  const fallback = buildMessages({ text: 'x' })[0].content;
+  assert.match(fallback, /个人写作风格规范/);
+  // 旧页面（缓存里的前端）还会发 polish，它必须落到 FreeStyle，而不是回到老提示词
+  assert.equal(buildMessages({ text: 'x', mode: 'polish' })[0].content, fallback);
+});
+
+test('FreeStyle 带上作者原文里的关键红线，且不跟通用 STYLE_RULES 混写', () => {
   const system = buildMessages({ text: 'x' })[0].content;
+  for (const rule of ['忠于原文', '降噪不降味', '纠错不脑补', '直角引号', '不是我的代笔作者']) {
+    assert.ok(system.includes(rule), `FreeStyle 里缺少「${rule}」`);
+  }
+  // 两套规则拼在一起会让模型摇摆，所以通用那套不该出现
+  assert.ok(!system.includes('你是一位中文博客作者的文字编辑'));
+  // Markdown 结构这类硬需求仍然要补上
+  assert.match(system, /代码块内部内容、图片与链接地址一律原样保留/);
+});
+
+test('非 FreeStyle 的两个模式仍带通用风格底线与 Markdown 硬约束', () => {
+  const system = buildMessages({ text: 'x', mode: 'tighten' })[0].content;
   for (const rule of ['不升华主题', '不要合并段落', '个人博客', '逐字保留全部标记', '代码块内部一个字符都不许改', 'front matter']) {
     assert.ok(system.includes(rule), `提示词里缺少「${rule}」`);
   }
@@ -96,7 +114,7 @@ test('系统提示里必须写明风格底线和 Markdown 硬约束', () => {
 test('自定义要求追加在最后，且不能越过硬约束', () => {
   const system = buildMessages({ text: 'x', instruction: '把「我觉得」改成「我认为」' })[0].content;
   assert.match(system, /【作者的补充要求】\n把「我觉得」改成「我认为」/);
-  assert.match(system, /以硬约束为准/);
+  assert.match(system, /冲突时，以那些约束为准/);
 });
 
 test('选中片段与整篇的上下文说明不同', () => {
@@ -107,7 +125,7 @@ test('选中片段与整篇的上下文说明不同', () => {
 });
 
 test('原文只作为 user 消息，不再套一层说明', () => {
-  const messages = buildMessages({ text: '# 标题\n\n正文', mode: 'polish' });
+  const messages = buildMessages({ text: '# 标题\n\n正文', mode: 'freestyle' });
   assert.equal(messages.length, 2);
   assert.equal(messages[1].role, 'user');
   assert.equal(messages[1].content, '# 标题\n\n正文');
@@ -180,11 +198,11 @@ test('模型名可以在 vars 里换掉，不能由客户端指定', async () =>
   assert.equal(JSON.parse(calls[1].body).model, 'deepseek-flash');
 });
 
-test('非法的 mode 退回自然润色，补充要求截到 200 字', async () => {
+test('非法的 mode 退回 FreeStyle，补充要求截到 200 字', async () => {
   upstreamOk('ok');
   await handlePolish(polishRequest({ text: '原文', mode: 'rewrite-everything', instruction: '要'.repeat(500) }), env);
   const sent = JSON.parse(calls[0].body);
-  assert.equal(sent.temperature, 0.65);
+  assert.equal(sent.temperature, 0.6);
   assert.ok(sent.messages[0].content.includes('要'.repeat(200)));
   assert.ok(!sent.messages[0].content.includes('要'.repeat(201)));
 });
