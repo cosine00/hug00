@@ -1,0 +1,495 @@
+{{- /*
+  首页分栏线上的「最近动态」。
+
+  只放图标，不展开任何文字：正文区本来就有最新文章和最新哔哔两块，
+  线上再铺一遍摘要只会把首页变长。细节放在悬停浮窗里，鼠标离开就收起。
+
+  数据来源两类：
+    · 哔哔 / 运动 / 足迹 / 阅读 / 观影 → assets/timeline.json
+      （scripts/build-timeline.mjs 生成，运动还带一条算好的小轨迹 path）
+    · 博客文章 → .Site.RegularPages，因为只有 .RelPermalink 是永远正确的地址，
+      自己拼 /posts/:slug/ 迟早会在某篇没写 slug 的文章上出错。
+
+  连续同类折叠：发哔哔的频率远高于写文章、跑步，直接按时间取 12 条很容易
+  整条线全是哔哔。规则是同一类连续最多露 3 个，第 4 个起收成一枚省略号，
+  悬停时把被收掉的那几条一次列出来。
+
+  兜底：阅读、观影这类一年也没几回的记录，按时间取 12 条时永远排不进来，
+  整条线上就再也不会出现那枚图标。所以时间窗取完之后，凡是「一个都没露面」
+  的类别，把它最新的一条补在下面——注意只有前面确实没取到才补，
+  已经出现过（哪怕只是被折叠进去的）就不重复放。
+
+  只在首页渲染（home.html 里引用），其它页面完全不加载。
+*/ -}}
+
+{{- $asset := resources.Get "timeline.json" -}}
+{{- $items := slice -}}
+{{- with $asset -}}
+  {{- range ($asset | transform.Unmarshal) -}}
+    {{- $items = $items | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range where .Site.RegularPages "Section" "posts" -}}
+  {{- if not .Draft -}}
+    {{- $items = $items | append (dict
+      "kind" "post"
+      "ts" .Date.Unix
+      "label" (.Date.Format "01.02 15:04")
+      "title" .Title
+      "text" (.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 110 "")
+      "meta" (delimit (.Params.tags | default (slice)) " · ")
+      "url" .RelPermalink
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* 同类型连续超过 3 条就折叠，所以先按时间排完再分组，最后才截断。 */ -}}
+{{- /* 线上最多 11 枚（含兜底）：枚数由脚本按视口高度均分，间距不会松到
+       散架，也不会挤成一串。兜底要占位，所以时间窗得先让出来——先按 11 条
+       试算缺哪些类别，缺几类就把时间窗减几条；减掉尾巴上那一条可能又让某个
+       类别消失，所以再核一遍，一直减到不再变为止。 */ -}}
+{{- $cap := 11 -}}
+{{- $kinds := slice "post" "move" "place" "book" "movie" "memo" -}}
+{{- $sorted := sort $items "ts" "desc" -}}
+
+{{- $rows := slice -}}
+{{- $prev := "__start__" -}}
+{{- $run := 0 -}}
+{{- range $sorted -}}
+  {{- $k := .kind -}}
+  {{- if eq $k $prev -}}
+    {{- $run = add $run 1 -}}
+  {{- else -}}
+    {{- $prev = $k -}}
+    {{- $run = 1 -}}
+  {{- end -}}
+  {{- if le $run 3 -}}
+    {{- $rows = $rows | append (dict "kind" $k "items" (slice .)) -}}
+  {{- else if eq $run 4 -}}
+    {{- /* 第 4 条开一个新的「省略号」行，后面同类的都往这一行里塞 */ -}}
+    {{- $rows = $rows | append (dict "kind" $k "items" (slice .)) -}}
+  {{- else -}}
+    {{- $lastIdx := sub (len $rows) 1 -}}
+    {{- $grow := (index $rows $lastIdx).items | append . -}}
+    {{- $rows = (first $lastIdx $rows) | append (dict "kind" $k "items" $grow) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $keep := $cap -}}
+{{- range seq 1 8 -}}
+  {{- $probe := first $keep $rows -}}
+  {{- $seen := slice -}}
+  {{- range $probe -}}
+    {{- $seen = $seen | append (printf "%v" .kind) -}}
+  {{- end -}}
+  {{- $miss := 0 -}}
+  {{- range $kinds -}}
+    {{- if not (in $seen .) -}}{{- $miss = add $miss 1 -}}{{- end -}}
+  {{- end -}}
+  {{- $want := sub $cap $miss -}}
+  {{- if lt $want $keep -}}{{- $keep = $want -}}{{- end -}}
+{{- end -}}
+
+{{- $timeRows := first $keep $rows -}}
+{{- $rest := after $keep $rows -}}
+
+{{- /* 兜底：时间窗里一个都没出现的类别，把它的最新一条补在最下面。
+       只在「前面真没取到」的时候补，取到过的类别不重复。 */ -}}
+{{- $have := slice -}}
+{{- range $timeRows -}}
+  {{- $have = $have | append (printf "%v" .kind) -}}
+{{- end -}}
+{{- $fb := slice -}}
+{{- range $kinds -}}
+  {{- $want := . -}}
+  {{- if not (in $have $want) -}}
+    {{- $hit := false -}}
+    {{- range $rest -}}
+      {{- if and (not $hit) (eq .kind $want) -}}{{- $hit = . -}}{{- end -}}
+    {{- end -}}
+    {{- with $hit -}}
+      {{- $one := index .items 0 -}}
+      {{- $fb = $fb | append (dict "kind" $want "items" .items "fallback" true "ts" $one.ts) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* 两条以上兜底时按时间倒序排，别让「阅读」永远压在「观影」上面 */ -}}
+{{- $fb = sort $fb "ts" "desc" -}}
+{{- $top := slice -}}
+{{- range $timeRows -}}{{- $top = $top | append . -}}{{- end -}}
+{{- range $fb -}}{{- $top = $top | append . -}}{{- end -}}
+
+{{- /* Lucide 风格的细线图标：24 网格、1.9 描边，不套外圈，靠形状区分类型 */ -}}
+{{- $icon := dict
+  "memo" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.7 11.6a8.2 8.2 0 0 1-11.9 7.3L4 20.3l1.4-4.6A8.2 8.2 0 1 1 20.7 11.6z"/></svg>`
+  "post" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3.6H7.6A1.6 1.6 0 0 0 6 5.2v13.6a1.6 1.6 0 0 0 1.6 1.6h8.8a1.6 1.6 0 0 0 1.6-1.6V7.6z"/><path d="M14 3.6v4h4"/><path d="M9 12.4h6M9 16h4"/></svg>`
+  "move" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12.6h3.1L8.3 5.8l3.9 12.1 2.5-7.3 1.6 2h4.7"/></svg>`
+  "place" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.8c4.3-4.1 6.4-7.3 6.4-10.1a6.4 6.4 0 1 0-12.8 0c0 2.8 2.1 6 6.4 10.1z"/><circle cx="12" cy="10.4" r="2.3"/></svg>`
+  "book" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.9C10.4 5.4 8.4 4.9 4.4 4.9v12.3c4 0 6 .5 7.6 2 1.6-1.5 3.6-2 7.6-2V4.9c-4 0-6 .5-7.6 2z"/><path d="M12 6.9v12.3"/></svg>`
+  "movie" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="5.2" width="17.6" height="12.6" rx="2.1"/><path d="M10.4 9.4 15 11.5l-4.6 2.1z"/></svg>`
+  "more" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5.6" r="1.72" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.72" fill="currentColor" stroke="none"/><circle cx="12" cy="18.4" r="1.72" fill="currentColor" stroke="none"/></svg>`
+-}}
+
+{{- $name := dict "memo" "哔哔" "post" "文章" "move" "运动" "place" "足迹" "book" "阅读" "movie" "观影" -}}
+{{- /* 省略号那枚收起来的都是同一类，点它就跳到那个类的列表页 */ -}}
+{{- $index := dict "memo" "/bb/" "post" "/posts/" "move" "/exercise/" "place" "/footprints/" "book" "/books/" "movie" "/movies/" -}}
+{{- /* 图片角标：和哔哔条目里那枚相机按钮同一套图形 */ -}}
+{{- $picIcon := `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 4.5-4.5 3.5 3 2.5-2.5 5.5 5"/></svg>` -}}
+
+<style>
+  /* 只在首页用：这条轨钉在视口上，不是页面的绝对定位。
+     首页比一屏长，绝对定位的图标会跟着正文一起滚走；改成 fixed 之后，
+     图标始终停在当前能看见的那段分割线上，滚到哪都在。
+     left / top / height 由页面脚本按 .main 的实时位置算，不写死。 */
+  body.home .main{position:relative}
+
+  .tl-rail{
+    position:fixed; left:0; top:0; width:0; height:0; z-index:40;
+    font-family:var(--font-sans, -apple-system, "PingFang SC", sans-serif);
+  }
+  /* 行距由脚本按「可见高度 − 节点占用」均分，这里只留一个兜底值 */
+  .tl-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:44px}
+  /* 每格只装一枚 18px 的图标：用 flex 排，模板里的换行空白就不会撑出一行文字高度，
+     行距才算得准（页面脚本按 18px 一格往下算）。 */
+  .tl-item{position:relative; display:flex; align-items:center; justify-content:flex-start; margin:0}
+
+  /* 类型色：和灰色各掺一半，常驻但不抢眼；悬停时才回到纯色。
+     六个色值参考 1900.live 的分类色，饱和度比原色低一档，配纸面底色不刺眼。 */
+  /* 色相按 174 / 245 / 275 / 330 / 23 / 78 分六段，相邻两段都在 50° 以上，
+     明度都在 OKLCH 的 49%~60% 这一档（用 ΔE 验过，最弱的一对也有 13）。
+     青色给最高频的哔哔，靛蓝直接借主题 accent，其余四个各占光谱的一段。 */
+  .tl-item[data-kind=memo]{--tl-c:#0d9488}   /* 青绿 · 174° */
+  .tl-item[data-kind=post]{--tl-c:var(--accent, #6870a8)}  /* 靛 · 主题色，245° */
+  .tl-item[data-kind=move]{--tl-c:#5f7d0c}   /* 苔绿 · 78° */
+  .tl-item[data-kind=place]{--tl-c:#c2410c}  /* 砖橘 · 23° */
+  .tl-item[data-kind=book]{--tl-c:#a8206a}   /* 玫紫 · 330° */
+  .tl-item[data-kind=movie]{--tl-c:#7c3aed}  /* 紫 · 275° */
+
+  /* 节点本身透明：没有底板、没有外圈。竖线要在图标处断开，只能靠底下这层
+     和正文同色的柔边 —— 否则 2px 的黑线会从气泡图标中间穿过去。 */
+  .tl-node{
+    position:relative; display:grid; place-items:center; width:18px; height:18px;
+    margin:0; padding:0; border:0; background:transparent;
+    color:color-mix(in srgb, var(--tl-c) 88%, var(--muted, #707673));
+    text-decoration:none; cursor:pointer; transform:translateX(-50%);
+    transition:color .16s ease, transform .16s ease;
+  }
+  .tl-node::before{
+    content:""; position:absolute; left:50%; top:50%; width:17px; height:17px;
+    border-radius:50%; background:var(--page-bg, #fafafa); transform:translate(-50%, -50%);
+    z-index:-1;
+  }
+  .tl-node svg{
+    width:13px; height:13px; display:block; overflow:visible;
+    fill:none; stroke:currentColor; stroke-width:1.9;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .tl-node:hover, .tl-node:focus-visible{
+    color:var(--tl-c);
+    transform:translateX(-50%) scale(1.16);
+    outline:none;
+  }
+  .tl-node:focus-visible{outline:2px solid var(--tl-c); outline-offset:3px; border-radius:3px}
+  /* 折叠节点不是一条记录而是一组，压暗一点，和真记录区分开 */
+  .tl-item.is-more .tl-node{color:color-mix(in srgb, var(--tl-c) 70%, var(--muted, #707673))}
+
+  /* 兜底节点：不在时间窗里，只是替这一类占个位，再压暗一档。
+     第一条兜底上面画一道小切口，说明「以下是比较早的」。 */
+  .tl-item.is-fallback .tl-node{color:color-mix(in srgb, var(--tl-c) 58%, var(--muted, #707673))}
+  .tl-item.is-fb-first::before{
+    content:""; position:absolute; left:0; top:calc(-1 * var(--tl-cut, 22px)); width:11px; height:1px;
+    background:color-mix(in srgb, var(--muted, #707673) 40%, transparent);
+    transform:translateX(-50%); pointer-events:none;
+  }
+
+  /* ------------------------------ 悬停浮窗 ------------------------------ */
+  /* 圆角卡片 + 左侧一个指向图标的小三角，没有描边，只靠影子浮起来。 */
+  .tl-pop{
+    position:absolute; left:21px; top:-6px; width:min(300px, 34vw);
+    padding:14px 17px 15px; border-radius:15px;
+    /* 磨砂玻璃：本身半透明 + 背后来一层模糊，卡片后面的正文会化成色块，
+       文字仍然压在实色上，所以可读性不受影响。 */
+    background:linear-gradient(158deg,
+      color-mix(in srgb, var(--surface, #fff) 86%, transparent) 0%,
+      color-mix(in srgb, var(--surface, #fff) 72%, transparent) 52%,
+      color-mix(in srgb, var(--surface, #fff) 64%, transparent) 100%);
+    color:var(--text, #2f3332);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+    backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid color-mix(in srgb, var(--tl-c) 62%, transparent);
+    box-shadow:0 18px 40px -14px color-mix(in srgb, var(--shadow, #000) 52%, transparent),
+               0 2px 8px -3px color-mix(in srgb, var(--shadow, #000) 26%, transparent),
+               inset 0 1px 0 rgba(255, 255, 255, .38);
+    opacity:0; visibility:hidden; transform:translateY(-3px) scale(.986);
+    transform-origin:left top; cursor:pointer;
+    transition:opacity .14s ease, transform .16s ease, visibility .14s;
+    pointer-events:none; z-index:20;
+  }
+  /* 指向图标的小尖：一个 45° 的方块，只留左下两条边，转过来正好是个「<」。
+     两条边的颜色和卡片边框一样，往下接到左边框上，轮廓就整个连起来了。
+     （之前是把一块玻璃裁成三角，尖又正好压在圆角上，左上角才会缺一块。） */
+  .tl-pop::before{
+    content:""; position:absolute; left:-4.5px; top:calc(var(--tl-tri, 21px) - 3.5px); width:7px; height:7px;
+    border-left:1px solid color-mix(in srgb, var(--tl-c) 62%, transparent);
+    border-bottom:1px solid color-mix(in srgb, var(--tl-c) 62%, transparent);
+    border-bottom-left-radius:1.5px;
+    background:color-mix(in srgb, var(--surface, #fff) 90%, transparent);
+    transform:rotate(45deg);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+    backdrop-filter:blur(22px) saturate(180%);
+  }
+  .tl-item:hover .tl-pop, .tl-item:focus-within .tl-pop{
+    opacity:1; visibility:visible; transform:translateY(0) scale(1); pointer-events:auto;
+  }
+  .tl-pop-c{position:relative; z-index:1}
+
+  /* 轨迹当底纹铺在整张卡上：不再单独占一块，文字直接压在上面。
+     用 xMidYMid/无描边缩放，卡片被文字撑高时轨迹跟着微微变形也不至于糊。 */
+  .tl-pop-bg{
+    position:absolute; inset:0; z-index:0; border-radius:inherit; overflow:hidden;
+    pointer-events:none; color:var(--tl-c); opacity:.62;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1px);
+    background-size:24px 24px; background-position:center;
+  }
+  .tl-pop-bg svg{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .tl-pop-bg path{fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .tl-pop-bg .tl-track-s{fill:currentColor; stroke:none; opacity:.9}
+  .tl-pop-bg .tl-track-e{fill:none; stroke:currentColor; stroke-width:2}
+  /* 上下两端把轨迹压淡，保证标题和末尾那行数据不被线条搅乱 */
+  .tl-pop-fade{
+    position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(to bottom,
+      color-mix(in srgb, var(--surface, #fff) 62%, transparent) 0%, transparent 18%,
+      transparent 76%, color-mix(in srgb, var(--surface, #fff) 48%, transparent) 100%);
+  }
+
+  .tl-pop-k{
+    display:flex; align-items:baseline; gap:6px;
+    font-size:11px; letter-spacing:.02em; color:var(--faint, #9ba09d);
+    font-variant-numeric:tabular-nums;
+  }
+  .tl-pop-k b{font-weight:600; color:var(--tl-c); letter-spacing:.04em}
+  .tl-pop-k .tl-earlier{
+    margin-left:auto; padding-left:8px; font-size:10px; letter-spacing:.06em;
+    color:var(--faint, #9ba09d);
+  }
+  .tl-pop-t{
+    margin:6px 0 0; font-size:14.5px; line-height:1.5; font-weight:600;
+    color:var(--text-strong, #171a19);
+  }
+  .tl-pop-x{margin:5px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted, #707673)}
+  .tl-pop-x:empty{display:none}
+  /* 哔哔自己的样子：一整段不分层、常规字重、字距略松，和首页那条哔哔一致 */
+  .tl-pop-memo{
+    margin:6px 0 0; font-size:13.5px; line-height:1.8; letter-spacing:.4px;
+    font-weight:400; color:var(--text, #3b3d42);
+  }
+  .tl-pop-meta{margin:7px 0 0; font-size:11.5px; color:var(--faint, #9ba09d); font-variant-numeric:tabular-nums}
+  .tl-pop-meta:empty{display:none}
+
+  /* 图片张数：相机图标 + 角标，和哔哔条目里那枚按钮一样挂着数字 */
+  .tl-pic{
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    width:14px; height:14px; margin:0 0 0 5px; vertical-align:-2px;
+    color:var(--tl-c); appearance:none; background:none; border:0; padding:0;
+  }
+  .tl-pic svg{
+    width:14px; height:14px; display:block; fill:none; stroke:currentColor; stroke-width:1.8;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .tl-pic b{
+    position:absolute; left:9px; top:-6px; min-width:13px; height:13px; padding:0 3px;
+    box-sizing:border-box; border-radius:999px; background:var(--tl-c);
+    border:1.5px solid color-mix(in srgb, var(--surface, #fff) 78%, transparent); color:var(--surface, #fff);
+    font:600 9px/10px var(--font-sans, sans-serif); text-align:center; letter-spacing:0;
+  }
+  /* 折叠节点里被收起来的那几条：一行一条，只给日期和一句话 */
+  .tl-mrow{
+    display:flex; align-items:baseline; gap:7px; margin:6px 0 0;
+    font-size:12.5px; line-height:1.55; color:var(--text, #2f3332);
+  }
+  .tl-mrow i{
+    flex:0 0 auto; font-style:normal; font-size:10.5px; color:var(--faint, #9ba09d);
+    font-variant-numeric:tabular-nums;
+  }
+  .tl-mrow span{
+    flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .tl-mmore{
+    margin:7px 0 0; font-size:11px; color:var(--faint, #9ba09d); letter-spacing:.02em;
+  }
+  .tl-mmore em{font-style:normal; color:var(--tl-c)}
+
+  /* 窄屏没有左右分栏，这条轨就没有立足之地，直接收掉 */
+  @media screen and (max-width:960px){
+    .tl-rail{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tl-node, .tl-pop{transition:none}
+  }
+</style>
+
+{{- if $top -}}
+<aside class="tl-rail" id="tlRail" aria-label="最近动态">
+  <ol class="tl-list">
+    {{- $idx := 0 -}}
+    {{- $fbFrom := len $timeRows -}}
+    {{- range $top -}}
+    {{- $k := .kind -}}
+    {{- $who := index $name $k | default "动态" -}}
+    {{- $many := gt (len .items) 1 -}}
+    {{- $isFb := default false .fallback -}}
+    {{- $cls := cond $isFb "tl-item is-fallback" "tl-item" -}}
+    {{- if and $isFb (eq $idx $fbFrom) -}}{{- $cls = printf "%s is-fb-first" $cls -}}{{- end -}}
+    {{- if $many -}}
+      {{- $n := len .items -}}
+      {{- $where := printf "%s 等 %d 条 · 已折叠" $who $n -}}
+      <li class="{{ $cls }} is-more" data-kind="{{ $k }}" data-count="{{ $n }}">
+        <a class="tl-node" href="{{ index $index $k | default "/" }}" aria-label="{{ $where }}">
+          {{ index $icon "more" | safeHTML }}
+        </a>
+        <div class="tl-pop" role="tooltip">
+          <div class="tl-pop-c">
+            <div class="tl-pop-k"><b>{{ $who }}</b><span>{{ $n }} 条 · 已折叠</span></div>
+            {{- range first 4 .items -}}
+            <p class="tl-mrow"><i>{{ .label }}</i><span>{{ .title }}</span></p>
+            {{- end -}}
+            {{- if gt $n 4 -}}
+            <p class="tl-mmore">还有 <em>{{ sub $n 4 }}</em> 条，点开看全部</p>
+            {{- else -}}
+            <p class="tl-mmore">点开看全部</p>
+            {{- end -}}
+          </div>
+        </div>
+      </li>
+    {{- else -}}
+      {{- range .items -}}
+      {{- $earlier := cond $isFb "较早的 · " "" -}}
+      <li class="{{ $cls }}" data-kind="{{ $k }}"{{ if $isFb }} data-fallback="1"{{ end }}>
+        <a class="tl-node" href="{{ .url }}" aria-label="{{ $earlier }}{{ $who }}：{{ .label }} {{ .title }}">
+          {{ index $icon $k | default (index $icon "post") | safeHTML }}
+        </a>
+        <div class="tl-pop" role="tooltip">
+          {{- if eq $k "move" -}}
+            {{- with .track -}}
+            <div class="tl-pop-bg" aria-hidden="true"><svg viewBox="0 0 300 92" preserveAspectRatio="none">
+              <path d="{{ .d }}" vector-effect="non-scaling-stroke"/>
+              <circle class="tl-track-s" cx="{{ index .s 0 }}" cy="{{ index .s 1 }}" r="2.6"/>
+              <circle class="tl-track-e" cx="{{ index .e 0 }}" cy="{{ index .e 1 }}" r="3"/>
+            </svg></div>
+            <div class="tl-pop-fade" aria-hidden="true"></div>
+            {{- end -}}
+          {{- end -}}
+          <div class="tl-pop-c">
+            <div class="tl-pop-k"><b>{{ $who }}</b><span>{{ .label }}</span>{{ if $isFb }}<span class="tl-earlier">较早</span>{{ end }}</div>
+            {{- if eq $k "memo" -}}
+              {{- $body := .full | default .title -}}
+              <p class="tl-pop-memo">{{ $body }}{{ if and (gt (int (or .pics 0)) 0) }}<span class="tl-pic" aria-label="{{ .pics }} 张图">{{ $picIcon | safeHTML }}<b>{{ .pics }}</b></span>{{ end }}</p>
+            {{- else -}}
+              <p class="tl-pop-t">{{ .title }}</p>
+              {{- $text := .text | replaceRE "\\s+" " " | strings.TrimSpace -}}
+              {{- if and (eq $k "post") $text (not (findRE "[。！？!?…]$" $text)) -}}
+                {{- $text = printf "%s…" $text -}}
+              {{- end -}}
+              <p class="tl-pop-x">{{ $text }}</p>
+            {{- end -}}
+            {{- with .meta }}<p class="tl-pop-meta">{{ . }}</p>{{ end }}
+          </div>
+        </div>
+      </li>
+      {{- end -}}
+    {{- end -}}
+    {{- $idx = add $idx 1 -}}
+    {{- end -}}
+  </ol>
+</aside>
+
+<script>
+  (function () {
+    var rail = document.getElementById('tlRail');
+    if (!rail) return;
+    var list = rail.querySelector('.tl-list');
+    var items = list ? list.children : [];
+    var GAP = 12;
+
+    var main = document.querySelector('.main');
+    var PAD = 56;    // 竖线上下两端各留一段空白，首尾两枚不贴视口边
+    var NODE = 18;   // 每格只占一枚 18px 的图标
+    var MIN_GAP = 13;
+
+    /* 轨道始终铺满「当前看得见的那段分割线」：上端从 .main 顶算起（滚过半屏
+       之后就顶在视口上沿），下端到 .main 结束或视口底为止。页面向下滚时它
+       是 fixed 的，所以不会跟着正文跑掉，只是可视高度变化时重新均分一次。 */
+    function layout() {
+      if (!main || window.innerWidth <= 960) { rail.style.display = 'none'; return; }
+      var r = main.getBoundingClientRect();
+      var top = Math.max(r.top, 0) + PAD;
+      var bottom = Math.min(r.bottom, window.innerHeight) - PAD;
+      var h = bottom - top;
+      if (h < 60) { rail.style.display = 'none'; return; }
+      rail.style.display = '';
+      rail.style.left = (r.left + 1) + 'px';  // 落在 2px 分割线的中线上
+      rail.style.top = top + 'px';
+      rail.style.height = h + 'px';
+
+      var n = items.length;
+      var gap = n > 1 ? (h - n * NODE) / (n - 1) : 0;
+      if (gap < MIN_GAP) gap = MIN_GAP;
+      list.style.gap = gap.toFixed(2) + 'px';
+      // 兜底那条上面的小切口，放在上一格空隙的中间
+      rail.style.setProperty('--tl-cut', Math.min(22, Math.max(9, gap / 2)) + 'px');
+    }
+
+    var queued = false;
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; layout(); });
+    }
+    layout();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    // 字体、栏头那张图加载完会把主栏顶推一下，位置变了要重算
+    window.addEventListener('load', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+    /* 浮窗默认贴着节点顶对齐；靠近视口上下沿时往里推一点，
+       只处理这两个场景，不做「聪明」的自动换边——那会让浮窗左右乱跳。 */
+    function place(item) {
+      var pop = item.querySelector('.tl-pop');
+      var node = item.querySelector('.tl-node');
+      if (!pop || !node) return;
+      // 用 offsetHeight / 条目自身的 rect 算，量不到浮窗还没展开时那点缩放位移
+      var it = item.getBoundingClientRect();
+      var h = pop.offsetHeight;
+      var top = -6;
+      var over = it.top + top + h - (window.innerHeight - GAP);
+      if (over > 0) top -= Math.min(over, it.top + top - GAP);
+      if (it.top + top < GAP) top = GAP - it.top;
+      pop.style.top = top + 'px';
+      /* 卡片被上下推过之后，左侧那颗小尖不能还钉在原来的高度，
+         得跟到图标中线上去（图标现在铺满整屏，最底下那几枚必然要推）。 */
+      var nr = node.getBoundingClientRect();
+      var tri = nr.top + nr.height / 2 - (it.top + top);
+      /* 小尖的两条斜边各伸出 5px，所以中心夹在 [20, h-20] 时，两个端点
+         正好落在卡片直边的起止处（圆角半径 15px）——不会压到圆角弧上，
+         上下都不会留缺口。这条是之前那次「左上角透明缺口」的根因。 */
+      tri = Math.max(20, Math.min(h - 20, tri));
+      pop.style.setProperty('--tl-tri', tri.toFixed(1) + 'px');
+    }
+
+    Array.prototype.forEach.call(items, function (item) {
+      var node = item.querySelector('.tl-node');
+      var pop = item.querySelector('.tl-pop');
+      if (!node) return;
+      node.addEventListener('mouseenter', function () { place(item); });
+      node.addEventListener('focus', function () { place(item); });
+      // 浮窗里没有任何按钮，点整块卡片等同于点图标
+      if (pop) pop.addEventListener('click', function () { node.click(); });
+    });
+  })();
+</script>
+{{- end -}}

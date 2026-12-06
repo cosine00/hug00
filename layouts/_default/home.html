@@ -7,5 +7,7 @@
 {{ $content := replace $content "<!-- INSERT_MEMO_HERE -->" $memoPartial }}
 {{ $content | safeHTML }}
 
+{{ partial "timeline-rail.html" . }}
+
 
 {{ partial "footer-cus.html" . }}
