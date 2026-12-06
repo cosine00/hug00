@@ -182,20 +182,21 @@ test('润色成功：默认模型、关思考、温度跟模式走', async () =>
   assert.equal(calls[0].init.headers.Authorization, 'Bearer unit-test-key');
 });
 
-test('模型名可以在 vars 里换掉，不能由客户端指定', async () => {
+test('模型：默认跟 vars，点 Pro 重跑才用 Pro，客户端不能指定模型名', async () => {
+  // 1. FreeStyle 默认走全局设置（flash）
   upstreamOk('ok');
-  const request = new Request('https://comments.hux.ink/api/write/polish', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': nextIp() },
-    body: JSON.stringify({ text: '原文', model: 'deepseek-v4-pro' }),
-  });
-  const response = await handlePolish(request, { ...env, DEEPSEEK_MODEL: 'deepseek-v4-pro' });
-  await response.json();
-  assert.equal(JSON.parse(calls[0].body).model, 'deepseek-v4-pro');
+  await handlePolish(polishRequest({ text: '原文', mode: 'freestyle' }), env);
+  assert.equal(JSON.parse(calls[0].body).model, 'deepseek-flash');
 
+  // 2. pro:true 才切到 Pro
   upstreamOk('ok');
-  await handlePolish(polishRequest({ text: '原文', model: 'deepseek-v4-pro' }), env);
-  assert.equal(JSON.parse(calls[1].body).model, 'deepseek-flash');
+  await handlePolish(polishRequest({ text: '原文', mode: 'freestyle', pro: true }), env);
+  assert.equal(JSON.parse(calls[1].body).model, 'deepseek-v4-pro');
+
+  // 3. 只认布尔：塞一个模型名字进去不生效，避免接口被当成通用网关
+  upstreamOk('ok');
+  await handlePolish(polishRequest({ text: '原文', mode: 'freestyle', model: 'deepseek-v4-pro', pro: 'yes' }), env);
+  assert.equal(JSON.parse(calls[2].body).model, 'deepseek-flash');
 });
 
 test('非法的 mode 退回 FreeStyle，补充要求截到 200 字', async () => {

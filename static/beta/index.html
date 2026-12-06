@@ -822,6 +822,17 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 .ai-switch button.on{color:var(--fg)}
 .ai-switch button.on::after{content:"";position:absolute;left:0;right:0;bottom:-.5px;height:2px;
   border-radius:2px;background:var(--accent)}
+/* 「Pro 重跑」贴在切换条右端：它是次要动作，不该跟「采纳」抢位置。
+   用 margin-left:auto 顶到最右，字号压到 11.5px，避免和两个切换项抢视觉。
+   flex:0 0 auto + nowrap 是必须的：flex 子项默认可收缩，会把「Pro 版」压到
+   31px，末字直接被切掉一半。 */
+.ai-switch .ai-pro{margin-left:auto;flex:0 0 auto;white-space:nowrap;
+  font-size:11.5px;font-weight:500;color:var(--faint);
+  padding:0 0 9px;letter-spacing:.02em}
+.ai-switch .ai-pro:active{color:var(--fg)}
+.ai-switch .ai-pro.on{color:var(--accent)}
+.ai-switch .ai-pro.on::after{display:none}
+.ai-switch .ai-pro[disabled]{opacity:.4}
 .ai-diff{font-size:15px;line-height:1.85;word-break:break-word}
 .ai-diff p{margin:0 0 .95em}
 .ai-diff p:last-child{margin-bottom:0}
@@ -1616,6 +1627,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
         <div class="ai-switch" id="aiTabs">
           <button type="button" data-view="diff" class="on">对比</button>
           <button type="button" data-view="result">润色后</button>
+          <button type="button" class="ai-pro" id="aiPro" hidden title="换更强的 Pro 模型再跑一次">Pro 重跑</button>
         </div>
         <div class="ai-diff" id="aiDiff"></div>
         <div class="ai-render" id="aiRender" hidden></div>
@@ -4025,7 +4037,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
   var aiModesEl = $('aiModes'), aiHintEl = $('aiHint'), aiWarnEl = $('aiWarn');
   var aiResultWrap = $('aiResult'), aiTabsEl = $('aiTabs');
   var aiDiffEl = $('aiDiff'), aiRenderEl = $('aiRender');
-  var aiRunBtn = $('aiRun'), aiAdoptBtn = $('aiAdopt');
+  var aiRunBtn = $('aiRun'), aiAdoptBtn = $('aiAdopt'), aiProBtn = $('aiPro');
 
   var aiState = {
     open: false,
@@ -4038,6 +4050,8 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     snapshot: '',
     result: '',
     view: 'diff',
+    // 这一版是不是 Pro 跑出来的：只用于按钮文案，不参与采纳判断
+    pro: false,
     abort: null
   };
 
@@ -4052,6 +4066,20 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     aiState.busy = busy;
     aiRunBtn.disabled = busy;
     aiRunBtn.textContent = busy ? '生成中' : aiState.result ? '重新生成' : '生成';
+    paintAiPro(busy);
+  }
+
+  /**
+   * Pro 按钮只在「已经有结果」时出现：第一次生成不该让两个发力点并列，
+   * 那会变成「你猜哪个更好」。已经不满意了，才需要这个第二发子弹。
+   */
+  function paintAiPro(busy) {
+    if (!aiProBtn) return;
+    var show = !!aiState.result || (busy && aiState.pro);
+    aiProBtn.hidden = !show;
+    aiProBtn.disabled = !!busy;
+    aiProBtn.className = 'ai-pro' + (aiState.pro ? ' on' : '');
+    aiProBtn.textContent = aiState.pro ? 'Pro 版' : 'Pro 重跑';
   }
 
   /** 「润色哪一段」必须写清楚：用户选了半句就走，回来还得知道改的是哪儿。 */
@@ -4101,6 +4129,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     aiState.snapshot = value;
     aiState.result = '';
     aiState.view = 'diff';
+    aiState.pro = false;
     aiState.open = true;
 
     aiResultWrap.hidden = true;
@@ -4318,9 +4347,17 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 
   /* ------------------------------ 生成 ------------------------------ */
 
-  function runAi() {
+  /**
+   * usePro：这次是不是走 Pro。
+   * 默认生成一律 flash（够用、便宜）；只有点了「Pro 重跑」才切。
+   * 注意它每次都要显式传——出过问题的那种「上次用了就一直是」的状态，
+   * 会让人以为每篇都在花 Pro 的钱。
+   */
+  function runAi(usePro) {
     if (aiState.busy) return;
     if (!aiState.source.trim()) { toast('没有要润色的内容', null, 2200); return; }
+    var proBefore = aiState.pro;
+    aiState.pro = usePro === true;
 
     // 收起键盘再发请求：iOS 上键盘占着下半屏，结果出来还得先收才能看全
     if (document.activeElement === aiHintEl && aiHintEl.blur) aiHintEl.blur();
@@ -4333,7 +4370,9 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     var timer = 0;
     aiState.abort = controller;
     setAiBusy(true);
-    setAiWarn('<b>正在润色…</b>整篇大概十几二十秒，别关页面。');
+    setAiWarn(aiState.pro
+      ? '<b>正在用 Pro 重跑…</b>比 flash 慢一些，通常十到二十秒，别关页面。'
+      : '<b>正在润色…</b>整篇大概十几二十秒，别关页面。');
 
     if (controller) {
       timer = setTimeout(function () { try { controller.abort(); } catch (error) {} }, AI_TIMEOUT_MS);
@@ -4348,7 +4387,9 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
         mode: aiState.mode,
         scope: aiState.scope,
         instruction: aiHintEl.value.trim().slice(0, 200),
-        rid: rid
+        rid: rid,
+        // 只发布尔：服务端不认模型名，免得这接口变成任意模型的出口
+        pro: aiState.pro
       },
       signal: controller ? controller.signal : null
     }).then(function (data) {
@@ -4372,6 +4413,8 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     }).catch(function (error) {
       if (timer) clearTimeout(timer);
       aiState.abort = null;
+      // 失败了，画面上还是上一版的结果，标签得退回去，别谎称它是 Pro 产的
+      aiState.pro = proBefore;
       setAiBusy(false);
       var aborted = error && (error.name === 'AbortError' || /abort/i.test(String(error.message)));
       var message = aborted
@@ -4440,6 +4483,12 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
   $('aiClose').addEventListener('click', closeAi);
   $('aiCancel').addEventListener('click', closeAi);
   aiAdoptBtn.addEventListener('click', adoptAi);
+  if (aiProBtn) {
+    aiProBtn.addEventListener('click', function () {
+      if (aiState.busy || !aiState.result) return;
+      runAi(true);
+    });
+  }
 
   aiModesEl.addEventListener('click', function (event) {
     var button = event.target.closest('[data-mode]');
@@ -4451,6 +4500,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
     // 换了模式，旧结果就没意义了
     if (aiState.result) {
       aiState.result = '';
+      aiState.pro = false;
       aiResultWrap.hidden = true;
       setAiBusy(false);
       setAiWarn('');

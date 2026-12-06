@@ -28,6 +28,8 @@ import { clientIp, fail, json } from './util.js';
 
 const ENDPOINT = 'https://api.deepseek.com/chat/completions';
 const DEFAULT_MODEL = 'deepseek-flash';
+/** 「Pro 重跑」用的模型：比 flash 敢动结构，但会替作者补动机，只按需调用。 */
+const PRO_MODEL = 'deepseek-v4-pro';
 
 /** 12000 字 ≈ 6k~8k token，一篇长文够用；再长就让作者选中一段来润，别一把梭。 */
 const MAX_INPUT_CHARS = 12000;
@@ -181,6 +183,11 @@ export const MODES = {
   freestyle: {
     temperature: 0.6,
     system: FREESTYLE_SYSTEM,
+    // 默认不指定模型，跟全局 DEEPSEEK_MODEL（flash）走。
+    // 实测 Pro 在 FreeStyle 上并不更贴作者：它更敢并段、会照做 [待确认]，
+    // 但会替作者补动机和情绪（「多跑几单」「跟车跟得不耐烦」），语感也更书面。
+    // 所以 Pro 不做默认，只留给前端那个「Pro 重跑」按钮临时用。
+    model: null,
   },
   tighten: {
     temperature: 0.4,
@@ -397,7 +404,16 @@ export async function handlePolish(request, env) {
   const gate = gateRate(clientIp(request) || 'unknown', rid);
   if (!gate.ok) return fail(gate.code === 'rate_limited' || gate.code === 'too_fast' ? 429 : 409, gate.code, gate.message);
 
-  const model = String(env.DEEPSEEK_MODEL || DEFAULT_MODEL).trim() || DEFAULT_MODEL;
+  // 模型怎么定（从硬到软）：前端点「Pro 重跑」→ 模式自带 → 全局 DEEPSEEK_MODEL。
+  // 客户端只能表达「我要 Pro」这个布尔，不能指定任意模型名——否则接口就成了
+  // 一个可以拿 admin 口令去调账的通用网关。
+  const presetMode = MODES[mode] || MODES.freestyle;
+  const wantPro = body && body.pro === true;
+  const model = wantPro
+    ? PRO_MODEL
+    : (presetMode.model && String(presetMode.model).trim()) ||
+      String(env.DEEPSEEK_MODEL || DEFAULT_MODEL).trim() ||
+      DEFAULT_MODEL;
   const started = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -406,7 +422,7 @@ export async function handlePolish(request, env) {
   const upstreamBody = JSON.stringify({
     model,
     messages: buildMessages({ text, mode, instruction, scope }),
-    temperature: (MODES[mode] || MODES.freestyle).temperature,
+    temperature: presetMode.temperature,
     max_tokens: MAX_OUTPUT_TOKENS,
     stream: false,
     // 润色是纯改写任务，不需要思考链：关掉既快又省，温度也才生效

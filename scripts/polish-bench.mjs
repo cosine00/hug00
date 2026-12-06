@@ -30,8 +30,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ENDPOINT = 'https://api.deepseek.com/chat/completions';
-const PRICE_IN = 0.15 / 1e6; // 谷时（USD/token），仅用于估个数
-const PRICE_OUT = 0.6 / 1e6;
+// 谷时价（USD/token），仅用于估个数；峰时翻倍
+const PRICES = {
+  'deepseek-flash': [0.15 / 1e6, 0.6 / 1e6],
+  'deepseek-v4-pro': [0.66 / 1e6, 1.98 / 1e6],
+};
 
 const MARKERS = ['这是其一', '其一', '其二', '首先', '其次', '然后', '后来', '反正', '当然不仅仅于此', '或者说', '就是说'];
 
@@ -99,8 +102,10 @@ async function callOnce({ key, model, messages, temperature, maxTokens }) {
       thinking: { type: 'disabled' },
     }),
   });
-  const ms = Date.now() - started;
+  // 耗时必须在读完响应体之后再记：fetch 在收到响应头时就 resolve 了，
+  // 之前记出来的是「首字节时间」，会把 7 秒的生成显示成 0.1 秒。
   const payload = await res.json().catch(() => null);
+  const ms = Date.now() - started;
   if (!res.ok) {
     const detail = (payload && payload.error && payload.error.message) || '';
     throw new Error(`HTTP ${res.status} ${detail.slice(0, 160)}`);
@@ -138,22 +143,26 @@ const { buildMessages, MODES } = await import(path.join(ROOT, 'worker/src/ai.js'
 const preset = MODES[mode] || MODES.freestyle;
 // 跟线上同一个上限：FreeStyle 不压缩，12000 字输入改完仍可能一万字，抬到 16000 才不会被截断
 const maxTokens = 16000;
-const model = process.env.DEEPSEEK_MODEL || 'deepseek-flash';
+// 与线上同一条规则：模式指定的模型优先，env 兜底。--model 只是临时覆盖，用于对比实验。
+const modelFlag = args.indexOf('--model');
+const model = modelFlag > -1 ? args[modelFlag + 1] : preset.model || process.env.DEEPSEEK_MODEL || 'deepseek-flash';
 
 const outDir = path.join(ROOT, '.bench');
 fs.mkdirSync(outDir, { recursive: true });
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+const tag = model.includes('pro') ? 'pro' : 'flash';
 
 console.log(`原文 ${norm(src).length} 字 · mode=${mode} · model=${model} · ${runs} 次\n`);
 const rows = [];
 for (let i = 1; i <= runs; i += 1) {
   const messages = buildMessages({ text: src, mode, scope: 'document' });
   const r = await callOnce({ key, model, messages, temperature: preset.temperature, maxTokens });
-  const file = path.join(outDir, `${stamp}-${mode}-${i}.md`);
+  const file = path.join(outDir, `${stamp}-${mode}-${tag}-${i}.md`);
   fs.writeFileSync(file, r.text, 'utf8');
   const m = metrics(src, r.text, r.text);
   rows.push(m);
-  const cost = (r.tin * PRICE_IN + r.tout * PRICE_OUT);
+  const [pin, pout] = PRICES[model] || PRICES['deepseek-flash'];
+  const cost = r.tin * pin + r.tout * pout;
   console.log(
     `#${i} ${String(m.chars).padStart(4)} 字 (${m.deltaPct > 0 ? '+' : ''}${m.deltaPct.toFixed(0)}%)` +
       ` · 照搬 ${m.copyPct.toFixed(1)}% (${m.copiedClauses}/${m.clauses} 句)` +
