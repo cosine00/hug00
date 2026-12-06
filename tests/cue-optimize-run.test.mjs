@@ -481,9 +481,17 @@ test('数字被改：拦住这一段，错误里指出是哪个数字', async ()
   assert.ok(res.payload.chunks[0].error.includes('number_changed'));
   assert.ok(res.payload.error.includes('8'), `错误里要带上具体数字：${res.payload.error}`);
 
+  // 失败也要留下证据：模型这次写了什么、花了多少 token（否则事后分不清
+  // 是模型改错了还是质检误伤，也算不出失败重试的钱）
+  const chunk = res.payload.chunks[0];
+  assert.ok(chunk.rawOutput.includes('5 万'), `要存下模型原文：${chunk.rawOutput.slice(0, 60)}`);
+  assert.equal(chunk.tokensIn, 120);
+  assert.equal(chunk.tokensOut, 260);
+
   upstream.mode = 'echo';
   const retry = await step(runId);
   assert.equal(retry.payload.run.status, 'done');
+  assert.equal(retry.payload.chunks[0].rawOutput, '', '成功之后不再留失败时的旧原文');
 });
 
 test('模型返回非 JSON：第一次记 failed，可以接着重试', async () => {

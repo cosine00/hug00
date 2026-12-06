@@ -404,9 +404,13 @@
   function detailActionsHtml(t) {
     if (!t) return '';
     var isOriginal = t.versionType === 'original';
+    // 任务在跑或卡在质检上时不给「AI 优化」入口：
+    // 后端会复用那条任务并回 409，点下去只会弹一句错误 —— 动作已经在面板里了
+    var runStatus = state.run && state.run.status;
+    var busy = runStatus === 'running' || runStatus === 'blocked';
     var btns = [];
     // 优化从「正在看的这一版」出发；原文只读，但可以拿它再跑一次 AI
-    btns.push('<button type="button" class="btn btn-ghost" id="cueOptimize">AI 优化</button>');
+    if (!busy) btns.push('<button type="button" class="btn btn-ghost" id="cueOptimize">AI 优化</button>');
     // v1 原文没有编辑入口：原文只读，这条从界面上就堵死，不留「点一下试试」
     if (!isOriginal) {
       btns.push('<button type="button" class="btn btn-ghost" id="cueEdit">编辑这一版</button>');
@@ -416,7 +420,9 @@
     if (t.isConfirmed) {
       btns.push('<button type="button" class="btn btn-ghost" id="cueConfirm" disabled>已确认为正式文稿</button>');
     } else {
-      btns.push('<button type="button" class="btn btn-primary" id="cueConfirm">确认这一版</button>');
+      // 任务卡住时把「确认」降成次要按钮：此刻该做的是重试那一段，
+      // 而不是被一个高亮按钮推着去确认还没整理的转写。
+      btns.push('<button type="button" class="btn ' + (busy ? 'btn-ghost' : 'btn-primary') + '" id="cueConfirm">确认这一版</button>');
     }
     return '<div class="cue-actions cue-actions-main">' + btns.join('') + '</div>';
   }

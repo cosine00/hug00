@@ -1,5 +1,5 @@
 /**
- * Cue Studio 的库迁移测试（当前守到 v10）。
+ * Cue Studio 的库迁移测试（当前守到 v11）。
  *
  * 守四件事：
  *   1. 老库升级必须「先补列、再建带新列的索引」，否则整条建表流程崩在 no such column；
@@ -92,6 +92,9 @@ test('v8 老库升到 v10：先补列再建索引，不抛 no such column', asyn
   assert.ok(runCols.includes('version_id'), '任务要把产出记在自己身上');
   assert.ok(runCols.includes('prompt_text'), '提示词快照要跟着任务走');
 
+  const chunkCols = DB._db.prepare(`PRAGMA table_info(cue_processing_chunks)`).all().map((row) => row.name);
+  assert.ok(chunkCols.includes('raw_output'), 'v11：失败段要能存下模型原文，用来复盘');
+
   const tables = DB._db
     .prepare(`SELECT name FROM sqlite_master WHERE type = 'table'`)
     .all()
@@ -100,7 +103,7 @@ test('v8 老库升到 v10：先补列再建索引，不抛 no such column', asyn
   assert.ok(tables.includes('cue_processing_chunks'), '分段结果表要建出来');
 
   const version = DB._db.prepare(`SELECT value FROM settings WHERE key = 'schema:version'`).get();
-  assert.equal(version.value, '10', '版本号要跟着升，否则老库永远走「版本一致就跳过」的捷径');
+  assert.equal(version.value, '11', '版本号要跟着升，否则老库永远走「版本一致就跳过」的捷径');
 });
 
 test('升级时一篇录音有多个确认版本：只留版本号最大的，正文一个字不动，随后索引真的拦得住', async () => {
@@ -134,6 +137,42 @@ test('升级时一篇录音有多个确认版本：只留版本号最大的，�
     /UNIQUE|constraint/i,
     '唯一索引要在数据库层拦住第二个确认版本'
   );
+});
+
+test('v10 老库补 raw_output：分段表原本没这列，升级后能读写，老数据不受影响', async () => {
+  const DB = createD1();
+  resetSchemaCache();
+
+  // 造一张 v10 形状的分段表（就是少了 raw_output 那一列）
+  DB.exec(`
+    CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT);
+    INSERT INTO settings (key, value) VALUES ('schema:version', '10');
+    CREATE TABLE cue_processing_chunks (
+       run_id TEXT NOT NULL, idx INTEGER NOT NULL,
+       src_start INTEGER NOT NULL DEFAULT 0, src_end INTEGER NOT NULL DEFAULT 0,
+       status TEXT NOT NULL DEFAULT 'pending', content TEXT NOT NULL DEFAULT '',
+       flags TEXT NOT NULL DEFAULT '[]', ratio REAL NOT NULL DEFAULT 0,
+       review TEXT NOT NULL DEFAULT '[]', char_count INTEGER NOT NULL DEFAULT 0,
+       tokens_in INTEGER NOT NULL DEFAULT 0, tokens_out INTEGER NOT NULL DEFAULT 0,
+       finish_reason TEXT NOT NULL DEFAULT '', attempts INTEGER NOT NULL DEFAULT 0,
+       claim_owner TEXT NOT NULL DEFAULT '', claimed_at INTEGER NOT NULL DEFAULT 0,
+       error TEXT NOT NULL DEFAULT '',
+       created_at INTEGER NOT NULL DEFAULT (unixepoch()),
+       updated_at INTEGER NOT NULL DEFAULT (unixepoch()),
+       PRIMARY KEY (run_id, idx)
+     );
+    INSERT INTO cue_processing_chunks (run_id, idx, status, content)
+      VALUES ('run-old', 0, 'done', '老段落正文');
+  `);
+
+  await ensureSchema({ DB });
+
+  const cols = DB._db.prepare(`PRAGMA table_info(cue_processing_chunks)`).all().map((row) => row.name);
+  assert.ok(cols.includes('raw_output'), 'v11 要补上 raw_output');
+
+  const row = DB._db.prepare(`SELECT content, raw_output FROM cue_processing_chunks`).get();
+  assert.equal(row.content, '老段落正文', '已有数据不能被迁移碰到');
+  assert.equal(row.raw_output, '', '默认空串，不需要回填');
 });
 
 test('active 回填：只补空值，不覆盖已有值，也不把任何版本自动标成已确认', async () => {
@@ -217,5 +256,5 @@ test('Cue 接口自己触发建表：空库直接打接口也拿 200，不再是
   assert.deepEqual(payload.items, []);
 
   const version = DB._db.prepare(`SELECT value FROM settings WHERE key = 'schema:version'`).get();
-  assert.equal(version.value, '10');
+  assert.equal(version.value, '11');
 });

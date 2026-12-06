@@ -145,6 +145,23 @@ test('新增原文没有的金额同样算变化', () => {
   assert.equal(res.hardExtra.length, 1);
 });
 
+test('型号/编号里的数字不当数值：V300 写成 V3.0 不算改数', () => {
+  // 真实事故：一段 666 字的稿子里有「有 V300」，模型规范成 V3.0，
+  // 300 被当成金额硬拦，整段重试 4 次全废、任务卡在 blocked。
+  const res = compareNumericFacts('有 VR 有 V300，我相信是能做出来的。', '有 VR 有 V3.0，我相信是能做出来的。');
+  assert.equal(res.ok, true);
+  assert.deepEqual(numericFacts('有 V300 和 V1 板。'), [], '标识符整个跳过，连软事实都不记');
+  assert.deepEqual(numericFacts('型号 A4，SKU123，电压 300V。'), []);
+});
+
+test('跳过标识符之后，真正的金额/数量照样拦', () => {
+  const money = compareNumericFacts('预算 300 万，压到 300 万以内。', '预算 500 万，压到 500 万以内。');
+  assert.equal(money.ok, false);
+  assert.equal(money.hardMissing.length, 1);
+  const count = compareNumericFacts('一共 300 件。', '一共 800 件。');
+  assert.equal(count.ok, false);
+});
+
 /* ------------------------------ 标记定位 ------------------------------ */
 
 test('同一片段出现两次就标 locatable=false，只进列表不画线', () => {

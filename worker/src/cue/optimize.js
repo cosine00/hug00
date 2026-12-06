@@ -56,6 +56,9 @@ const LEASE_SECONDS = 180;
 /** 同一段最多自动试几次（含首次）。到顶就转成 rejected，等人决定。 */
 const MAX_AUTO_ATTEMPTS = 2;
 
+/** 失败时最多留多少字的模型原文。够看清它改了什么，又不会把单行撑爆（D1 单值上限 2MB）。 */
+const RAW_OUTPUT_LIMIT = 2000;
+
 /** 优化是「照着原文整理」，温度要低：越高越容易自作主张。 */
 const TEMPERATURE = 0.2;
 
@@ -90,6 +93,10 @@ function serializeChunk(row) {
     srcChars: Number(row.src_end) - Number(row.src_start),
     ratio: Number(row.ratio || 0),
     error: row.error || '',
+    // 失败复盘用：模型这次到底写了什么（已在写库时截断）。前端不展示，留给 API 使用方。
+    rawOutput: String(row.raw_output || ''),
+    tokensIn: Number(row.tokens_in || 0),
+    tokensOut: Number(row.tokens_out || 0),
     flagCount: parseReview(row.flags).length,
     reviewCount: parseReview(row.review).length,
   };
@@ -105,7 +112,8 @@ async function loadRun(env, runId) {
 async function progressOf(env, runId) {
   const rows = await all(
     env,
-    `SELECT idx, status, attempts, char_count, ratio, error, flags, review, src_start, src_end
+    `SELECT idx, status, attempts, char_count, ratio, error, flags, review, src_start, src_end,
+            raw_output, tokens_in, tokens_out
        FROM cue_processing_chunks WHERE run_id = ? ORDER BY idx`,
     [runId]
   );
@@ -314,7 +322,7 @@ async function claimChunk(env, runId) {
       env,
       `UPDATE cue_processing_chunks
           SET status = 'processing', claim_owner = ?, claimed_at = ?, attempts = attempts + 1,
-              updated_at = ?, error = ''
+              updated_at = ?, error = '', raw_output = ''
         WHERE run_id = ? AND idx = ? AND status = ? AND attempts = ?`,
       [owner, now, now, runId, candidate.idx, candidate.status, candidate.attempts]
     );
@@ -459,19 +467,35 @@ async function markChunkDone(env, { runId, index, owner, result, parsed, ratio }
  * 记一次失败。
  *   attempts 到顶 → rejected（等人点重试），否则保持可自动重试的 failed / unknown。
  *   unknown 专给超时和网络中断：上游可能已经算完并计了费，不能当成「没发生过」。
+ *
+ * 顺带把模型这次的原始输出（截断）和 token 用量写进去：
+ * 失败不等于没花钱 —— 只留一个错误码，事后再也说不清是模型改错了还是质检误伤。
  */
-async function markChunkFailure(env, { runId, index, owner, attempts, code, message, unknown }) {
+async function markChunkFailure(env, { runId, index, owner, attempts, code, message, unknown, result }) {
   const now = Math.floor(Date.now() / 1000);
   const exhausted = attempts >= MAX_AUTO_ATTEMPTS;
   const status = exhausted ? 'rejected' : unknown ? 'unknown' : 'failed';
   const text = `${code}: ${String(message || '').slice(0, 300)}`;
+  const raw = String((result && result.content) || '').slice(0, RAW_OUTPUT_LIMIT);
 
   const changed = await run(
     env,
     `UPDATE cue_processing_chunks
-        SET status = ?, error = ?, claim_owner = '', updated_at = ?
+        SET status = ?, error = ?, claim_owner = '', raw_output = ?,
+            tokens_in = ?, tokens_out = ?, finish_reason = ?, updated_at = ?
       WHERE run_id = ? AND idx = ? AND claim_owner = ?`,
-    [status, text, now, runId, index, owner]
+    [
+      status,
+      text,
+      raw,
+      Number((result && result.tokensIn) || 0),
+      Number((result && result.tokensOut) || 0),
+      String((result && result.finishReason) || ''),
+      now,
+      runId,
+      index,
+      owner,
+    ]
   );
   return { applied: changed.changes === 1, status };
 }
@@ -727,6 +751,7 @@ export async function stepRun(request, env, runId) {
       code: result.kind,
       message: result.message,
       unknown: result.kind === 'timeout' || result.kind === 'network',
+      result,
     });
 
     // 配置/账户层面的问题，继续跑只是浪费：整个任务直接失败
@@ -764,6 +789,7 @@ export async function stepRun(request, env, runId) {
       code: parsed.error,
       message: FAILURE_TEXT[parsed.error] || '解析失败',
       unknown: false,
+      result,
     });
     const synced = await syncRun(env, runRow);
     const latest = await loadRun(env, runId);
@@ -788,6 +814,7 @@ export async function stepRun(request, env, runId) {
       code: 'too_short',
       message: `${parsed.text.length} 字 / 原文 ${text.length} 字，只保留了 ${Math.round(ratio * 100)}%`,
       unknown: false,
+      result,
     });
     const synced = await syncRun(env, runRow);
     const latest = await loadRun(env, runId);
@@ -812,6 +839,7 @@ export async function stepRun(request, env, runId) {
       code: 'number_changed',
       message: `对不上的数字/日期：${sample || '(未知)'}`,
       unknown: false,
+      result,
     });
     const synced = await syncRun(env, runRow);
     const latest = await loadRun(env, runId);

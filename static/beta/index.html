@@ -1065,7 +1065,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 </style>
 <!-- AI 录音（Cue Studio）的样式。独立文件而不是塞进上面那坨内联：
      这块会一直长（对比、导出、提示词、模型配置），混进来之后这段 style 就没法读了。 -->
-<link rel="stylesheet" href="/beta/css/cue.css?v=20261206-03">
+<link rel="stylesheet" href="/beta/css/cue.css?v=20261206-04">
 </head>
 <body>
 
@@ -6850,6 +6850,6 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 <!-- Cue Studio 的前端逻辑。defer：等上面那个主脚本（BetaBridge 在这里挂上）执行完再跑。
      ?v= 必须改：Service Worker 对 /beta/* 是缓存优先，不换版本号的话改完看不到新版。 -->
 <script defer src="/beta/js/cue-diff.js?v=20261206-02"></script>
-<script defer src="/beta/js/cue.js?v=20261206-03"></script>
+<script defer src="/beta/js/cue.js?v=20261206-04"></script>
 </body>
 </html>

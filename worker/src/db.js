@@ -231,6 +231,9 @@ const SCHEMA = [
      claim_owner   TEXT    NOT NULL DEFAULT '',
      claimed_at    INTEGER NOT NULL DEFAULT 0,
      error         TEXT    NOT NULL DEFAULT '',
+     -- 失败时模型吐出来的原文（截断存）。没有它就只能看见「哪条判定没过」，
+     -- 看不见「模型到底写了什么」—— 分不清是模型改错了还是质检误伤，也没法复盘。
+     raw_output    TEXT    NOT NULL DEFAULT '',
      created_at    INTEGER NOT NULL DEFAULT (unixepoch()),
      updated_at    INTEGER NOT NULL DEFAULT (unixepoch()),
      PRIMARY KEY (run_id, idx)
@@ -279,6 +282,8 @@ const MIGRATIONS = [
   // 直接在这里建索引会让整条迁移抛错、之后每个请求 500 —— 那种错要在代码里看清楚。
   // 「一篇录音只有一个确认版本」的索引不在这里建：它要求建之前先清掉历史脏数据，
   // 纯 SQL 表达不了这个顺序，所以放到 migrateCueStage2() 里（先查冲突再建索引）。
+  // v11：失败的分段也要能复盘 —— 存模型原始输出（截断），并记下这次失败的 token 用量。
+  `ALTER TABLE cue_processing_chunks ADD COLUMN raw_output TEXT NOT NULL DEFAULT ''`,
 ];
 
 // 每个 isolate 只跑一次建表；失败则重置，下一请求重试
@@ -297,7 +302,8 @@ const SCHEMA_VERSION_KEY = 'schema:version';
 // v10：cue_transcript_versions 多了 model / prompt_version / prompt_text / flags；
 //      新增 cue_processing_runs / cue_processing_chunks；补「一篇录音只有一个确认版本」唯一索引；
 //      回填 active_transcript_id（只补空值）
-const SCHEMA_VERSION = '10';
+// v11：cue_processing_chunks 多了 raw_output（失败时模型输出的截断存档，用于复盘/区分误伤）
+const SCHEMA_VERSION = '11';
 
 function normalizeArgs(args) {
   return args.map((v) => {

@@ -251,6 +251,19 @@ function pushFact(list, key, raw, hard) {
 }
 
 /**
+ * 这段数字是不是「字母数字串」的一部分（V300 / A4 / SKU123 / 300V）。
+ *
+ * 判据只看紧邻的一个字符：前后任何一侧是拉丁字母，就当标识符。
+ * 宽一点是有意的 —— 宁可漏掉一个「V300 里的 300」，也不要因为型号写法被改写
+ * 就把整段判死：金额和数量几乎不会紧贴字母写，而型号、编号几乎一定这么写。
+ */
+function touchesLatin(text, at, length) {
+  const before = at > 0 ? text.charAt(at - 1) : '';
+  const after = at + length < text.length ? text.charAt(at + length) : '';
+  return /[A-Za-z]/.test(before) || /[A-Za-z]/.test(after);
+}
+
+/**
  * 抽取「数值事实」。
  *
  * 只认两种：带单位的数字、日期。单位不参与比较（8万 与 8万元 都折算成 80000），
@@ -288,7 +301,11 @@ export function numericFacts(input) {
   // ④ 阿拉伯数字（含千分位与小数），带万/亿/百分号就折算
   rest = rest.replace(
     /(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(万|亿)?\s*(%|％)?/g,
-    (match, int, frac, big, pct) => {
+    (match, int, frac, big, pct, offset) => {
+      // 紧贴拉丁字母的数字是标识符，不是数值：V300、A4、SKU123、300V、iPhone15。
+      // 这类东西模型写成 V3.0 也还是同一个型号，若当成金额硬拦，整段会永远退不回来
+      // （真实事故：一段 666 字的稿子因为「有 V300」被判 number_changed，重试 4 次全废）。
+      if (touchesLatin(rest, offset, match.length)) return match;
       const base = Number(String(int).replace(/,/g, '') + (frac ? `.${frac}` : ''));
       if (Number.isNaN(base)) return match;
       let value = base;
