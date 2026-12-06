@@ -5308,7 +5308,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       btn.textContent = '删除中…';
       api('/api/comments/admin', {
         method: 'POST',
-        body: { action: 'delete', id: Number(row.id) }
+        body: { action: 'hard-delete', id: Number(row.id) }
       }).then(function () {
         if (isRoot) {
           // 楼主被删，整楼都不该留：服务端也是这么处理的
@@ -5326,7 +5326,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
         if (!list.querySelector('.cm-thread')) list.appendChild(el('div', 'cm-empty', '这里静悄悄的'));
         paintCommentsSub();
         paintCommentsMore();
-        toast('已删除', 'ok', 1400);
+        toast('已永久删除', 'ok', 1400);
       }).catch(function (error) {
         disarm();
         btn.disabled = false;

@@ -5,7 +5,8 @@
  *  1. 翻页的游标是「楼」不是「条」—— 否则一页 8 条可能全是同一楼的回复，
  *     用户滚到底只多看见一行；
  *  2. 每楼带回来的都是完整线程（楼主 + 全部回复），回复不单独成楼；
- *  3. 软删之后这一楼不再出现在列表里，条数与楼数一起减。
+ *  3. 删除是硬删（库里不留痕），删完这一楼不再出现在列表里，条数与楼数一起减；
+ *     spam 仍是软标记，误判要能捞回来。
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -94,17 +95,37 @@ test('按 status 过滤不再拼出两句 WHERE', async () => {
   assert.equal(deleted.groups.length, 0);
 });
 
-test('软删一楼：整楼连回复一起消失，楼数与条数一起减', async () => {
+test('硬删一楼：整楼连回复一起从库里消失，楼数与条数一起减', async () => {
   const env = await seed();
-  await adminUpdate(env, { action: 'delete', id: 3 });
+  await adminUpdate(env, { action: 'hard-delete', id: 3 });
 
   const page = await adminThreads(env, { limit: 10, offset: 0 });
   assert.ok(!page.groups.some((g) => g.id === 3), '删掉的楼不该再出现，否则会以为没删成功');
   assert.equal(page.threads, 5);
   assert.equal(page.total, 6, '一楼带两条回复，一起从 9 减到 6');
+
+  // 硬删的判据不在列表上，在库里：这三行必须真的没了
+  const left = env.DB._db.prepare('SELECT COUNT(*) AS c FROM comments WHERE id IN (3,7,8)').get();
+  assert.equal(left.c, 0, '硬删之后库里不该留墓碑');
 });
 
-test('软删一条回复：只去掉这一条，楼还在', async () => {
+test('旧的 delete 动作同样硬删（缓存里的旧页面发的还是 delete）', async () => {
+  const env = await seed();
+  await adminUpdate(env, { action: 'delete', id: 5 });
+
+  const left = env.DB._db.prepare('SELECT COUNT(*) AS c FROM comments WHERE id IN (5,9)').get();
+  assert.equal(left.c, 0, 'delete 与 hard-delete 必须同义');
+});
+
+test('spam 仍是软标记：误判要能捞回来', async () => {
+  const env = await seed();
+  await adminUpdate(env, { action: 'spam', id: 2 });
+
+  const row = env.DB._db.prepare('SELECT status FROM comments WHERE id = 2').get();
+  assert.equal(row.status, 'spam', 'spam 只改状态，不能物理删');
+});
+
+test('硬删一条回复：只去掉这一条，楼还在', async () => {
   const env = await seed();
   await adminUpdate(env, { action: 'delete', id: 8 });
 

@@ -661,29 +661,33 @@ export async function adminUpdate(env, { action, id, threadKey }) {
     ]);
     return { ok: true };
   }
-  if ((action === 'spam' || action === 'delete') && id) {
-    // 顶层评论被隐藏时，连带把它楼下的回复一起藏掉，避免留下无主的楼层；
-    // 只隐藏某条回复时不牵连同楼的其他回复。
+  if ((action === 'spam' || action === 'delete' || action === 'hard-delete') && id) {
     const target = await first(env, `SELECT id, parent_id FROM comments WHERE id = ?`, [Number(id)]);
     if (!target) return { ok: false, message: '评论不存在' };
-    const status = action === 'delete' ? 'deleted' : 'spam';
-    const statements = [
-      { sql: `UPDATE comments SET status = ? WHERE id = ?`, args: [status, Number(id)] },
-    ];
+
+    // delete 与 hard-delete 同义：都是物理删除，库里不留痕（写作台抽屉 2026-12 起改成硬删，
+    // 缓存里的旧页面还发 delete，所以两个名字都必须落到同一条路径上）。
+    if (action !== 'spam') {
+      const statements = [];
+      // 顶层评论被删时连带删掉它楼下的回复，避免留下无主的楼；
+      // 只删某条回复时不牵连同楼其他人。
+      if (target.parent_id == null) {
+        statements.push({ sql: `DELETE FROM comments WHERE root_id = ?`, args: [Number(id)] });
+      }
+      statements.push({ sql: `DELETE FROM comments WHERE id = ?`, args: [Number(id)] });
+      await batch(env, statements);
+      return { ok: true, hard: true };
+    }
+
+    // spam 仍然只改状态：误判成垃圾要能捞回来
+    const statements = [{ sql: `UPDATE comments SET status = 'spam' WHERE id = ?`, args: [Number(id)] }];
     if (target.parent_id == null) {
       statements.push({
-        sql: `UPDATE comments SET status = ? WHERE root_id = ?`,
-        args: [status, Number(id)],
+        sql: `UPDATE comments SET status = 'spam' WHERE root_id = ?`,
+        args: [Number(id)],
       });
     }
     await batch(env, statements);
-    return { ok: true };
-  }
-  if (action === 'hard-delete' && id) {
-    await batch(env, [
-      { sql: `DELETE FROM comments WHERE root_id = ?`, args: [Number(id)] },
-      { sql: `DELETE FROM comments WHERE id = ?`, args: [Number(id)] },
-    ]);
     return { ok: true };
   }
   if (action === 'thread-delete' && threadKey) {
