@@ -666,6 +666,16 @@ test('老库升级：补齐 source 四列与限流表，已有草稿一条不少
 
   const cueTables = db._db
     .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name LIKE 'cue_%'")
-    .all();
-  assert.equal(cueTables.length, 3, 'cue 三张表要跟着一起建出来');
+    .all()
+    .map((row) => row.name);
+  // 按名字断言而不是数个数：每加一张表就改一次数字，改到后来没人看得懂在守什么
+  for (const name of [
+    'cue_recordings',
+    'cue_transcript_versions',
+    'cue_import_tokens',
+    'cue_processing_runs',
+    'cue_processing_chunks',
+  ]) {
+    assert.ok(cueTables.includes(name), `cue 的 ${name} 要跟着一起建出来`);
+  }
 });

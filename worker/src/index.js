@@ -41,7 +41,13 @@
  *   GET  /api/cue/recordings/:id         录音详情 + 文稿版本列表
  *   PATCH/DELETE /api/cue/recordings/:id 改标题 / 软删
  *   GET  /api/cue/recordings/:id/transcripts
+ *   POST /api/cue/recordings/:id/versions  人工另存新版本（parentVersionId + content）
  *   GET  /api/cue/transcripts/:id        单版本全文
+ *   POST /api/cue/versions/:id/confirm   确认这一版为正式文稿（排他 + 切 active）
+ *   POST /api/cue/recordings/:id/optimize 建 AI 优化任务（分段落库、可断点续跑）
+ *   GET  /api/cue/runs/:id               任务进度（段落状态、字数、错误）
+ *   POST /api/cue/runs/:id/step          跑下一段；{retry:true} 把被判不合格的段放回待办
+ *   POST /api/cue/runs/:id/cancel        取消任务（中间结果保留，但不拼版本）
  *   GET/POST /api/cue/import-tokens      快捷指令设备令牌（明文只在生成时返回一次）
  *   DELETE   /api/cue/import-tokens/:id  撤销设备令牌
  */
@@ -72,6 +78,7 @@ import { handleWriteMemo } from './memo.js';
 import { handleSportsGet, handleSportsSave, handleRefresh } from './sports.js';
 import { handleDraftsImport } from './drafts.js';
 import { handlePolish } from './ai.js';
+import { ensureSchema } from './db.js';
 import { handleCue } from './cue/index.js';
 import { handleCueImport } from './cue/imports.js';
 import {
@@ -248,12 +255,17 @@ async function route(request, env, url, ctx) {
   // ── Cue Studio（AI 录音）───────────────────────────────────────
   // 导入走设备令牌，在 imports.js 内部校验 —— 手机上的快捷指令拿不到会话 Cookie，
   // 也不该拿到后台口令。这条路只此一个动作，进不了 /api/cue/* 的其他接口。
+  //
+  // 两个分支都显式 ensureSchema：Cue 的表不能指望「评论或会话接口先来一趟」顺带建出来。
+  // 之前就是靠那个隐式依赖，部署后先打会话接口时 schema 还停在旧版本，直到有人评论才升上去。
   if (path === '/api/cue/imports/text') {
+    await ensureSchema(env);
     return handleCueImport(request, env);
   }
 
   // 其余全部是后台操作：录音、文稿、设备令牌，一律过 adminGate（含 CSRF）
   if (path === '/api/cue' || path.startsWith('/api/cue/')) {
+    await ensureSchema(env);
     const gate = await adminGate(request, env);
     if (!gate.ok) return gate.response;
     return handleCue(request, env, url);

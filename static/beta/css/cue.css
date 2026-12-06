@@ -288,6 +288,203 @@
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+/* 已确认的正式文稿：实线描边 + ✓（靠符号，不靠颜色） */
+.cue-ver.is-confirmed {
+  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+  color: var(--ok);
+}
+
+.cue-ver.is-confirmed.on {
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+
+/* 当前工作版本但还没确认：虚线，提示「这是草稿态」 */
+.cue-ver.is-current:not(.is-confirmed) {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  border-style: dashed;
+}
+
+/* 「当前工作版本 / 正式文稿」两行说明。这一段存在的意义就是别让人把
+   刚另存的草稿当成已经确认的正式稿。 */
+.cue-vs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  background: var(--field);
+  border-radius: 10px;
+}
+
+.cue-vs-line {
+  display: flex;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.cue-vs-k {
+  flex: 0 0 auto;
+  min-width: 68px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.cue-vs-k.is-ok {
+  color: var(--ok);
+}
+
+.cue-vs-k.is-warn {
+  color: var(--danger);
+}
+
+.cue-vs-v {
+  flex: 1;
+  min-width: 0;
+}
+
+.cue-actions-main {
+  flex-wrap: wrap;
+  margin-top: 12px;
+  margin-bottom: 2px;
+}
+
+.cue-actions-main .btn {
+  flex: 1;
+  min-width: 108px;
+}
+
+.cue-actions-main .btn[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ------------------------------- 优化进度 -------------------------------- */
+
+.cue-run {
+  margin-top: 12px;
+  padding: 11px 12px;
+  background: var(--field);
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
+}
+
+.cue-run.is-running {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--field));
+}
+
+.cue-run-h {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.cue-run-bar {
+  height: 4px;
+  margin: 9px 0 7px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cue-run-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.35s var(--ease);
+}
+
+.cue-run.is-running .cue-run-bar i {
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+.cue-run-note {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cue-run-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.cue-run-btns .cue-mini {
+  flex: 0 0 auto;
+  height: 32px;
+  font-size: 12px;
+}
+
+.cue-run-btns .cue-mini[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* -------------------------------- 编辑态 --------------------------------- */
+
+.cue-editor {
+  margin-top: 12px;
+}
+
+.cue-editor-h {
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.cue-edit-text {
+  width: 100%;
+  min-height: 46vh;
+  margin-top: 8px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--fg);
+  background: var(--panel);
+  border: 0.5px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: 12px;
+  outline: none;
+  resize: vertical;
+}
+
+.cue-edit-text:focus {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+}
+
+.cue-edit-note {
+  width: 100%;
+  height: 36px;
+  margin-top: 8px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--fg);
+  background: var(--field);
+  border: 0.5px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+}
+
+.cue-editor-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cue-editor-btns .btn {
+  flex: 1;
+  height: 40px;
+  font-size: 13px;
+}
+
 .cue-actions {
   display: flex;
   gap: 8px;
@@ -451,4 +648,148 @@
   border: 0.5px dashed var(--line);
   border-radius: 10px;
   cursor: pointer;
+}
+
+/* ---------------------------- 待确认 / 复核提示 ---------------------------- */
+
+.cue-review {
+  margin: 10px 0 6px;
+  padding: 10px 12px;
+  background: var(--field);
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
+}
+
+.cue-review-h {
+  margin-bottom: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.cue-flag {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  text-align: left;
+  font-family: inherit;
+  background: var(--raised);
+  border: 0.5px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cue-flag:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+/* 正文里出现多次、定位不唯一的：只列出来，不假装能点过去 */
+.cue-flag.is-unlocated {
+  cursor: default;
+  border-style: dashed;
+  opacity: 0.72;
+}
+
+.cue-flag-top {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cue-flag-k {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 4px;
+}
+
+.cue-flag-q {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--fg);
+  word-break: break-all;
+}
+
+.cue-flag-r {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cue-note-row {
+  position: relative;
+  margin-top: 5px;
+  padding-left: 12px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cue-note-row::before {
+  content: '·';
+  position: absolute;
+  left: 2px;
+  color: var(--faint);
+}
+
+/* ------------------------------- 对比原文 -------------------------------- */
+
+.cue-diff {
+  max-height: 50vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--fg);
+  background: var(--panel);
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
+}
+
+.cue-dl {
+  margin-bottom: 2px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cue-dl.is-del {
+  background: color-mix(in srgb, var(--danger) 7%, transparent);
+  border-radius: 4px;
+}
+
+.cue-dl.is-ins {
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+  border-radius: 4px;
+}
+
+.cue-diff del {
+  color: var(--danger);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  opacity: 0.85;
+}
+
+.cue-diff ins {
+  color: var(--ok);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  border-radius: 3px;
+}
+
+/* 正文里被定位到的待确认片段 */
+.cue-mark {
+  padding: 0 1px;
+  color: inherit;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-bottom: 1.5px solid var(--accent);
+  border-radius: 3px;
 }

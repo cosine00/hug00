@@ -40,8 +40,20 @@
     error: '',
     needAuth: false,
     detail: null, // 录音详情（含版本列表）
-    detailTranscript: null, // 当前展示的那一版全文
-    activeVersionId: '',
+    transcript: null, // 正在看的那一版全文
+    viewVersionId: '', // 正在看的是哪一版（纯前端游标，和库里的 active 不是一回事）
+    activeVersionId: '', // 服务端 active_transcript_id →「当前工作版本」
+    confirmedVersionId: '', // 已确认的正式文稿（is_confirmed=1）
+    editing: null, // { parentId, text, note } 编辑态
+    run: null, // 这篇录音最近一次 AI 优化任务
+    runChunks: [], // 分片状态（只用来数失败段，不逐段展示）
+    runId: '', // 正在驱动的任务 id；清空即可停掉驱动循环
+    runError: '', // 一次失败的人话说明，不落库
+    showDiff: false, // 正文字段是否切成「对比原文」视图
+    diffBase: null, // 原始转写（对比基准），取到一次就缓存
+    diffOps: null, // 当前对比结果
+    diffSummary: null,
+    highlight: '', // 待确认片段，渲染时在正文里标出来
     devices: [],
     newToken: '', // 刚生成的令牌明文，只在这一次渲染里出现
     latestAt: 0 // 最近一条录音的时间，首页那行小字用
@@ -132,28 +144,37 @@
 
   /* -------------------------------- 渲染 ---------------------------------- */
 
+  var lastRenderKey = '';
+
+  /**
+   * 全量重绘。整块换 innerHTML 最简单，但会把人弹回顶部 ——
+   * 优化每推进一段就重绘一次，正在读正文的人会被反复拉回开头。
+   * 所以同一个「视图 + 录音 + 是否编辑」内保住滚动位置，换了视图才归零。
+   */
   function render() {
     if (!root) return;
     if (!signedIn()) {
       state.needAuth = true;
     }
+    var key = state.view + ':' + (state.detail ? state.detail.id : '') + (state.editing ? ':edit' : '');
+    var keepTop = key === lastRenderKey ? root.scrollTop : 0;
+
     if (state.needAuth) {
       root.innerHTML = lockedHtml();
       bindLocked();
-      return;
-    }
-    if (state.view === 'detail') {
+    } else if (state.view === 'detail') {
       root.innerHTML = detailHtml();
       bindDetail();
-      return;
-    }
-    if (state.view === 'devices') {
+    } else if (state.view === 'devices') {
       root.innerHTML = devicesHtml();
       bindDevices();
-      return;
+    } else {
+      root.innerHTML = listHtml();
+      bindList();
     }
-    root.innerHTML = listHtml();
-    bindList();
+
+    root.scrollTop = keepTop;
+    lastRenderKey = key;
   }
 
   /* ------------------------------- 未登录态 -------------------------------- */
@@ -304,6 +325,494 @@
 
   /* -------------------------------- 详情页 --------------------------------- */
 
+  var VERSION_LABEL = { original: '原文', optimized: 'AI 优化', manual: '人工' };
+
+  function versionLabel(v) {
+    return 'v' + v.versionNo + ' ' + (VERSION_LABEL[v.versionType] || v.versionType || '');
+  }
+
+  /**
+   * 版本条上的三种状态各用一个符号，不再用颜色区分 —— 深色模式和色弱都得看得出来：
+   *   ✓ 已确认的正式文稿
+   *   ● 当前工作版本（服务端 active_transcript_id）
+   *   无 普通历史版本
+   */
+  function versionChipHtml(v) {
+    var cls = 'cue-ver';
+    if (v.id === state.viewVersionId) cls += ' on';
+    if (v.isConfirmed) cls += ' is-confirmed';
+    if (v.isActive) cls += ' is-current';
+    var mark = v.isConfirmed ? '✓ ' : v.isActive ? '● ' : '';
+    var title = [];
+    if (v.isActive) title.push('当前工作版本');
+    if (v.isConfirmed) title.push('已确认的正式文稿');
+    return (
+      '<button type="button" class="' + cls + '" data-ver="' + esc(v.id) + '"' +
+      (title.length ? ' title="' + esc(title.join(' · ')) + '"' : '') + '>' +
+      esc(mark + versionLabel(v)) +
+      '</button>'
+    );
+  }
+
+  /**
+   * 「当前工作版本」和「正式文稿」分开说清楚。
+   * 这是这一版最容易出错的地方：另存新版本会把 active 挪走，但上一份的确认还在，
+   * 界面上如果只显示一个「当前版本」，人就会以为自己刚存的草稿已经是正式稿了。
+   */
+  function versionStateHtml() {
+    var versions = (state.detail && state.detail.versions) || [];
+    var active = null;
+    var confirmed = null;
+    versions.forEach(function (v) {
+      if (v.isActive) active = v;
+      if (v.isConfirmed) confirmed = v;
+    });
+
+    var rows = [];
+    if (active) {
+      rows.push(
+        '<span class="cue-vs-k">当前工作版本</span>' +
+        '<span class="cue-vs-v">v' + active.versionNo + ' ' + esc(VERSION_LABEL[active.versionType] || '') + '</span>'
+      );
+    }
+    if (confirmed) {
+      var same = Boolean(active && active.id === confirmed.id);
+      rows.push(
+        '<span class="cue-vs-k is-ok">正式文稿</span>' +
+        '<span class="cue-vs-v">v' + confirmed.versionNo +
+          (same
+            ? '，已确认'
+            : '，仍是已确认的那一版；确认 v' + (active ? active.versionNo : '新版本') + ' 之后才会换') +
+        '</span>'
+      );
+    } else {
+      rows.push(
+        '<span class="cue-vs-k is-warn">正式文稿</span>' +
+        '<span class="cue-vs-v">还没有确认。确认一版之后才会进 AI 总结。</span>'
+      );
+    }
+
+    return '<div class="cue-vs">' + rows.map(function (row) {
+      return '<div class="cue-vs-line">' + row + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function findVersion(id) {
+    var versions = (state.detail && state.detail.versions) || [];
+    for (var i = 0; i < versions.length; i += 1) {
+      if (versions[i].id === id) return versions[i];
+    }
+    return null;
+  }
+
+  function editorHtml() {
+    var e = state.editing;
+    var parent = findVersion(e.parentId);
+    var parentText = parent ? '基于 v' + parent.versionNo + ' ' + (VERSION_LABEL[parent.versionType] || '') : '基于上一版';
+    return (
+      '<div class="cue-editor">' +
+        '<div class="cue-editor-h">' + esc(parentText) + ' 另存为新版本</div>' +
+        '<div class="cue-hint">原文和已有各版都不会被改动。保存后这一版成为「当前工作版本」，' +
+          '要成为正式文稿还得单独点一次「确认」。</div>' +
+        '<textarea id="cueEditText" class="cue-edit-text" spellcheck="false">' + esc(e.text) + '</textarea>' +
+        '<input id="cueEditNote" class="cue-edit-note" type="text" maxlength="120" placeholder="这一版改了什么（选填）" value="' + esc(e.note || '') + '">' +
+        '<div class="cue-editor-btns">' +
+          '<button type="button" class="btn btn-primary" id="cueEditSave">保存为新版本</button>' +
+          '<button type="button" class="btn btn-ghost" id="cueEditCancel">取消</button>' +
+        '</div>' +
+        '<div class="cue-hint" id="cueEditCount">' + fmtCount(String(e.text || '').length) + ' 字</div>' +
+      '</div>'
+    );
+  }
+
+  function detailActionsHtml(t) {
+    if (!t) return '';
+    var isOriginal = t.versionType === 'original';
+    var btns = [];
+    // 优化从「正在看的这一版」出发；原文只读，但可以拿它再跑一次 AI
+    btns.push('<button type="button" class="btn btn-ghost" id="cueOptimize">AI 优化</button>');
+    // v1 原文没有编辑入口：原文只读，这条从界面上就堵死，不留「点一下试试」
+    if (!isOriginal) {
+      btns.push('<button type="button" class="btn btn-ghost" id="cueEdit">编辑这一版</button>');
+      btns.push('<button type="button" class="btn btn-ghost" id="cueDiff">' +
+        (state.showDiff ? '看正文' : '对比原文') + '</button>');
+    }
+    if (t.isConfirmed) {
+      btns.push('<button type="button" class="btn btn-ghost" id="cueConfirm" disabled>已确认为正式文稿</button>');
+    } else {
+      btns.push('<button type="button" class="btn btn-primary" id="cueConfirm">确认这一版</button>');
+    }
+    return '<div class="cue-actions cue-actions-main">' + btns.join('') + '</div>';
+  }
+
+  /* ------------------------------- AI 优化 -------------------------------- */
+
+  /** 一段按 6000 字切 —— 和后端 chunk.js 的上限对齐，只用于「大概几段」的提示。 */
+  var CHUNK_HINT_CHARS = 6000;
+
+  function applyRun(data) {
+    if (!data) return;
+    if (data.run !== undefined) state.run = data.run;
+    if (data.chunks) state.runChunks = data.chunks;
+  }
+
+  function blockedReason() {
+    var bad = (state.runChunks || []).filter(function (chunk) {
+      return chunk.status === 'rejected';
+    });
+    if (!bad.length) return '';
+    var first = bad[0];
+    return '第 ' + (Number(first.index) + 1) + ' 段没过质检：' + (first.error || '内容不合格');
+  }
+
+  /**
+   * 进度面板。状态全部来自服务端返回的 run，本地只记「是不是我在驱动这一趟」——
+   * 不在本地攒「跑到第几段」，否则刷新一次就会和库里对不上。
+   */
+  function runPanelHtml() {
+    var run = state.run;
+    if (!run || run.status === 'done') return '';
+
+    var total = Number(run.totalChunks || 0);
+    var done = Number(run.doneChunks || 0);
+    var pct = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
+    var driving = run.status === 'running' && state.runId === run.id;
+
+    var head = '';
+    var note = '';
+    var btns = [];
+
+    if (run.status === 'running') {
+      head = (driving ? '正在优化' : '上次停在这里') + ' · ' + done + ' / ' + total + ' 段';
+      note = driving
+        ? '每段单独请求、单独保存；中途断了可以接着跑，已完成的段不会重来。'
+        : '任务还没跑完。点「继续」接着处理剩下的段落，或者取消它。';
+      btns.push('<button type="button" class="cue-mini" id="cueRunGo"' + (driving ? ' disabled' : '') + '>' +
+        (driving ? '正在跑…' : '继续') + '</button>');
+      btns.push('<button type="button" class="cue-mini" id="cueRunCancel">取消</button>');
+    } else if (run.status === 'blocked') {
+      head = '有段落需要你决定';
+      note = (state.runError || blockedReason() || '有一段没通过质检，自动重试也没成功。') +
+        ' 已经跑完的段落都留着，重试只补这一段。';
+      btns.push('<button type="button" class="cue-mini" id="cueRunRetry">重试这一段</button>');
+      btns.push('<button type="button" class="cue-mini" id="cueRunCancel">取消</button>');
+    } else if (run.status === 'failed') {
+      head = '优化没能完成';
+      note = (state.runError || run.error || '上游出错了。') + ' 没有生成新版本。';
+      btns.push('<button type="button" class="cue-mini" id="cueRunRestart">重新开始</button>');
+    } else if (run.status === 'cancelled') {
+      head = '上次优化已取消';
+      note = '没有生成新版本。已跑完的段落留在任务记录里，不会被拼成稿。';
+      btns.push('<button type="button" class="cue-mini" id="cueRunRestart">重新开始</button>');
+    }
+
+    return (
+      '<div class="cue-run' + (run.status === 'running' ? ' is-running' : '') + '">' +
+        '<div class="cue-run-h">' + esc(head) + '</div>' +
+        '<div class="cue-run-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="cue-run-note">' + esc(note) + '</div>' +
+        (btns.length ? '<div class="cue-run-btns">' + btns.join('') + '</div>' : '') +
+      '</div>'
+    );
+  }
+
+  function optimizeEstimate(chars) {
+    return Math.max(1, Math.ceil((Number(chars) || 0) / CHUNK_HINT_CHARS));
+  }
+
+  /** 开始（或重新开始）一次优化。源版本 = 当前正在看的那一版。 */
+  function startOptimize() {
+    var rec = state.detail;
+    var t = state.transcript;
+    if (!rec || !t) return;
+    if (state.runId) return; // 已经在驱动一趟了，连点不叠请求
+
+    var estimate = optimizeEstimate(t.charCount);
+    var msg =
+      '把 v' + t.versionNo + ' 交给 AI 整理？\n\n' +
+      '约 ' + fmtCount(t.charCount) + ' 字，会切成 ' + estimate + ' 段逐段处理，每段单独保存。\n' +
+      '原文不会被动，结果是一份新版本，要你确认才算正式稿。';
+    if (!window.confirm(msg)) return;
+
+    state.runError = '';
+    api('/recordings/' + encodeURIComponent(rec.id) + '/optimize', {
+      method: 'POST',
+      body: { sourceVersionId: t.id }
+    })
+      .then(function (data) {
+        applyRun(data);
+        state.runId = data.run.id;
+        render();
+        return pumpRun(data.run.id);
+      })
+      .catch(function (error) {
+        state.runId = '';
+        state.runError = (error && error.message) || '没能开始优化';
+        toast(state.runError, 'error');
+        render();
+      });
+  }
+
+  /**
+   * 一段一段往前推。每步都是一次普通请求，回来就按服务端的状态刷新界面 ——
+   * 所以「刷新页面 / 换个设备 / 中间断网」都不需要额外补偿逻辑。
+   */
+  function pumpRun(runId) {
+    if (state.view !== 'detail' || state.runId !== runId) return Promise.resolve();
+
+    return api('/runs/' + encodeURIComponent(runId) + '/step', { method: 'POST', body: {} })
+      .then(function (data) {
+        applyRun(data);
+        if (data && data.failed && data.error) state.runError = data.error;
+        if (state.view !== 'detail') {
+          state.runId = '';
+          return null;
+        }
+        render();
+
+        var run = state.run;
+        if (!run) {
+          state.runId = '';
+          return null;
+        }
+        if (run.status === 'running') return pumpRun(runId);
+
+        state.runId = '';
+        if (run.status === 'done') {
+          state.runError = '';
+          toast('优化完成', 'ok');
+          return refreshDetail(state.detail.id, run.versionId);
+        }
+        if (run.status === 'blocked') {
+          state.runError = blockedReason() || state.runError;
+          render();
+        }
+        return null;
+      })
+      .catch(function (error) {
+        state.runId = '';
+        state.runError = (error && error.message) || '这一段没跑成';
+        toast(state.runError, 'error');
+        // 别让面板停在「正在优化」上：拉一次真实状态（可能是 failed / blocked）
+        if (state.detail) return loadRunState(state.detail.id);
+        render();
+        return null;
+      });
+  }
+
+  function cancelRun() {
+    var run = state.run;
+    if (!run) return;
+    if (!window.confirm('取消这次优化？\n\n已经跑完的段落会留着记录，但不会拼成新版本。')) return;
+    // 先摘掉驱动标记，正在飞的那一步回来后就地停止，不会继续发下一段
+    state.runId = '';
+    api('/runs/' + encodeURIComponent(run.id) + '/cancel', { method: 'POST', body: {} })
+      .then(function (data) {
+        applyRun(data);
+        state.runError = '';
+        toast('已取消', 'ok');
+        render();
+      })
+      .catch(function (error) {
+        toast((error && error.message) || '取消失败', 'error');
+        render();
+      });
+  }
+
+  function retryRun() {
+    var run = state.run;
+    if (!run || state.runId) return;
+    state.runError = '';
+    state.runId = run.id;
+    render();
+    api('/runs/' + encodeURIComponent(run.id) + '/step', { method: 'POST', body: { retry: true } })
+      .then(function (data) {
+        applyRun(data);
+        if (data && data.failed && data.error) state.runError = data.error;
+        render();
+        if (state.run && state.run.status === 'running') return pumpRun(run.id);
+        if (state.run && state.run.status === 'done') {
+          toast('优化完成', 'ok');
+          return refreshDetail(state.detail.id, state.run.versionId);
+        }
+        state.runId = '';
+        render();
+        return null;
+      })
+      .catch(function (error) {
+        state.runId = '';
+        state.runError = (error && error.message) || '重试失败';
+        toast(state.runError, 'error');
+        return loadRunState(state.detail.id);
+      });
+  }
+
+  /** 打开详情时接上任务状态：跑一半、被拦下、失败、取消，都要看得出来。 */
+  function loadRunState(recordingId) {
+    return api('/recordings/' + encodeURIComponent(recordingId) + '/runs')
+      .then(function (data) {
+        if (state.view !== 'detail' || !state.detail || state.detail.id !== recordingId) return;
+        applyRun({ run: data.run || null, chunks: data.chunks || [] });
+        if (!state.run) state.runChunks = [];
+        render();
+      })
+      .catch(function () {
+        /* 任务状态读不到不影响看稿，静默即可 */
+      });
+  }
+
+  /* ------------------------------ 对比与标记 ------------------------------- */
+
+  var KIND_LABEL = {
+    person: '人名',
+    org: '公司',
+    amount: '金额',
+    date: '日期',
+    term: '术语'
+  };
+
+  function originalVersion() {
+    var versions = (state.detail && state.detail.versions) || [];
+    for (var i = 0; i < versions.length; i += 1) {
+      if (versions[i].versionType === 'original') return versions[i];
+    }
+    return null;
+  }
+
+  /** 把待确认片段在正文里标出来。只标第一处 —— 多处出现时后端已判定不可定位。 */
+  function textWithMark(content) {
+    var text = String(content == null ? '' : content);
+    var quote = state.highlight;
+    if (!quote) return esc(text);
+    var at = text.indexOf(quote);
+    if (at < 0) return esc(text);
+    return (
+      esc(text.slice(0, at)) +
+      '<mark class="cue-mark">' + esc(quote) + '</mark>' +
+      esc(text.slice(at + quote.length))
+    );
+  }
+
+  function diffLineHtml(op) {
+    if (!op) return '';
+    if (op.type === 'same') return '<div class="cue-dl">' + esc(op.text) + '</div>';
+    if (op.type === 'del') return '<div class="cue-dl is-del"><del>' + esc(op.text) + '</del></div>';
+    if (op.type === 'ins') return '<div class="cue-dl is-ins"><ins>' + esc(op.text) + '</ins></div>';
+    if (op.type === 'change') {
+      var parts = (op.parts || []).map(function (part) {
+        if (part.type === 'del') return '<del>' + esc(part.text) + '</del>';
+        if (part.type === 'ins') return '<ins>' + esc(part.text) + '</ins>';
+        return esc(part.text);
+      }).join('');
+      return '<div class="cue-dl is-change">' + parts + '</div>';
+    }
+    return '';
+  }
+
+  function bodyHtml() {
+    var t = state.transcript;
+    if (!t) return '<div class="cue-loading">正在取全文…</div>';
+    if (state.showDiff && state.diffOps) {
+      return '<div class="cue-diff">' + state.diffOps.map(diffLineHtml).join('') + '</div>';
+    }
+    return '<div class="cue-text">' + textWithMark(t.content) + '</div>';
+  }
+
+  /** 复核提示：待确认的原始片段 + 压缩/数字这类整段提醒，两拨分开列。 */
+  function reviewHtml() {
+    var t = state.transcript;
+    if (!t) return '';
+    var flags = Array.isArray(t.flags) ? t.flags : [];
+    var notes = Array.isArray(t.review) ? t.review : [];
+    if (!flags.length && !notes.length) return '';
+
+    var rows = flags.map(function (flag) {
+      var quote = String(flag.quote || '');
+      var kind = KIND_LABEL[flag.kind] || '待确认';
+      var locatable = flag.locatable !== false;
+      var detail = String(flag.reason || '');
+      if (flag.suggestion) detail += (detail ? '；' : '') + '建议核对：' + flag.suggestion;
+      if (!locatable) detail = '正文里出现 ' + (flag.occurrences || 2) + ' 次，位置不唯一，只在列表里提示';
+
+      return (
+        '<button type="button" class="cue-flag' + (locatable ? '' : ' is-unlocated') + '"' +
+        (locatable ? ' data-flag="' + esc(quote) + '"' : ' disabled') + '>' +
+          '<span class="cue-flag-top">' +
+            '<span class="cue-flag-k">' + esc(kind) + '</span>' +
+            '<span class="cue-flag-q">' + esc(quote) + '</span>' +
+          '</span>' +
+          '<span class="cue-flag-r">' + esc(detail) + '</span>' +
+        '</button>'
+      );
+    }).concat(notes.map(function (note) {
+      return '<div class="cue-note-row">' + esc(note.message || '') + '</div>';
+    }));
+
+    var head = [];
+    if (flags.length) head.push('待确认 ' + flags.length + ' 处');
+    if (notes.length) head.push('复核提示 ' + notes.length + ' 条');
+
+    return (
+      '<div class="cue-review">' +
+        '<div class="cue-review-h">' + esc(head.join(' · ')) + '</div>' +
+        rows.join('') +
+      '</div>'
+    );
+  }
+
+  function computeDiff() {
+    var t = state.transcript;
+    if (!t || !state.diffBase || !window.CueDiff) return;
+    var ops = window.CueDiff.diffLines(state.diffBase.content, t.content);
+    state.diffOps = ops;
+    state.diffSummary = window.CueDiff.diffSummary(ops);
+    state.showDiff = true;
+    state.highlight = '';
+    render();
+  }
+
+  function toggleDiff() {
+    if (state.showDiff) {
+      state.showDiff = false;
+      render();
+      return;
+    }
+    var t = state.transcript;
+    var base = originalVersion();
+    if (!t || !base) return;
+    if (base.id === t.id) {
+      toast('这一版就是原文，没什么可比的', 'error');
+      return;
+    }
+    if (!window.CueDiff) {
+      toast('对比功能没加载出来，刷新一下页面', 'error');
+      return;
+    }
+    if (state.diffBase && state.diffBase.id === base.id) {
+      computeDiff();
+      return;
+    }
+    api('/transcripts/' + encodeURIComponent(base.id))
+      .then(function (data) {
+        state.diffBase = { id: base.id, content: data.transcript.content };
+        computeDiff();
+      })
+      .catch(function (error) {
+        toast((error && error.message) || '取原文失败', 'error');
+      });
+  }
+
+  function locateFlag(quote) {
+    // 对比视图里没有正文锚点，先切回正文再标
+    state.showDiff = false;
+    state.highlight = quote;
+    render();
+    var mark = root && root.querySelector ? root.querySelector('.cue-mark') : null;
+    if (mark && mark.scrollIntoView) {
+      mark.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+
   function detailHtml() {
     var rec = state.detail;
     if (!rec) return '<div class="cue-loading">正在打开…</div>';
@@ -318,31 +827,40 @@
     else if (rec.sourceApp) meta.push(rec.sourceApp);
     if (rec.sourceFilename) meta.push(rec.sourceFilename);
 
-    var versions = (rec.versions || []).map(function (v) {
-      var on = v.id === state.activeVersionId ? ' on' : '';
-      var label = 'v' + v.versionNo + (v.versionType === 'original' ? ' 原文' : '');
-      return '<button type="button" class="cue-ver' + on + '" data-ver="' + esc(v.id) + '">' + esc(label) + '</button>';
-    }).join('');
+    var chips = (rec.versions || []).map(versionChipHtml).join('');
+    var t = state.transcript;
+    var head = t
+      ? '<span>' +
+          esc(versionLabel(t) + (t.isConfirmed ? ' · 已确认' : '') +
+            (state.showDiff
+              ? ' · 对比原文 · 改动 ' + ((state.diffSummary && state.diffSummary.total) || 0) + ' 处'
+              : '')) +
+        '</span>' +
+        '<span class="cue-count">' + fmtCount(t.charCount) + ' 字</span>'
+      : '<span>正文</span><span class="cue-count">正在取全文…</span>';
 
-    var text = state.detailTranscript
-      ? '<div class="cue-text">' + esc(state.detailTranscript.content) + '</div>'
-      : '<div class="cue-loading">正在取全文…</div>';
+    var body = state.editing ? editorHtml() : bodyHtml();
+    var review = state.editing ? '' : reviewHtml();
 
     return (
       '<button type="button" class="cue-back" id="cueBack">‹ 全部录音</button>' +
       '<h3 class="cue-detail-title">' + esc(rec.title || '未命名录音') + '</h3>' +
       '<div class="cue-detail-meta">' + esc(meta.filter(Boolean).join(' · ')) + '</div>' +
       '<div class="cue-section-h"><span>文稿版本</span>' +
-        '<span class="cue-count">' + fmtCount(rec.charCount) + ' 字</span></div>' +
-      '<div class="cue-versions">' + versions + '</div>' +
-      '<div class="cue-section-h"><span>正文</span>' +
-        '<span class="cue-count">原始转写，未被改动</span></div>' +
-      text +
-      '<div class="cue-actions">' +
-        '<button type="button" class="btn btn-ghost" id="cueCopy">复制全文</button>' +
-        '<button type="button" class="btn btn-ghost" id="cueRename">改标题</button>' +
-        '<button type="button" class="btn btn-ghost is-danger" id="cueDelete">删除</button>' +
-      '</div>'
+        '<span class="cue-count">' + fmtCount(rec.versions.length) + ' 版</span></div>' +
+      '<div class="cue-versions">' + chips + '</div>' +
+      versionStateHtml() +
+      (state.editing ? '' : runPanelHtml()) +
+      (state.editing || (state.run && state.run.status === 'running') ? '' : detailActionsHtml(t)) +
+      '<div class="cue-section-h">' + head + '</div>' +
+      review +
+      body +
+      (state.editing ? '' :
+        '<div class="cue-actions">' +
+          '<button type="button" class="btn btn-ghost" id="cueCopy">复制全文</button>' +
+          '<button type="button" class="btn btn-ghost" id="cueRename">改标题</button>' +
+          '<button type="button" class="btn btn-ghost is-danger" id="cueDelete">删除</button>' +
+        '</div>')
     );
   }
 
@@ -352,7 +870,8 @@
       back.addEventListener('click', function () {
         state.view = 'list';
         state.detail = null;
-        state.detailTranscript = null;
+        state.transcript = null;
+        state.editing = null;
         render();
         // 回来时顺手续一下列表：可能在详情里删过东西
         loadList(true);
@@ -362,15 +881,168 @@
     var vers = root.querySelectorAll('[data-ver]');
     Array.prototype.forEach.call(vers, function (btn) {
       btn.addEventListener('click', function () {
+        if (state.editing) {
+          if (!window.confirm('正在编辑的这一版还没保存，切走就丢了。要继续吗？')) return;
+          state.editing = null;
+        }
         loadTranscript(btn.getAttribute('data-ver'));
       });
     });
 
+    var edit = $('cueEdit');
+    if (edit) {
+      edit.addEventListener('click', function () {
+        var t = state.transcript;
+        if (!t) return;
+        if (t.versionType === 'original') {
+          toast('原文只读，不能直接改', 'error');
+          return;
+        }
+        state.editing = { parentId: t.id, text: t.content, note: '' };
+        render();
+      });
+    }
+
+    var cancelEdit = $('cueEditCancel');
+    if (cancelEdit) {
+      cancelEdit.addEventListener('click', function () {
+        state.editing = null;
+        render();
+      });
+    }
+
+    var editText = $('cueEditText');
+    if (editText) {
+      editText.addEventListener('input', function () {
+        var counter = $('cueEditCount');
+        if (counter) counter.textContent = fmtCount(editText.value.length) + ' 字';
+      });
+    }
+
+    var save = $('cueEditSave');
+    if (save) {
+      save.addEventListener('click', function () {
+        var rec = state.detail;
+        var e = state.editing;
+        if (!rec || !e) return;
+        var area = $('cueEditText');
+        var noteEl = $('cueEditNote');
+        var content = area ? area.value : '';
+        if (!content.trim()) {
+          toast('正文是空的，存不成新版本', 'error');
+          return;
+        }
+        var parent = findVersion(e.parentId);
+        if (parent && state.transcript && state.transcript.id === parent.id
+            && content === state.transcript.content) {
+          if (!window.confirm('正文和 v' + parent.versionNo + ' 一模一样，还要另存一版吗？')) return;
+        }
+        save.disabled = true;
+        api('/recordings/' + encodeURIComponent(rec.id) + '/versions', {
+          method: 'POST',
+          body: {
+            parentVersionId: e.parentId,
+            content: content,
+            note: (noteEl && noteEl.value || '').trim()
+          }
+        })
+          .then(function (data) {
+            var id = data.version && data.version.id;
+            toast('已保存为 v' + (data.version ? data.version.versionNo : '新版本'), 'ok');
+            state.editing = null;
+            return refreshDetail(rec.id, id);
+          })
+          .catch(function (error) {
+            save.disabled = false;
+            toast((error && error.message) || '保存失败', 'error');
+          });
+      });
+    }
+
+    var diffBtn = $('cueDiff');
+    if (diffBtn) {
+      diffBtn.addEventListener('click', function () {
+        toggleDiff();
+      });
+    }
+
+    var flagBtns = root.querySelectorAll('[data-flag]');
+    Array.prototype.forEach.call(flagBtns, function (btn) {
+      btn.addEventListener('click', function () {
+        locateFlag(btn.getAttribute('data-flag'));
+      });
+    });
+
+    var confirmBtn = $('cueConfirm');
+    if (confirmBtn && !confirmBtn.disabled) {
+      confirmBtn.addEventListener('click', function () {
+        var rec = state.detail;
+        var t = state.transcript;
+        if (!rec || !t) return;
+        var msg = '确认 v' + t.versionNo + ' 为这篇录音的正式文稿？\n\n';
+        if (state.confirmedVersionId && state.confirmedVersionId !== t.id) {
+          var old = findVersion(state.confirmedVersionId);
+          msg += '这会取消 v' + (old ? old.versionNo : '当前正式版') + ' 的确认。\n';
+        }
+        msg += '之后 AI 总结只认这一版。';
+        if (!window.confirm(msg)) return;
+        confirmBtn.disabled = true;
+        api('/versions/' + encodeURIComponent(t.id) + '/confirm', { method: 'POST' })
+          .then(function () {
+            toast('已确认为正式文稿', 'ok');
+            return refreshDetail(rec.id, t.id);
+          })
+          .catch(function (error) {
+            confirmBtn.disabled = false;
+            toast((error && error.message) || '确认失败', 'error');
+          });
+      });
+    }
+
+    var optimize = $('cueOptimize');
+    if (optimize) {
+      optimize.addEventListener('click', function () {
+        startOptimize();
+      });
+    }
+
+    var runGo = $('cueRunGo');
+    if (runGo && state.run) {
+      runGo.addEventListener('click', function () {
+        var id = state.run.id;
+        state.runError = '';
+        state.runId = id;
+        render();
+        pumpRun(id);
+      });
+    }
+
+    var runCancel = $('cueRunCancel');
+    if (runCancel) {
+      runCancel.addEventListener('click', function () {
+        cancelRun();
+      });
+    }
+
+    var runRetry = $('cueRunRetry');
+    if (runRetry) {
+      runRetry.addEventListener('click', function () {
+        retryRun();
+      });
+    }
+
+    var runRestart = $('cueRunRestart');
+    if (runRestart) {
+      runRestart.addEventListener('click', function () {
+        startOptimize();
+      });
+    }
+
     var copy = $('cueCopy');
     if (copy) {
       copy.addEventListener('click', function () {
-        if (!state.detailTranscript) return;
-        copyText(state.detailTranscript.content).then(function (ok) {
+        if (!state.transcript) return;
+        copyText(state.transcript.content).then(function (ok) {
           toast(ok ? '全文已复制' : '复制没成功，长按正文手动选吧', ok ? 'ok' : 'error');
         });
       });
@@ -414,7 +1086,8 @@
           .then(function () {
             state.view = 'list';
             state.detail = null;
-            state.detailTranscript = null;
+            state.transcript = null;
+            state.editing = null;
             render();
             loadList(true);
             toast('已删除', 'ok');
@@ -601,30 +1274,52 @@
       });
   }
 
+  /** 把服务端返回的详情落到本地状态。所有"当前版本/正式版本"都以这里为准。 */
+  function applyDetail(data, viewVersionId) {
+    state.detail = {
+      id: data.recording.id,
+      title: data.recording.title,
+      charCount: data.recording.charCount,
+      recordedAt: data.recording.recordedAt,
+      durationMs: data.recording.durationMs,
+      createdAt: data.recording.createdAt,
+      sourceApp: data.recording.sourceApp,
+      sourceFilename: data.recording.sourceFilename,
+      sourceDraftId: data.recording.sourceDraftId || '',
+      versions: data.versions || []
+    };
+    state.activeVersionId = data.activeVersionId || data.currentVersionId || '';
+    state.confirmedVersionId = data.confirmedVersionId || '';
+    state.viewVersionId = viewVersionId || data.currentVersionId || '';
+  }
+
   function openDetail(id) {
     state.view = 'detail';
     state.detail = null;
-    state.detailTranscript = null;
+    state.transcript = null;
+    state.editing = null;
+    state.viewVersionId = '';
     state.activeVersionId = '';
+    state.confirmedVersionId = '';
+    state.run = null;
+    state.runChunks = [];
+    state.runId = '';
+    state.runError = '';
+    state.showDiff = false;
+    state.diffBase = null;
+    state.diffOps = null;
+    state.diffSummary = null;
+    state.highlight = '';
     render();
 
     api('/recordings/' + encodeURIComponent(id))
       .then(function (data) {
-        state.detail = {
-          id: data.recording.id,
-          title: data.recording.title,
-          charCount: data.recording.charCount,
-          recordedAt: data.recording.recordedAt,
-          durationMs: data.recording.durationMs,
-          createdAt: data.recording.createdAt,
-          sourceApp: data.recording.sourceApp,
-          sourceFilename: data.recording.sourceFilename,
-          sourceDraftId: data.recording.sourceDraftId || '',
-          versions: data.versions || []
-        };
-        state.activeVersionId = data.currentVersionId || '';
+        state.needAuth = false;
+        applyDetail(data, data.currentVersionId);
         render();
-        if (state.activeVersionId) loadTranscript(state.activeVersionId);
+        // 正文和任务状态分两条线拉：哪个慢都不该挡住另一个
+        loadRunState(data.recording.id);
+        if (state.viewVersionId) return loadTranscript(state.viewVersionId);
       })
       .catch(function (error) {
         state.view = 'list';
@@ -633,15 +1328,38 @@
       });
   }
 
-  function loadTranscript(versionId) {
-    state.activeVersionId = versionId;
-    state.detailTranscript = null;
-    render();
-    api('/transcripts/' + encodeURIComponent(versionId))
+  /**
+   * 重新拉详情 + 打开指定版本。
+   * 另存新版本、确认之后都走这里 —— 不从本地数组里"猜"新状态，
+   * 界面上的每一个"当前 / 已确认"标记都来自这次返回的库内事实。
+   */
+  function refreshDetail(id, keepVersionId) {
+    return api('/recordings/' + encodeURIComponent(id))
       .then(function (data) {
-        // 用户可能在等的时候又点回列表了，别把详情写回去
-        if (state.view !== 'detail') return;
-        state.detailTranscript = data.transcript;
+        applyDetail(data, keepVersionId || state.viewVersionId);
+        render();
+        return loadTranscript(state.viewVersionId);
+      })
+      .catch(function (error) {
+        handleError(error);
+        toast((error && error.message) || '刷新失败', 'error');
+      });
+  }
+
+  function loadTranscript(versionId) {
+    if (!versionId) return Promise.resolve();
+    state.viewVersionId = versionId;
+    state.transcript = null;
+    state.showDiff = false;
+    state.diffOps = null;
+    state.diffSummary = null;
+    state.highlight = '';
+    render();
+    return api('/transcripts/' + encodeURIComponent(versionId))
+      .then(function (data) {
+        // 用户可能在等的时候又点回列表、或点了别的版本，别把旧结果写回去
+        if (state.view !== 'detail' || state.viewVersionId !== versionId) return;
+        state.transcript = data.transcript;
         render();
       })
       .catch(function (error) {
@@ -752,7 +1470,8 @@
       // 每次进来都回到列表并重拉一次：手机上很可能刚刚才导入过一条
       state.view = 'list';
       state.detail = null;
-      state.detailTranscript = null;
+      state.transcript = null;
+      state.editing = null;
       state.newToken = '';
       state.error = '';
 
@@ -835,7 +1554,8 @@
       state.needAuth = true;
       state.items = [];
       state.detail = null;
-      state.detailTranscript = null;
+      state.transcript = null;
+      state.editing = null;
       render();
       syncMenuSub();
     }

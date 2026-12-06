@@ -180,6 +180,62 @@ const SCHEMA = [
      revoked_at   INTEGER
    )`,
   `CREATE UNIQUE INDEX IF NOT EXISTS idx_cue_import_tokens_hash ON cue_import_tokens (token_hash)`,
+  // ── Cue Studio 阶段 2：AI 优化的运行时账面 ─────────────────────────
+  // 为什么必须两张表：一次优化要拆成很多段、跨很多次请求完成，中间结果得活到下一次请求。
+  // 全塞进 run 表一列会撞 D1 单行 2MB 上限；chunk 表一段一行，永远不会超。
+  //
+  // run = 一次优化任务。prompt_text 存的是「创建任务那一刻」的完整提示词快照，
+  // 之后哪怕代码里的提示词改了、部署了新版，这个 run 的每一段都还用它 —— 保证同一
+  // 次任务里所有分段用的是同一版提示词（这条靠数据库存快照保证，不靠代码自觉）。
+  `CREATE TABLE IF NOT EXISTS cue_processing_runs (
+     id                TEXT PRIMARY KEY,
+     recording_id      TEXT    NOT NULL,
+     source_version_id TEXT    NOT NULL,
+     status            TEXT    NOT NULL DEFAULT 'running',
+     model             TEXT    NOT NULL DEFAULT '',
+     prompt_version    TEXT    NOT NULL DEFAULT '',
+     prompt_text       TEXT    NOT NULL DEFAULT '',
+     total_chunks      INTEGER NOT NULL DEFAULT 0,
+     done_chunks       INTEGER NOT NULL DEFAULT 0,
+     failed_chunks     INTEGER NOT NULL DEFAULT 0,
+     total_chars       INTEGER NOT NULL DEFAULT 0,
+     error             TEXT    NOT NULL DEFAULT '',
+     -- 跑完之后产出的版本 id。放在这里，进度接口不用再回表按 source_run_id 反查。
+     version_id        TEXT    NOT NULL DEFAULT '',
+     created_at        INTEGER NOT NULL DEFAULT (unixepoch()),
+     updated_at        INTEGER NOT NULL DEFAULT (unixepoch()),
+     finished_at       INTEGER
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_cue_runs_rec ON cue_processing_runs (recording_id, created_at)`,
+  // chunk = 一段的账。status 五态：pending / processing / done / failed / unknown。
+  // unknown 专给「上游可能已经算完但没拿到结果」（超时、连接断）——和普通 failed 分开，
+  // 因为前者要告诉人「这段可能已经花过钱、结果不确定」，不能当没发生过。
+  // claim_owner + claimed_at 是防重的核心：认领必须在调 DeepSeek 之前原子完成。
+  `CREATE TABLE IF NOT EXISTS cue_processing_chunks (
+     run_id        TEXT    NOT NULL,
+     idx           INTEGER NOT NULL,
+     src_start     INTEGER NOT NULL DEFAULT 0,
+     src_end       INTEGER NOT NULL DEFAULT 0,
+     status        TEXT    NOT NULL DEFAULT 'pending',
+     content       TEXT    NOT NULL DEFAULT '',
+     flags         TEXT    NOT NULL DEFAULT '[]',
+     -- 压缩比例与「这段需要重点复核」的说明单独放，不混进 flags：
+     -- flags 是「正文里哪句话拿不准」，review 是「这段整体有没有被压过头」，两回事。
+     ratio         REAL    NOT NULL DEFAULT 0,
+     review        TEXT    NOT NULL DEFAULT '[]',
+     char_count    INTEGER NOT NULL DEFAULT 0,
+     tokens_in     INTEGER NOT NULL DEFAULT 0,
+     tokens_out    INTEGER NOT NULL DEFAULT 0,
+     finish_reason TEXT    NOT NULL DEFAULT '',
+     attempts      INTEGER NOT NULL DEFAULT 0,
+     claim_owner   TEXT    NOT NULL DEFAULT '',
+     claimed_at    INTEGER NOT NULL DEFAULT 0,
+     error         TEXT    NOT NULL DEFAULT '',
+     created_at    INTEGER NOT NULL DEFAULT (unixepoch()),
+     updated_at    INTEGER NOT NULL DEFAULT (unixepoch()),
+     PRIMARY KEY (run_id, idx)
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_cue_chunks_status ON cue_processing_chunks (run_id, status)`,
 ];
 
 // 已有库（CREATE TABLE 不会补列）需要单独加字段，报「重复列」时忽略即可
@@ -210,6 +266,19 @@ const MIGRATIONS = [
   // 直接抛 "no such column"，把整条建表流程带崩（和上面 legacy_id 那个坑一样）。
   `ALTER TABLE cue_recordings ADD COLUMN source_draft_id TEXT NOT NULL DEFAULT ''`,
   `CREATE INDEX IF NOT EXISTS idx_cue_recordings_draft ON cue_recordings (source_draft_id)`,
+  // 阶段 2：版本要能自证「谁生成的、用什么提示词、标了哪些待确认」。
+  // 四列全给默认值 —— 老数据（阶段 1 的原始转写）加完列照样能读，不需要回填。
+  `ALTER TABLE cue_transcript_versions ADD COLUMN model TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE cue_transcript_versions ADD COLUMN prompt_version TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE cue_transcript_versions ADD COLUMN prompt_text TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE cue_transcript_versions ADD COLUMN flags TEXT NOT NULL DEFAULT '[]'`,
+  // 待复核说明（压缩比例异常、数字对不上等）也单独一列，flags 只放「原文里哪句话拿不准」
+  `ALTER TABLE cue_transcript_versions ADD COLUMN review TEXT NOT NULL DEFAULT '[]'`,
+  // 「一次优化任务只产出一个版本」的索引放在 migrateCueStage2 里建：
+  // source_run_id 是 v8 就有的列，理论上不会有重复，但万一历史数据脏了，
+  // 直接在这里建索引会让整条迁移抛错、之后每个请求 500 —— 那种错要在代码里看清楚。
+  // 「一篇录音只有一个确认版本」的索引不在这里建：它要求建之前先清掉历史脏数据，
+  // 纯 SQL 表达不了这个顺序，所以放到 migrateCueStage2() 里（先查冲突再建索引）。
 ];
 
 // 每个 isolate 只跑一次建表；失败则重置，下一请求重试
@@ -225,7 +294,10 @@ const SCHEMA_VERSION_KEY = 'schema:version';
 // v7：新增 integration_rates（Drafts 令牌的分钟级限流记账）
 // v8：新增 cue_recordings / cue_transcript_versions / cue_import_tokens（Cue Studio 阶段 1）
 // v9：cue_recordings 多了 source_draft_id（Beta 草稿「转为 AI 录音文稿」要能反查来源）
-const SCHEMA_VERSION = '9';
+// v10：cue_transcript_versions 多了 model / prompt_version / prompt_text / flags；
+//      新增 cue_processing_runs / cue_processing_chunks；补「一篇录音只有一个确认版本」唯一索引；
+//      回填 active_transcript_id（只补空值）
+const SCHEMA_VERSION = '10';
 
 function normalizeArgs(args) {
   return args.map((v) => {
@@ -233,6 +305,108 @@ function normalizeArgs(args) {
     if (typeof v === 'boolean') return v ? 1 : 0;
     return v;
   });
+}
+
+/**
+ * 阶段 2 的迁移里，纯 SQL 表达不了的那几步。
+ *
+ * 三步的顺序是有依赖的，不能乱：
+ *   ① 先清「一篇录音多个确认版本」的历史脏数据 —— 否则 ② 的索引建不上，整条迁移抛错；
+ *   ② 再建部分唯一索引 —— 从数据库层兜住「只能有一个确认版本」，代码只负责给人话错误；
+ *   ③ 最后回填 active_transcript_id —— 只补空值，且绝不顺手把谁标成「已确认」。
+ *
+ * 全程只改 is_confirmed / confirmed_at / active_transcript_id 三个状态位，
+ * 不碰任何 content、char_count —— 原始文稿永久保留这条不能靠自觉，迁移脚本也得守住。
+ */
+async function migrateCueStage2(env) {
+  // ① 去重：同一录音有多条 is_confirmed=1 时，只留版本号最大的那条。
+  //    用「先查 id 列表、再按 id 逐条更新」，不用 UPDATE ... WHERE id <> (SELECT ...)：
+  //    同表子查询边更新边读的结果在 SQLite 里没有保证，显式列 id 才是确定的。
+  let conflicts = 0;
+  try {
+    const rows = await env.DB.prepare(
+      `SELECT id, recording_id, version_no
+         FROM cue_transcript_versions
+        WHERE is_confirmed = 1
+        ORDER BY recording_id, version_no DESC`
+    ).all();
+    const seen = new Set();
+    const droppedRows = [];
+    for (const row of (rows && rows.results) || []) {
+      if (seen.has(row.recording_id)) {
+        droppedRows.push(row);
+      } else {
+        seen.add(row.recording_id);
+      }
+    }
+    conflicts = new Set(droppedRows.map((row) => row.recording_id)).size;
+    for (const row of droppedRows) {
+      await env.DB.prepare(
+        `UPDATE cue_transcript_versions SET is_confirmed = 0, confirmed_at = NULL WHERE id = ?`
+      ).bind(row.id).run();
+    }
+    if (conflicts) {
+      console.warn(
+        `[schema] cue 确认版本去重：${conflicts} 条录音存在多个确认版本，共取消 ${droppedRows.length} 个版本的确认，各录音保留版本号最大的一条`
+      );
+    }
+  } catch (error) {
+    const message = String((error && error.message) || '');
+    if (!/no such table/i.test(message)) throw error;
+  }
+
+  // ② 一篇录音只能有一个确认版本。
+  //    部分索引（WHERE is_confirmed = 1）而不是普通唯一索引：未确认的版本可以有任意多条。
+  try {
+    await env.DB.prepare(
+      `CREATE UNIQUE INDEX IF NOT EXISTS idx_cue_transcript_confirmed
+         ON cue_transcript_versions (recording_id) WHERE is_confirmed = 1`
+    ).run();
+  } catch (error) {
+    const message = String((error && error.message) || '');
+    if (!/already exists|unique constraint/i.test(message)) throw error;
+  }
+
+  // ②.5 一次优化任务只产出一个版本：并发装配时靠它兜住，第二个人直接读已存在的那个。
+  //     建不上（历史数据有重复）就只告警、不阻断 —— 迁移半途失败会让每个请求都 500，
+  //     而重复的 source_run_id 远比这轻。
+  try {
+    await env.DB.prepare(
+      `CREATE UNIQUE INDEX IF NOT EXISTS idx_cue_transcript_run
+         ON cue_transcript_versions (source_run_id) WHERE source_run_id IS NOT NULL`
+    ).run();
+  } catch (error) {
+    const message = String((error && error.message) || '');
+    if (/unique constraint/i.test(message)) {
+      console.warn('[schema] cue source_run_id 有重复历史数据，跳过「一次任务一个版本」的唯一索引');
+    } else if (!/already exists/i.test(message)) {
+      throw error;
+    }
+  }
+
+  // ③ 回填 active：只补空的，优先已确认版本，其次版本号最大的。
+  //    「不得将原始版本自动标记为已确认」—— 这里只写 active_transcript_id，不写 is_confirmed。
+  try {
+    const result = await env.DB.prepare(
+      `UPDATE cue_recordings SET active_transcript_id = (
+         SELECT v.id FROM cue_transcript_versions v
+          WHERE v.recording_id = cue_recordings.id
+          ORDER BY v.is_confirmed DESC, v.version_no DESC LIMIT 1)
+        WHERE (active_transcript_id IS NULL OR active_transcript_id = '')
+          AND EXISTS (SELECT 1 FROM cue_transcript_versions v WHERE v.recording_id = cue_recordings.id)`
+    ).run();
+    const changed = Number((result && result.meta && result.meta.changes) || 0);
+    if (changed) console.log(`[schema] cue active_transcript_id 回填 ${changed} 条（仅空值）`);
+  } catch (error) {
+    const message = String((error && error.message) || '');
+    if (!/no such table|no such column/i.test(message)) throw error;
+  }
+}
+
+/** 仅供测试：清掉「本 isolate 已建表」的缓存，让下一份库能真实跑一遍迁移。 */
+export function resetSchemaCache() {
+  schemaReady = false;
+  schemaPromise = null;
 }
 
 export async function ensureSchema(env) {
@@ -266,6 +440,8 @@ export async function ensureSchema(env) {
           if (!/duplicate column|already exists/i.test(message)) throw error;
         }
       }
+      // Cue 阶段 2 的收尾：去重 → 唯一索引 → 回填 active（顺序不能换，原因见函数注释）
+      await migrateCueStage2(env);
       // 一次性数据修正：去掉审核之前压着的 pending 评论会永远看不到，这里统一放行。
       // 用 settings 里的标记只跑一次，别在每次冷启动都扫一遍全表。
       const done = await env.DB.prepare(`SELECT value FROM settings WHERE key = ?`)

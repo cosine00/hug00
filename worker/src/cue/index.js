@@ -16,6 +16,7 @@ import {
   listImportTokens,
   revokeImportToken,
 } from './imports.js';
+import { cancelRun, createOptimizeRun, getRun, listRuns, stepRun } from './optimize.js';
 import {
   deleteRecording,
   getRecording,
@@ -24,6 +25,7 @@ import {
   listTranscripts,
   updateRecording,
 } from './recordings.js';
+import { confirmVersion, createVersion } from './versions.js';
 
 export async function handleCue(request, env, url) {
   const path = url.pathname.replace(/\/+$/, '');
@@ -58,10 +60,56 @@ export async function handleCue(request, env, url) {
     return listTranscripts(env, decodeURIComponent(parts[1]));
   }
 
+  // POST /api/cue/recordings/:id/versions —— 人工新建版本（永不原地修改）
+  if (parts.length === 3 && parts[0] === 'recordings' && parts[2] === 'versions') {
+    if (method !== 'POST') {
+      return fail(405, 'method_not_allowed', '新建版本只接受 POST；改已有版本请基于它另存一版');
+    }
+    return createVersion(request, env, decodeURIComponent(parts[1]));
+  }
+
+  // GET /api/cue/recordings/:id/runs —— 最近一次优化任务（刷新后接上进度）
+  if (parts.length === 3 && parts[0] === 'recordings' && parts[2] === 'runs') {
+    if (method !== 'GET') return fail(405, 'method_not_allowed', '任务查询只接受 GET');
+    return listRuns(env, decodeURIComponent(parts[1]));
+  }
+
+  // POST /api/cue/recordings/:id/optimize —— 建 AI 优化任务（同录音只允许一个在跑）
+  if (parts.length === 3 && parts[0] === 'recordings' && parts[2] === 'optimize') {
+    if (method !== 'POST') return fail(405, 'method_not_allowed', '跑优化只接受 POST');
+    return createOptimizeRun(request, env, decodeURIComponent(parts[1]));
+  }
+
+  // /api/cue/runs/:id —— 任务进度
+  if (parts.length === 2 && parts[0] === 'runs') {
+    if (method !== 'GET') return fail(405, 'method_not_allowed', '任务进度只接受 GET');
+    return getRun(env, decodeURIComponent(parts[1]));
+  }
+
+  // /api/cue/runs/:id/step —— 跑下一段（可带 {retry:true} 把被拦的段放回待办）
+  if (parts.length === 3 && parts[0] === 'runs' && parts[2] === 'step') {
+    if (method !== 'POST') return fail(405, 'method_not_allowed', '推进任务只接受 POST');
+    return stepRun(request, env, decodeURIComponent(parts[1]));
+  }
+
+  // /api/cue/runs/:id/cancel —— 取消，中间结果保留但永不拼成版本
+  if (parts.length === 3 && parts[0] === 'runs' && parts[2] === 'cancel') {
+    if (method !== 'POST') return fail(405, 'method_not_allowed', '取消任务只接受 POST');
+    return cancelRun(request, env, decodeURIComponent(parts[1]));
+  }
+
   // GET /api/cue/transcripts/:id   —— 单版本全文
   if (parts.length === 2 && parts[0] === 'transcripts') {
-    if (method !== 'GET') return fail(405, 'method_not_allowed', '文稿只接受 GET');
+    if (method !== 'GET') {
+      return fail(405, 'method_not_allowed', '文稿只能读，不能改；要改请基于它另存新版本');
+    }
     return getTranscript(env, decodeURIComponent(parts[1]));
+  }
+
+  // POST /api/cue/versions/:id/confirm —— 确认这一版为正式文稿
+  if (parts.length === 3 && parts[0] === 'versions' && parts[2] === 'confirm') {
+    if (method !== 'POST') return fail(405, 'method_not_allowed', '确认只接受 POST');
+    return confirmVersion(request, env, decodeURIComponent(parts[1]));
   }
 
   // 设备令牌：列表 / 生成 / 撤销

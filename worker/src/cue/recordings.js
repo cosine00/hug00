@@ -46,6 +46,40 @@ function serializeRecording(row) {
   };
 }
 
+/** flags 存的是 JSON 字符串。坏数据不该让整个详情页 500，解析失败就当空数组。 */
+function parseFlags(raw) {
+  try {
+    const value = JSON.parse(raw || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * 版本条要的东西一次给全：谁生成的（model / promptVersion）、标了哪些待确认（flags）、
+ * 是不是当前版本（isActive）、有没有被确认（isConfirmed）。
+ */
+function serializeVersion(row, currentId) {
+  return {
+    id: row.id,
+    versionNo: row.version_no,
+    versionType: row.version_type,
+    charCount: row.char_count,
+    parentId: row.parent_id || null,
+    sourceRunId: row.source_run_id || null,
+    reviewNotes: row.review_notes || '',
+    model: row.model || '',
+    promptVersion: row.prompt_version || '',
+    flags: parseFlags(row.flags),
+    review: parseFlags(row.review),
+    isConfirmed: Boolean(row.is_confirmed),
+    confirmedAt: row.confirmed_at || null,
+    isActive: Boolean(currentId && row.id === currentId),
+    createdAt: row.created_at,
+  };
+}
+
 /* --------------------------------- 列表 ---------------------------------- */
 
 export async function listRecordings(env, url) {
@@ -110,6 +144,9 @@ async function loadRecording(env, id) {
   );
 }
 
+/** 供 versions.js 复用：它要确认「版本所属的录音还在」。 */
+export { loadRecording };
+
 export async function getRecording(env, id) {
   const row = await loadRecording(env, id);
   if (!row) return fail(404, 'not_found', '这条录音不存在，或者已经被删了');
@@ -117,7 +154,7 @@ export async function getRecording(env, id) {
   const versions = await all(
     env,
     `SELECT id, version_no, version_type, char_count, parent_id, source_run_id,
-            review_notes, is_confirmed, confirmed_at, created_at
+            review_notes, model, prompt_version, flags, review, is_confirmed, confirmed_at, created_at
        FROM cue_transcript_versions
       WHERE recording_id = ?
       ORDER BY version_no`,
@@ -128,23 +165,17 @@ export async function getRecording(env, id) {
   const current =
     row.active_transcript_id ||
     (versions.length ? versions[versions.length - 1].id : null);
+  // 「当前工作版本」和「已确认的正式版本」是两件事：
+  // 人工另存新版之后 active 会移过去，但上一份的确认不该被悄悄撤掉。
+  const confirmed = versions.find((v) => Number(v.is_confirmed) === 1);
 
   return json({
     ok: true,
     recording: serializeRecording({ ...row, versions: versions.length, confirmed: versions.filter((v) => v.is_confirmed).length }),
-    versions: versions.map((v) => ({
-      id: v.id,
-      versionNo: v.version_no,
-      versionType: v.version_type,
-      charCount: v.char_count,
-      parentId: v.parent_id || null,
-      sourceRunId: v.source_run_id || null,
-      reviewNotes: v.review_notes || '',
-      isConfirmed: Boolean(v.is_confirmed),
-      confirmedAt: v.confirmed_at || null,
-      createdAt: v.created_at,
-    })),
+    versions: versions.map((v) => serializeVersion(v, current)),
     currentVersionId: current,
+    activeVersionId: row.active_transcript_id || '',
+    confirmedVersionId: confirmed ? confirmed.id : '',
   });
 }
 
@@ -154,12 +185,17 @@ export async function listTranscripts(env, recordingId) {
 
   const versions = await all(
     env,
-    `SELECT id, version_no, version_type, char_count, is_confirmed, confirmed_at, created_at
+    `SELECT id, version_no, version_type, char_count, parent_id, model, prompt_version,
+            is_confirmed, confirmed_at, created_at
        FROM cue_transcript_versions
       WHERE recording_id = ?
       ORDER BY version_no`,
     [row.id]
   );
+
+  const current =
+    row.active_transcript_id ||
+    (versions.length ? versions[versions.length - 1].id : null);
 
   return json({
     ok: true,
@@ -168,8 +204,12 @@ export async function listTranscripts(env, recordingId) {
       versionNo: v.version_no,
       versionType: v.version_type,
       charCount: v.char_count,
+      parentId: v.parent_id || null,
+      model: v.model || '',
+      promptVersion: v.prompt_version || '',
       isConfirmed: Boolean(v.is_confirmed),
       confirmedAt: v.confirmed_at || null,
+      isActive: Boolean(current && v.id === current),
       createdAt: v.created_at,
     })),
   });
@@ -199,6 +239,10 @@ export async function getTranscript(env, id) {
       charCount: row.char_count,
       parentId: row.parent_id || null,
       reviewNotes: row.review_notes || '',
+      model: row.model || '',
+      promptVersion: row.prompt_version || '',
+      flags: parseFlags(row.flags),
+      review: parseFlags(row.review),
       isConfirmed: Boolean(row.is_confirmed),
       confirmedAt: row.confirmed_at || null,
       createdAt: row.created_at,
