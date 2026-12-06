@@ -650,3 +650,144 @@
   border-bottom: 1.5px solid var(--accent);
   border-radius: 3px;
 }
+
+/* -------------------------------- 总结 ---------------------------------- */
+
+.cue-sum {
+  margin: 4px 0 10px;
+  padding: 12px 13px;
+  background: var(--field);
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
+}
+
+.cue-sum-empty,
+.cue-sum-run,
+.cue-sum-fail {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.cue-sum-empty b {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.cue-sum-run {
+  color: var(--accent);
+}
+
+.cue-sum-fail b {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.cue-sum-fail .btn {
+  margin-top: 9px;
+}
+
+.cue-sum-tldr {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--fg);
+}
+
+.cue-sum-block {
+  margin-top: 11px;
+}
+
+.cue-sum-k {
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.cue-sum-list {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.cue-sum-list li {
+  margin-bottom: 3px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--fg);
+}
+
+.cue-sum-acts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cue-sum-act {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  background: var(--raised);
+  border: 0.5px solid var(--line);
+  border-radius: 9px;
+}
+
+.cue-sum-what {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--fg);
+}
+
+.cue-sum-who {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cue-sum-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cue-sum-num {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 5px 9px;
+  background: var(--raised);
+  border: 0.5px solid var(--line);
+  border-radius: 8px;
+}
+
+.cue-sum-v {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.cue-sum-c {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cue-sum-block blockquote {
+  margin: 0 0 6px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--fg);
+  border-left: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-radius: 0 6px 6px 0;
+}
+
+.cue-sum-warn {
+  margin-top: 11px;
+  padding-top: 8px;
+  border-top: 0.5px dashed var(--line);
+}

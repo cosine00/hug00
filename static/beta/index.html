@@ -1065,7 +1065,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 </style>
 <!-- AI 录音（Cue Studio）的样式。独立文件而不是塞进上面那坨内联：
      这块会一直长（对比、导出、提示词、模型配置），混进来之后这段 style 就没法读了。 -->
-<link rel="stylesheet" href="/beta/css/cue.css?v=20261206-04">
+<link rel="stylesheet" href="/beta/css/cue.css?v=20261206-05">
 </head>
 <body>
 
@@ -1260,15 +1260,6 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
             </span>
             <svg class="mr-chev" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
           </button>
-          <button class="menu-row" data-go="cue">
-            <svg class="mr-ico" viewBox="0 0 24 24"><rect x="9.2" y="2.8" width="5.6" height="10.6" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0012.8 0"/><path d="M12 17.8V21"/><path d="M8.8 21h6.4"/></svg>
-            <span class="mr-main">
-              <span class="mr-title">AI 录音</span>
-              <span class="mr-sub" id="hpCueSub">从草稿转过来</span>
-            </span>
-            <span class="mr-badge" id="hpCueNum"></span>
-            <svg class="mr-chev" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
-          </button>
         </div>
         <button class="hp-new" id="hpNew" type="button">
           <span id="hpNewLabel">现在的想法是…</span>
@@ -1328,6 +1319,15 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
           <span class="mr-title">最近图片</span>
           <span class="mr-sub" id="menuImageSub">复制链接，或直接插进正文</span>
         </span>
+        <svg class="mr-chev" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+      </button>
+      <button class="menu-row" data-cue="1">
+        <svg class="mr-ico" viewBox="0 0 24 24"><rect x="9.2" y="2.8" width="5.6" height="10.6" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0012.8 0"/><path d="M12 17.8V21"/><path d="M8.8 21h6.4"/></svg>
+        <span class="mr-main">
+          <span class="mr-title">AI 录音</span>
+          <span class="mr-sub" id="menuCueSub">从草稿转过来</span>
+        </span>
+        <span class="mr-badge" id="menuCueNum"></span>
         <svg class="mr-chev" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
       </button>
     </div>
@@ -5098,16 +5098,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
   $('hpMenu').addEventListener('click', function (event) {
     var row = event.target.closest('[data-go]');
     if (!row) return;
-    var go = row.getAttribute('data-go');
-    // AI 录音不是草稿抽屉里的一个 pane，它有自己的弹层和一套接口。
-    // 未登录也照样打开：面板里会摆一张「先登录」的卡片，
-    // 登录成功后 cue.js 收到 onAuthChange 自动接着加载，不用退出来重进。
-    if (go === 'cue') {
-      if (window.CueStudio) window.CueStudio.open();
-      openSheet('sheetCue');
-      return;
-    }
-    openDocsAt(go);
+    openDocsAt(row.getAttribute('data-go'));
   });
 
   $('pkMore').addEventListener('click', function () { appendFeed(FEED_PAGE); });
@@ -5901,6 +5892,16 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
   }
 
   $('docsMenu').addEventListener('click', function (event) {
+    // AI 录音不是这抽屉里的一个 pane：它有自己的弹层和一套接口，先收起抽屉再打开。
+    // 未登录也照样开：面板里摆一张「先登录」的卡片，登录成功后 cue.js 收到
+    // onAuthChange 自动接着加载，不用退出来重进。
+    var cueRow = event.target.closest('[data-cue]');
+    if (cueRow) {
+      closeSheet($('sheetDocs'));
+      if (window.CueStudio) window.CueStudio.open();
+      openSheet('sheetCue');
+      return;
+    }
     var row = event.target.closest('[data-tab]');
     if (row) showPane(row.getAttribute('data-tab'));
   });
@@ -6204,7 +6205,11 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       body: { draftId: draftId, title: title, content: content }
     })
       .then(function (data) {
-        openCueRecording(data.recordingId, data.created ? '已转到 AI 录音' : '这条之前转过了，直接打开');
+        openCueRecording(
+          data.recordingId,
+          data.created ? '已转到 AI 录音，草稿已移出草稿箱' : '这条之前转过了，草稿已移出草稿箱',
+          draftId
+        );
       })
       .catch(function (error) {
         if (!error || error.code !== 'draft_changed') throw error;
@@ -6217,7 +6222,7 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
           method: 'POST',
           body: { draftId: draftId, title: title, content: content, asNew: true }
         }).then(function (data) {
-          openCueRecording(data.recordingId, '另存了一条新的录音');
+          openCueRecording(data.recordingId, '另存了一条新的录音，草稿已移出草稿箱', draftId);
         });
       })
       .catch(function (error) {
@@ -6226,9 +6231,16 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
       });
   });
 
-  /** 转换成功后：收起「这篇」，换成 AI 录音面板，并直接落到那条录音的详情。 */
-  function openCueRecording(recordingId, message) {
+  /**
+   * 转换成功后：收起「这篇」，把草稿从草稿箱移除，换成 AI 录音面板并落到那条录音的详情。
+   *
+   * 为什么连草稿一起删：正文已经完整搬进 cue_transcript_versions 的 v1，草稿留着只会
+   * 让同一篇东西在「草稿」和「AI 录音」两处各出现一次。删的是本机+云端墓碑（dropRemote），
+   * 录音那边的原文一个字节都不受影响，反悔了还能从录音里看到全文。
+   */
+  function openCueRecording(recordingId, message, draftId) {
     closeSheet($('sheetActions'));
+    if (draftId) removeDraft(draftId);
     if (window.CueStudio && typeof window.CueStudio.openAt === 'function') {
       window.CueStudio.openAt(recordingId);
     }
@@ -6850,6 +6862,6 @@ html[data-write-font="zhisong"]{--write-font:"LXGW Neo ZhiSong", "Songti SC", Si
 <!-- Cue Studio 的前端逻辑。defer：等上面那个主脚本（BetaBridge 在这里挂上）执行完再跑。
      ?v= 必须改：Service Worker 对 /beta/* 是缓存优先，不换版本号的话改完看不到新版。 -->
 <script defer src="/beta/js/cue-diff.js?v=20261206-02"></script>
-<script defer src="/beta/js/cue.js?v=20261206-04"></script>
+<script defer src="/beta/js/cue.js?v=20261206-05"></script>
 </body>
 </html>

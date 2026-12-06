@@ -239,6 +239,41 @@ const SCHEMA = [
      PRIMARY KEY (run_id, idx)
    )`,
   `CREATE INDEX IF NOT EXISTS idx_cue_chunks_status ON cue_processing_chunks (run_id, status)`,
+  // ── Cue Studio 阶段 3：总结 ───────────────────────────────────────
+  // 为什么单独一张表而不是再塞进 cue_transcript_versions：
+  // 总结不是「文稿的另一个版本」—— 它不能被编辑、不能拿来当正文、也不进版本链。
+  // 混进版本表会让「原文/优化/人工」这条链多出一个语义完全不同的节点。
+  //
+  // source_version_id 必须是**已确认**的那一版：总结只能从正式稿出发，
+  // 这条约束由服务端检查（库里存的是当时用的那一版，事后换确认也不改它）。
+  `CREATE TABLE IF NOT EXISTS cue_summaries (
+     id                TEXT PRIMARY KEY,
+     recording_id      TEXT    NOT NULL,
+     source_version_id TEXT    NOT NULL,
+     status            TEXT    NOT NULL DEFAULT 'running',
+     model             TEXT    NOT NULL DEFAULT '',
+     prompt_version    TEXT    NOT NULL DEFAULT '',
+     prompt_text       TEXT    NOT NULL DEFAULT '',
+     -- content 是给人看、给人复制的 Markdown；data 是同一份内容的结构化版本，
+     -- 前端拿它排版卡片。两份都存是刻意的冗余：改前端不用重跑模型。
+     content           TEXT    NOT NULL DEFAULT '',
+     data              TEXT    NOT NULL DEFAULT '{}',
+     review            TEXT    NOT NULL DEFAULT '[]',
+     char_count        INTEGER NOT NULL DEFAULT 0,
+     src_chars         INTEGER NOT NULL DEFAULT 0,
+     tokens_in         INTEGER NOT NULL DEFAULT 0,
+     tokens_out        INTEGER NOT NULL DEFAULT 0,
+     finish_reason     TEXT    NOT NULL DEFAULT '',
+     raw_output        TEXT    NOT NULL DEFAULT '',
+     attempts          INTEGER NOT NULL DEFAULT 0,
+     claim_owner       TEXT    NOT NULL DEFAULT '',
+     claimed_at        INTEGER NOT NULL DEFAULT 0,
+     error             TEXT    NOT NULL DEFAULT '',
+     created_at        INTEGER NOT NULL DEFAULT (unixepoch()),
+     updated_at        INTEGER NOT NULL DEFAULT (unixepoch()),
+     finished_at       INTEGER
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_cue_summaries_rec ON cue_summaries (recording_id, created_at)`,
 ];
 
 // 已有库（CREATE TABLE 不会补列）需要单独加字段，报「重复列」时忽略即可
@@ -303,7 +338,8 @@ const SCHEMA_VERSION_KEY = 'schema:version';
 //      新增 cue_processing_runs / cue_processing_chunks；补「一篇录音只有一个确认版本」唯一索引；
 //      回填 active_transcript_id（只补空值）
 // v11：cue_processing_chunks 多了 raw_output（失败时模型输出的截断存档，用于复盘/区分误伤）
-const SCHEMA_VERSION = '11';
+// v12：新增 cue_summaries（阶段 3 总结：来源版本 + 模型/提示词快照 + Markdown/结构化双份内容）
+const SCHEMA_VERSION = '12';
 
 function normalizeArgs(args) {
   return args.map((v) => {

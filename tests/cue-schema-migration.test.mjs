@@ -103,7 +103,7 @@ test('v8 老库升到 v10：先补列再建索引，不抛 no such column', asyn
   assert.ok(tables.includes('cue_processing_chunks'), '分段结果表要建出来');
 
   const version = DB._db.prepare(`SELECT value FROM settings WHERE key = 'schema:version'`).get();
-  assert.equal(version.value, '11', '版本号要跟着升，否则老库永远走「版本一致就跳过」的捷径');
+  assert.equal(version.value, '12', '版本号要跟着升，否则老库永远走「版本一致就跳过」的捷径');
 });
 
 test('升级时一篇录音有多个确认版本：只留版本号最大的，正文一个字不动，随后索引真的拦得住', async () => {
@@ -203,6 +203,62 @@ test('active 回填：只补空值，不覆盖已有值，也不把任何版本�
   assert.equal(Number(confirmed.n), 0, '回填 active 不等于确认，一个都不许自动标成已确认');
 });
 
+test('v11 老库升级到 v12：总结表建出来，已有录音/版本一条不动', async () => {
+  const DB = createD1();
+  resetSchemaCache();
+
+  // 造一个 v11 的库：只有录音、版本、优化运行时，没有 cue_summaries
+  DB.exec(`
+    CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT);
+    INSERT INTO settings (key, value) VALUES ('schema:version', '11');
+    CREATE TABLE cue_recordings (
+       id TEXT PRIMARY KEY, title TEXT NOT NULL DEFAULT '', source_app TEXT NOT NULL DEFAULT '',
+       source_filename TEXT NOT NULL DEFAULT '', recorded_at INTEGER, duration_ms INTEGER,
+       import_id TEXT NOT NULL, raw_hash TEXT NOT NULL DEFAULT '', active_transcript_id TEXT,
+       char_count INTEGER NOT NULL DEFAULT 0, source_draft_id TEXT NOT NULL DEFAULT '',
+       created_at INTEGER NOT NULL DEFAULT (unixepoch()),
+       updated_at INTEGER NOT NULL DEFAULT (unixepoch()), deleted_at INTEGER
+     );
+    INSERT INTO cue_recordings (id, title, import_id, char_count)
+      VALUES ('r-old', '老录音', 'imp-old', 42);
+    CREATE TABLE cue_transcript_versions (
+       id TEXT PRIMARY KEY, recording_id TEXT NOT NULL, version_no INTEGER NOT NULL,
+       version_type TEXT NOT NULL DEFAULT 'original', content TEXT NOT NULL,
+       char_count INTEGER NOT NULL DEFAULT 0, parent_id TEXT, source_run_id TEXT,
+       review_notes TEXT, is_confirmed INTEGER NOT NULL DEFAULT 0, confirmed_at INTEGER,
+       created_at INTEGER NOT NULL DEFAULT (unixepoch()),
+       model TEXT NOT NULL DEFAULT '', prompt_version TEXT NOT NULL DEFAULT '',
+       prompt_text TEXT NOT NULL DEFAULT '', flags TEXT NOT NULL DEFAULT '[]',
+       review TEXT NOT NULL DEFAULT '[]'
+     );
+    INSERT INTO cue_transcript_versions (id, recording_id, version_no, content, char_count, is_confirmed)
+      VALUES ('v-old', 'r-old', 1, '老正文', 3, 1);
+  `);
+
+  await ensureSchema({ DB });
+
+  const tables = DB._db
+    .prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'cue_summaries'`)
+    .all();
+  assert.equal(tables.length, 1, 'v12 要建出总结表');
+
+  const cols = DB._db.prepare(`PRAGMA table_info(cue_summaries)`).all().map((row) => row.name);
+  for (const col of ['source_version_id', 'prompt_text', 'content', 'data', 'review', 'raw_output']) {
+    assert.ok(cols.includes(col), `总结表要有 ${col}`);
+  }
+
+  const version = DB._db.prepare(`SELECT value FROM settings WHERE key = 'schema:version'`).get();
+  assert.equal(version.value, '12');
+
+  const rec = DB._db.prepare(`SELECT title, char_count FROM cue_recordings WHERE id = 'r-old'`).get();
+  assert.equal(rec.title, '老录音', '升级不许碰已有录音');
+  const ver = DB._db
+    .prepare(`SELECT content, is_confirmed FROM cue_transcript_versions WHERE id = 'v-old'`)
+    .get();
+  assert.equal(ver.content, '老正文');
+  assert.equal(ver.is_confirmed, 1, '确认状态不能在升级时被动过');
+});
+
 test('重复跑迁移是幂等的：列不会重复加，表不会重复建', async () => {
   const DB = await readyV10();
 
@@ -256,5 +312,5 @@ test('Cue 接口自己触发建表：空库直接打接口也拿 200，不再是
   assert.deepEqual(payload.items, []);
 
   const version = DB._db.prepare(`SELECT value FROM settings WHERE key = 'schema:version'`).get();
-  assert.equal(version.value, '11');
+  assert.equal(version.value, '12');
 });

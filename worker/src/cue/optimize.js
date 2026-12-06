@@ -46,9 +46,9 @@ import {
   parseReview,
 } from './quality.js';
 import { loadRecording } from './recordings.js';
+import { callDeepSeek } from './model.js';
 import { transcriptId } from './security.js';
 
-const ENDPOINT = 'https://api.deepseek.com/chat/completions';
 const DEFAULT_MODEL = 'deepseek-flash';
 
 /** 认领租约：processing 超过这么久没结果，视为执行者已经死了，允许别人接手。 */
@@ -342,97 +342,17 @@ async function claimChunk(env, runId) {
 /* ----------------------------- 调 DeepSeek ----------------------------- */
 
 /**
- * 一次模型调用。返回结构化结果，不抛异常 —— 调用方要把「哪一类失败」写进段落账本。
- * fatal=true 表示配置或账户层面的问题，重试没有意义，整个任务停下来。
+ * 一次模型调用。真正的请求在 model.js —— 总结用的是同一套错误映射，
+ * 这里只固定优化自己的两个数字：12000 输出上限、90 秒超时。
  */
-async function callModel(env, { model, messages }) {
-  const apiKey = String(env.DEEPSEEK_API_KEY || '').trim();
-  if (!apiKey) {
-    return { ok: false, kind: 'config', fatal: true, message: '还没配 DEEPSEEK_API_KEY（wrangler secret put）' };
-  }
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), OPTIMIZE_TIMEOUT_MS);
-
-  let response;
-  try {
-    response = await fetch(ENDPOINT, {
-      method: 'POST',
-      signal: controller.signal,
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        temperature: TEMPERATURE,
-        max_tokens: OPTIMIZE_MAX_OUTPUT_TOKENS,
-        stream: false,
-        // 整理是确定性任务，不要思考链：既省钱，温度也才真正生效
-        thinking: { type: 'disabled' },
-        response_format: { type: 'json_object' },
-      }),
-    });
-  } catch (error) {
-    clearTimeout(timer);
-    if (error && error.name === 'AbortError') {
-      return {
-        ok: false,
-        kind: 'timeout',
-        fatal: false,
-        message: `等了 ${Math.round(OPTIMIZE_TIMEOUT_MS / 1000)} 秒没有回音，这段太长或上游拥塞`,
-      };
-    }
-    return { ok: false, kind: 'network', fatal: false, message: '连不上 DeepSeek，先检查网络再重试' };
-  }
-  clearTimeout(timer);
-
-  const payload = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const detail = String(
-      (payload && payload.error && payload.error.message) || (payload && payload.message) || ''
-    ).slice(0, 160);
-    if (response.status === 401 || response.status === 403) {
-      return { ok: false, kind: 'auth', fatal: true, message: 'DeepSeek 密钥无效或没权限' };
-    }
-    if (response.status === 402) {
-      return { ok: false, kind: 'balance', fatal: true, message: 'DeepSeek 余额不足' };
-    }
-    if (response.status === 400) {
-      return { ok: false, kind: 'bad_request', fatal: true, message: `DeepSeek 拒绝了请求：${detail || '参数有问题'}` };
-    }
-    if (response.status === 429) {
-      return { ok: false, kind: 'busy', fatal: false, message: 'DeepSeek 排队了，过一会儿再试' };
-    }
-    return { ok: false, kind: 'upstream', fatal: false, message: `上游返回 ${response.status}${detail ? '：' + detail : ''}` };
-  }
-
-  const choice = payload && Array.isArray(payload.choices) ? payload.choices[0] : null;
-  const content = choice && choice.message && typeof choice.message.content === 'string' ? choice.message.content : '';
-  const usage = (payload && payload.usage) || {};
-
-  if (!content.trim()) {
-    return { ok: false, kind: 'empty', fatal: false, message: '模型这次没返回内容' };
-  }
-  if (choice && choice.finish_reason === 'length') {
-    return {
-      ok: false,
-      kind: 'truncated',
-      fatal: false,
-      message: `结果被 ${OPTIMIZE_MAX_OUTPUT_TOKENS} token 上限截断，这段没有完整产出`,
-    };
-  }
-
-  return {
-    ok: true,
-    content,
-    tokensIn: Number(usage.prompt_tokens || 0),
-    tokensOut: Number(usage.completion_tokens || 0),
-    finishReason: String((choice && choice.finish_reason) || ''),
-  };
+function callModel(env, { model, messages }) {
+  return callDeepSeek(env, {
+    model,
+    messages,
+    maxTokens: OPTIMIZE_MAX_OUTPUT_TOKENS,
+    timeoutMs: OPTIMIZE_TIMEOUT_MS,
+    temperature: TEMPERATURE,
+  });
 }
 
 /* --------------------------- 段落结果落库 --------------------------- */

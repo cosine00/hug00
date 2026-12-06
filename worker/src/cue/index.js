@@ -26,6 +26,7 @@ import {
   updateRecording,
 } from './recordings.js';
 import { confirmVersion, createVersion } from './versions.js';
+import { createSummary, getSummary, listSummaries, stepSummary } from './summary.js';
 
 export async function handleCue(request, env, url) {
   const path = url.pathname.replace(/\/+$/, '');
@@ -78,6 +79,30 @@ export async function handleCue(request, env, url) {
   if (parts.length === 3 && parts[0] === 'recordings' && parts[2] === 'optimize') {
     if (method !== 'POST') return fail(405, 'method_not_allowed', '跑优化只接受 POST');
     return createOptimizeRun(request, env, decodeURIComponent(parts[1]));
+  }
+
+  // POST /api/cue/recordings/:id/summary —— 建一次总结（只接受已确认的正式文稿）
+  if (parts.length === 3 && parts[0] === 'recordings' && parts[2] === 'summary') {
+    if (method !== 'POST') return fail(405, 'method_not_allowed', '生成总结只接受 POST');
+    return createSummary(request, env, decodeURIComponent(parts[1]));
+  }
+
+  // GET /api/cue/recordings/:id/summaries —— 总结历史（新的在前）
+  if (parts.length === 3 && parts[0] === 'recordings' && parts[2] === 'summaries') {
+    if (method !== 'GET') return fail(405, 'method_not_allowed', '总结历史只接受 GET');
+    return listSummaries(env, decodeURIComponent(parts[1]));
+  }
+
+  // /api/cue/summaries/:id —— 一份总结
+  if (parts.length === 2 && parts[0] === 'summaries') {
+    if (method !== 'GET') return fail(405, 'method_not_allowed', '总结只读；要重做请新建一次');
+    return getSummary(env, decodeURIComponent(parts[1]));
+  }
+
+  // POST /api/cue/summaries/:id/step —— 跑（或重试）这一次总结
+  if (parts.length === 3 && parts[0] === 'summaries' && parts[2] === 'step') {
+    if (method !== 'POST') return fail(405, 'method_not_allowed', '跑总结只接受 POST');
+    return stepSummary(request, env, decodeURIComponent(parts[1]));
   }
 
   // /api/cue/runs/:id —— 任务进度

@@ -54,6 +54,11 @@
     diffOps: null, // 当前对比结果
     diffSummary: null,
     highlight: '', // 待确认片段，渲染时在正文里标出来
+    summary: null, // 这篇录音最新一份成功的总结（含 Markdown + 结构化）
+    summaries: [], // 总结历史（新的在前，失败的也在）
+    summaryLoading: false, // 正在读总结历史
+    summaryRunning: false, // 正在跑模型（前端只做展示，状态以服务端为准）
+    summaryError: '', // 一次失败的人话说明
     latestAt: 0 // 最近一条录音的时间，首页那行小字用
   };
 
@@ -643,6 +648,284 @@
       });
   }
 
+  /* ------------------------------- 总结（阶段 3） ------------------------------- */
+
+  /** 正式文稿：总结的唯一允许来源。没有它就一个按钮都不给。 */
+  function confirmedVersion() {
+    var versions = (state.detail && state.detail.versions) || [];
+    for (var i = 0; i < versions.length; i += 1) {
+      if (versions[i].isConfirmed) return versions[i];
+    }
+    return null;
+  }
+
+  function loadSummaries(recordingId) {
+    if (!recordingId) return Promise.resolve();
+    return api('/recordings/' + encodeURIComponent(recordingId) + '/summaries')
+      .then(function (data) {
+        // 人可能已经切走，别把旧录音的总结写进当前详情
+        if (!state.detail || state.detail.id !== recordingId) return;
+        state.summaries = data.items || [];
+        state.summary = data.latest || null;
+        state.summaryRunning = state.summaries.some(function (item) {
+          return item.status === 'running';
+        });
+        if (state.summaryRunning) state.summaryError = '';
+        render();
+      })
+      .catch(function () {
+        /* 总结读不到不影响看稿，静默即可 */
+      });
+  }
+
+  /** 建一次总结，然后立刻推它跑一步。状态全部从服务端回读，前端只负责显示。 */
+  function startSummary(force) {
+    var rec = state.detail;
+    if (!rec) return;
+    if (!confirmedVersion()) {
+      toast('先点「确认这一版」把稿子定下来，总结只从正式稿出发', 'error');
+      return;
+    }
+    state.summaryRunning = true;
+    state.summaryError = '';
+    render();
+
+    api('/recordings/' + encodeURIComponent(rec.id) + '/summary', {
+      method: 'POST',
+      body: force ? { force: true } : {}
+    })
+      .then(function (data) {
+        return runSummaryStep(data.summary && data.summary.id, data.summary);
+      })
+      .catch(function (error) {
+        state.summaryRunning = false;
+        state.summaryError = (error && error.message) || '没能建起这次总结';
+        render();
+      });
+  }
+
+  function runSummaryStep(summaryId, pending) {
+    if (!summaryId) {
+      state.summaryRunning = false;
+      state.summaryError = '服务端没返回总结 id';
+      render();
+      return Promise.resolve();
+    }
+    if (pending) {
+      state.summary = pending;
+      render();
+    }
+    return api('/summaries/' + encodeURIComponent(summaryId) + '/step', { method: 'POST' })
+      .then(function (data) {
+        state.summaryRunning = false;
+        state.summary = data.summary || state.summary;
+        // failed 也走 200：模型失败不是接口失败，人话说明在 message 里
+        state.summaryError = data.failed ? (data.message || '这次总结没成功') : '';
+        render();
+        if (!data.failed) loadSummaries(state.detail && state.detail.id);
+      })
+      .catch(function (error) {
+        state.summaryRunning = false;
+        state.summaryError = (error && error.message) || '总结失败';
+        render();
+      });
+  }
+
+  function retrySummary() {
+    var s = state.summary;
+    if (!s || !s.id) return;
+    state.summaryRunning = true;
+    state.summaryError = '';
+    render();
+    runSummaryStep(s.id);
+  }
+
+  function summaryHeadHtml() {
+    var s = state.summary;
+    var src = s && s.sourceVersionId ? findVersion(s.sourceVersionId) : confirmedVersion();
+    var bits = [];
+    if (src) bits.push('基于 ' + versionLabel(src) + (src.isConfirmed ? ' · 正式稿' : ''));
+    if (s && s.model) bits.push(s.model);
+    if (s && s.createdAt) bits.push(fmtDate(s.createdAt));
+    if (s && s.charCount) bits.push(fmtCount(s.charCount) + ' 字');
+    return (
+      '<div class="cue-section-h cue-sum-head"><span>总结</span>' +
+      '<span class="cue-count">' + esc(bits.join(' · ')) + '</span></div>'
+    );
+  }
+
+  function summaryListHtml(heading, items) {
+    if (!Array.isArray(items) || !items.length) return '';
+    return (
+      '<div class="cue-sum-block">' +
+        '<div class="cue-sum-k">' + esc(heading) + '</div>' +
+        '<ul class="cue-sum-list">' +
+          items.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('') +
+        '</ul>' +
+      '</div>'
+    );
+  }
+
+  function summaryCardsHtml(s) {
+    var d = (s && s.data) || {};
+    var out = [];
+    if (d.tldr) out.push('<p class="cue-sum-tldr">' + esc(d.tldr) + '</p>');
+    out.push(summaryListHtml('关键信息', d.points));
+    out.push(summaryListHtml('已定的事', d.decisions));
+
+    if (Array.isArray(d.actions) && d.actions.length) {
+      out.push(
+        '<div class="cue-sum-block">' +
+          '<div class="cue-sum-k">待办</div>' +
+          '<div class="cue-sum-acts">' +
+            d.actions.map(function (item) {
+              var who = item.who || '未指定';
+              var when = item.when || '未指定';
+              return (
+                '<div class="cue-sum-act">' +
+                  '<span class="cue-sum-what">' + esc(item.what || '') + '</span>' +
+                  '<span class="cue-sum-who">' + esc(who + ' · ' + when) + '</span>' +
+                '</div>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    if (Array.isArray(d.numbers) && d.numbers.length) {
+      out.push(
+        '<div class="cue-sum-block">' +
+          '<div class="cue-sum-k">关键数字</div>' +
+          '<div class="cue-sum-nums">' +
+            d.numbers.map(function (item) {
+              return (
+                '<div class="cue-sum-num">' +
+                  '<span class="cue-sum-v">' + esc(item.value || '') + '</span>' +
+                  (item.context ? '<span class="cue-sum-c">' + esc(item.context) + '</span>' : '') +
+                '</div>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    out.push(summaryListHtml('风险与待确认', d.risks));
+
+    if (Array.isArray(d.quotes) && d.quotes.length) {
+      out.push(
+        '<div class="cue-sum-block">' +
+          '<div class="cue-sum-k">原话</div>' +
+          d.quotes.map(function (item) { return '<blockquote>' + esc(item) + '</blockquote>'; }).join('') +
+        '</div>'
+      );
+    }
+
+    var notes = Array.isArray(s && s.review) ? s.review : [];
+    if (notes.length) {
+      out.push(
+        '<div class="cue-sum-warn">' +
+          notes.map(function (note) {
+            return '<div class="cue-note-row">' + esc(note.message || '') + '</div>';
+          }).join('') +
+        '</div>'
+      );
+    }
+
+    return out.join('');
+  }
+
+  /**
+   * 总结区块的四种状态：没正式稿 / 空 / 在跑 / 出结果（或失败）。
+   * 刻意不做「本地乐观显示」：一字一句都以服务端那份为准，避免页面上出现库里不存在的纪要。
+   */
+  function summaryHtml() {
+    var confirmed = confirmedVersion();
+    var head = summaryHeadHtml();
+    var s = state.summary;
+
+    if (!confirmed && !s) {
+      return (
+        head +
+        '<div class="cue-sum cue-sum-empty">' +
+          '总结只从<b>已确认的正式文稿</b>出发。先在下面挑好一版，点「确认这一版」，再回来生成。' +
+        '</div>'
+      );
+    }
+
+    var body = [];
+    if (state.summaryRunning) {
+      body.push('<div class="cue-sum cue-sum-run">正在总结…一次调用，通常二三十秒。</div>');
+    } else if (state.summaryError) {
+      body.push(
+        '<div class="cue-sum cue-sum-fail">' +
+          '<b>这次总结没成功</b>' + esc(state.summaryError) +
+          '<button type="button" class="btn btn-ghost" id="cueSummaryRetry">重试</button>' +
+        '</div>'
+      );
+    } else if (!s) {
+      body.push(
+        '<div class="cue-sum cue-sum-empty">' +
+          '还没有总结。基于 ' + esc(confirmed ? versionLabel(confirmed) : '正式稿') + ' 生成一份，' +
+          '模型只读这一版已确认的正文。' +
+        '</div>'
+      );
+    } else {
+      body.push('<div class="cue-sum">' + summaryCardsHtml(s) + '</div>');
+    }
+
+    var buttons = [];
+    if (s && !state.summaryRunning && !state.summaryError) {
+      buttons.push('<button type="button" class="btn btn-ghost" id="cueSummaryCopy">复制 Markdown</button>');
+      buttons.push('<button type="button" class="btn btn-ghost" id="cueSummaryRedo">重新生成</button>');
+    } else if (!s && !state.summaryRunning && !state.summaryError && confirmed) {
+      buttons.push('<button type="button" class="btn btn-primary" id="cueSummaryStart">生成总结</button>');
+    }
+    if (buttons.length) body.push('<div class="cue-actions cue-actions-main">' + buttons.join('') + '</div>');
+
+    return head + body.join('');
+  }
+
+  function bindSummary() {
+    var start = $('cueSummaryStart');
+    if (start) {
+      start.addEventListener('click', function () {
+        start.disabled = true;
+        startSummary(false);
+      });
+    }
+    var redo = $('cueSummaryRedo');
+    if (redo) {
+      redo.addEventListener('click', function () {
+        if (!window.confirm('重新生成会再调一次模型（会花一次钱），旧的总结仍留在历史里。继续吗？')) return;
+        redo.disabled = true;
+        startSummary(true);
+      });
+    }
+    var retry = $('cueSummaryRetry');
+    if (retry) {
+      retry.addEventListener('click', function () {
+        retry.disabled = true;
+        retrySummary();
+      });
+    }
+    var copy = $('cueSummaryCopy');
+    if (copy) {
+      copy.addEventListener('click', function () {
+        var s2 = state.summary;
+        if (!s2 || !s2.content) return;
+        copyText(s2.content)
+          .then(function (ok) {
+            toast(ok ? '总结已复制为 Markdown' : '复制失败，请长按选择', ok ? 'ok' : 'error');
+          })
+          .catch(function () {
+            toast('复制失败，请长按选择', 'error');
+          });
+      });
+    }
+  }
+
   /* ------------------------------ 对比与标记 ------------------------------- */
 
   var KIND_LABEL = {
@@ -832,6 +1115,7 @@
         '<span class="cue-count">' + fmtCount(rec.versions.length) + ' 版</span></div>' +
       '<div class="cue-versions">' + chips + '</div>' +
       versionStateHtml() +
+      (state.editing ? '' : summaryHtml()) +
       (state.editing ? '' : runPanelHtml()) +
       (state.editing || (state.run && state.run.status === 'running') ? '' : detailActionsHtml(t)) +
       '<div class="cue-section-h">' + head + '</div>' +
@@ -847,6 +1131,8 @@
   }
 
   function bindDetail() {
+    bindSummary();
+
     var back = $('cueBack');
     if (back) {
       back.addEventListener('click', function () {
@@ -1160,6 +1446,11 @@
     state.diffOps = null;
     state.diffSummary = null;
     state.highlight = '';
+    state.summary = null;
+    state.summaries = [];
+    state.summaryLoading = false;
+    state.summaryRunning = false;
+    state.summaryError = '';
     render();
 
     api('/recordings/' + encodeURIComponent(id))
@@ -1169,6 +1460,7 @@
         render();
         // 正文和任务状态分两条线拉：哪个慢都不该挡住另一个
         loadRunState(data.recording.id);
+        loadSummaries(data.recording.id);
         if (state.viewVersionId) return loadTranscript(state.viewVersionId);
       })
       .catch(function (error) {
@@ -1188,6 +1480,7 @@
       .then(function (data) {
         applyDetail(data, keepVersionId || state.viewVersionId);
         render();
+        loadSummaries(data.recording.id);
         return loadTranscript(state.viewVersionId);
       })
       .catch(function (error) {
@@ -1253,12 +1546,12 @@
     }
   }
 
-  /* ------------------------------ 首页那一行 ------------------------------- */
+  /* ------------------------------ 抽屉里那一行 ------------------------------ */
 
-  /** 首页菜单里「AI 录音」下面那行小字：有录音就报条数，没登录就说没登录。 */
+  /** 左边栏抽屉里「AI 录音」下面那行小字：有录音就报条数，没登录就说没登录。 */
   function syncMenuSub() {
-    var sub = $('hpCueSub');
-    var badge = $('hpCueNum');
+    var sub = $('menuCueSub');
+    var badge = $('menuCueNum');
     if (!sub) return;
     if (!signedIn()) {
       sub.textContent = '从草稿转过来';
@@ -1279,8 +1572,8 @@
   }
 
   /**
-   * 首页那行小字专用：只拉一条，拿总数和最新时间。
-   * 不在启动时拉全量列表 —— 首页可能根本不点进 Cue，没必要为一行字多跑一趟。
+   * 抽屉那行小字专用：只拉一条，拿总数和最新时间。
+   * 不在启动时拉全量列表 —— 抽屉可能根本不打开，没必要为一行字多跑一趟。
    */
   function loadMenuSummary() {
     api('/recordings?limit=1')

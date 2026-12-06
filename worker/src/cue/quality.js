@@ -401,3 +401,139 @@ export function parseReview(raw) {
     return [];
   }
 }
+
+/* ------------------------------ 总结的输出 ------------------------------ */
+
+/** 每个字段最多留多少条 —— 纪要一旦开始堆砌，就不再是纪要了。 */
+const SUMMARY_LIMITS = {
+  points: 20,
+  decisions: 15,
+  actions: 20,
+  numbers: 20,
+  risks: 15,
+  quotes: 10,
+};
+
+function summaryList(value, max) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => cleanString(item, 300))
+    .filter(Boolean)
+    .slice(0, max);
+}
+
+/**
+ * 解析总结那一条回复。
+ *
+ * 与优化不同的是：这里**没有正文可比对**，所以「漏了什么」查不出来，只能查
+ * 「多了什么」（数字凭空出现）。因此解析只做结构校验，判定交给调用方的数字比对。
+ */
+export function parseSummaryOutput(raw) {
+  const body = stripFence(raw);
+  let parsed = null;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    parsed = null;
+  }
+  if (!parsed) {
+    const sliced = firstJsonObject(body);
+    if (sliced) {
+      try {
+        parsed = JSON.parse(sliced);
+      } catch {
+        parsed = null;
+      }
+    }
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return { ok: false, error: 'bad_json', data: null };
+  }
+
+  const title = cleanString(parsed.title, 60);
+  const tldr = cleanString(parsed.tldr, 1200);
+  // tldr 是纪要的骨架：没有它，剩下的 bullet 只是碎片，不如让人重跑一次
+  if (!tldr) return { ok: false, error: 'empty_tldr', data: null };
+
+  const actions = (Array.isArray(parsed.actions) ? parsed.actions : [])
+    .map((item) => ({
+      what: cleanString(item && item.what, 300),
+      who: cleanString(item && item.who, 60),
+      when: cleanString(item && item.when, 60),
+    }))
+    .filter((item) => item.what)
+    .slice(0, SUMMARY_LIMITS.actions);
+
+  const numbers = (Array.isArray(parsed.numbers) ? parsed.numbers : [])
+    .map((item) => ({
+      value: cleanString(item && item.value, 60),
+      context: cleanString(item && item.context, 300),
+    }))
+    .filter((item) => item.value)
+    .slice(0, SUMMARY_LIMITS.numbers);
+
+  return {
+    ok: true,
+    error: '',
+    data: {
+      title,
+      tldr,
+      points: summaryList(parsed.points, SUMMARY_LIMITS.points),
+      decisions: summaryList(parsed.decisions, SUMMARY_LIMITS.decisions),
+      actions,
+      numbers,
+      risks: summaryList(parsed.risks, SUMMARY_LIMITS.risks),
+      quotes: summaryList(parsed.quotes, SUMMARY_LIMITS.quotes),
+    },
+  };
+}
+
+/**
+ * 把结构化纪要拼成 Markdown。
+ *
+ * 为什么服务端拼而不是前端拼：复制的 Markdown 要能直接贴进飞书/邮件，
+ * 它是这份总结的「正文」，得跟着总结一起存下来 —— 不然前端改一次排版，
+ * 历史总结的导出内容就跟着变了。
+ */
+export function buildSummaryMarkdown(data) {
+  const section = (data && typeof data === 'object') ? data : {};
+  const blocks = [];
+  const title = cleanString(section.title, 60);
+  const tldr = cleanString(section.tldr, 1200);
+  if (title) blocks.push(`# ${title}`);
+  if (tldr) blocks.push(tldr);
+
+  const list = (heading, items) => {
+    if (!Array.isArray(items) || !items.length) return;
+    blocks.push([`## ${heading}`, ...items.map((item) => `- ${item}`)].join('\n'));
+  };
+
+  list('关键信息', section.points);
+  list('已定的事', section.decisions);
+
+  if (Array.isArray(section.actions) && section.actions.length) {
+    const rows = section.actions.map((item) => {
+      const who = cleanString(item && item.who, 60) || '未指定';
+      const when = cleanString(item && item.when, 60) || '未指定';
+      return `- ${cleanString(item && item.what, 300)}（${who} · ${when}）`;
+    });
+    blocks.push(['## 待办', ...rows].join('\n'));
+  }
+
+  if (Array.isArray(section.numbers) && section.numbers.length) {
+    const rows = section.numbers.map((item) => {
+      const value = cleanString(item && item.value, 60);
+      const context = cleanString(item && item.context, 300);
+      return context ? `- ${value} —— ${context}` : `- ${value}`;
+    });
+    blocks.push(['## 关键数字', ...rows].join('\n'));
+  }
+
+  list('风险与待确认', section.risks);
+
+  if (Array.isArray(section.quotes) && section.quotes.length) {
+    blocks.push(['## 原话', ...section.quotes.map((item) => `> ${item}`)].join('\n'));
+  }
+
+  return blocks.join('\n\n');
+}
