@@ -31,7 +31,7 @@
   /* --------------------------------- 状态 --------------------------------- */
 
   var state = {
-    view: 'list', // list | detail | devices
+    view: 'list', // list | detail
     items: [],
     total: 0,
     hasMore: false,
@@ -54,8 +54,6 @@
     diffOps: null, // 当前对比结果
     diffSummary: null,
     highlight: '', // 待确认片段，渲染时在正文里标出来
-    devices: [],
-    newToken: '', // 刚生成的令牌明文，只在这一次渲染里出现
     latestAt: 0 // 最近一条录音的时间，首页那行小字用
   };
 
@@ -165,9 +163,6 @@
     } else if (state.view === 'detail') {
       root.innerHTML = detailHtml();
       bindDetail();
-    } else if (state.view === 'devices') {
-      root.innerHTML = devicesHtml();
-      bindDevices();
     } else {
       root.innerHTML = listHtml();
       bindList();
@@ -233,13 +228,8 @@
         '<b>' + (state.q ? '没有匹配的录音' : '还没有录音进来') + '</b>' +
         (state.q
           ? '换个词试试，或者清空搜索框看全部。'
-          : 'MyCue 录完音、转好文字之后，用分享菜单发过来就行：' +
-            '<ol class="cue-steps">' +
-            '<li>MyCue 录音详情 → 分享 → 选「文本 / TXT」</li>' +
-            '<li>在分享面板里点「快捷指令」→「MyCue 导入」</li>' +
-            '<li>回到这里刷新，文稿就在了</li>' +
-            '</ol>' +
-            '<button type="button" class="btn btn-ghost" id="cueEmptyDevices">先备好导入令牌</button>') +
+          : '在 Beta 首页打开「草稿」，挑一条 → 点右上角菜单 →「转为 AI 录音文稿」。' +
+            '正文会原样搬过来，再交给 AI 整理。') +
         '</div>'
       );
     }
@@ -257,7 +247,6 @@
         '<div class="cue-search">' +
           '<input id="cueSearch" type="search" placeholder="搜标题或文件名" value="' + esc(state.q) + '" enterkeyhint="search">' +
         '</div>' +
-        '<button type="button" class="cue-mini" id="cueDevices">导入令牌</button>' +
       '</div>' +
       '<div class="cue-list" id="cueList">' + listBodyHtml() + '</div>'
     );
@@ -276,12 +265,6 @@
     if (more) {
       more.addEventListener('click', function () {
         loadList(false);
-      });
-    }
-    var devices = $('cueEmptyDevices');
-    if (devices) {
-      devices.addEventListener('click', function () {
-        openDevices();
       });
     }
     var list = $('cueList');
@@ -312,13 +295,6 @@
           state.q = search.value.trim();
           loadList(true);
         }
-      });
-    }
-
-    var devices = $('cueDevices');
-    if (devices) {
-      devices.addEventListener('click', function () {
-        openDevices();
       });
     }
   }
@@ -1100,138 +1076,6 @@
     }
   }
 
-  /* ------------------------------ 设备令牌页 ------------------------------- */
-
-  function devicesHtml() {
-    if (state.newToken) {
-      return (
-        '<button type="button" class="cue-back" id="cueDevBack">‹ 全部录音</button>' +
-        '<div class="cue-section-h"><span>新的导入令牌</span></div>' +
-        '<div class="cue-token-new">' +
-          '<div class="cue-token-note">这一串只显示这一次，关掉就取不回来了。现在贴进快捷指令里。</div>' +
-          '<code class="cue-token" id="cueTokenText">' + esc(state.newToken) + '</code>' +
-          '<div class="cue-token-btns">' +
-            '<button type="button" class="btn btn-primary" id="cueTokenCopy">复制令牌</button>' +
-            '<button type="button" class="btn btn-ghost" id="cueTokenDone">我已经存好了</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="cue-hint">' +
-          '在 iPhone 的「快捷指令」里新建一个：<br>' +
-          '① 接收「文本」输入 → ② 获取 URL 内容：POST 到 ' +
-          '<code>https://comments.hux.ink/api/cue/imports/text</code> → ' +
-          '③ 请求头加 Authorization: Bearer 这串令牌 → ' +
-          '④ 请求体 JSON：{"transcriptText": 输入的文本}。' +
-        '</div>' +
-        devicesListHtml()
-      );
-    }
-
-    return (
-      '<button type="button" class="cue-back" id="cueDevBack">‹ 全部录音</button>' +
-      '<div class="cue-section-h"><span>导入令牌</span>' +
-        '<span class="cue-count">' + state.devices.length + ' 台设备</span></div>' +
-      '<div class="cue-token-form">' +
-        '<input id="cueDevName" type="text" maxlength="40" placeholder="设备名，例如 iPhone 15" enterkeyhint="done">' +
-        '<button type="button" class="cue-mini" id="cueDevCreate">生成</button>' +
-      '</div>' +
-      '<div class="cue-hint">快捷指令用这串令牌调导入接口。它只能导入录音，' +
-        '拿不到评论管理、发文章这些权限；不想用了随时撤销。</div>' +
-      devicesListHtml()
-    );
-  }
-
-  function devicesListHtml() {
-    if (!state.devices.length) {
-      return '<div class="cue-empty">还没有设备。生成一枚令牌，贴进 iPhone 的快捷指令。</div>';
-    }
-    return state.devices.map(function (dev) {
-      var revoked = Boolean(dev.revokedAt);
-      var bits = ['建于 ' + fmtDate(dev.createdAt)];
-      if (dev.lastUsedAt) bits.push('最近 ' + fmtDate(dev.lastUsedAt));
-      else if (!revoked) bits.push('还没用过');
-      if (revoked) bits.push('已撤销');
-
-      return (
-        '<div class="cue-dev' + (revoked ? ' is-revoked' : '') + '">' +
-          '<div class="cue-dev-main">' +
-            '<div class="cue-dev-name">' + esc(dev.deviceName || '未命名设备') + '</div>' +
-            '<div class="cue-dev-meta">' + esc(bits.join(' · ')) + '</div>' +
-          '</div>' +
-          (revoked
-            ? ''
-            : '<button type="button" class="cue-revoke" data-revoke="' + esc(dev.id) + '">撤销</button>') +
-        '</div>'
-      );
-    }).join('');
-  }
-
-  function bindDevices() {
-    var back = $('cueDevBack');
-    if (back) {
-      back.addEventListener('click', function () {
-        state.view = 'list';
-        state.newToken = '';
-        render();
-        loadList(true);
-      });
-    }
-
-    if (state.newToken) {
-      var copyBtn = $('cueTokenCopy');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          copyText(state.newToken).then(function (ok) {
-            toast(ok ? '令牌已复制' : '复制没成功，长按选中吧', ok ? 'ok' : 'error');
-          });
-        });
-      }
-      var done = $('cueTokenDone');
-      if (done) {
-        done.addEventListener('click', function () {
-          state.newToken = '';
-          openDevices();
-        });
-      }
-      return;
-    }
-
-    var create = $('cueDevCreate');
-    if (create) {
-      create.addEventListener('click', function () {
-        var input = $('cueDevName');
-        var name = (input && input.value || '').trim();
-        create.disabled = true;
-        api('/import-tokens', { method: 'POST', body: { deviceName: name } })
-          .then(function (data) {
-            state.newToken = data.token;
-            render();
-          })
-          .catch(function (error) {
-            create.disabled = false;
-            toast((error && error.message) || '生成失败', 'error');
-          });
-      });
-    }
-
-    var revokes = root.querySelectorAll('[data-revoke]');
-    Array.prototype.forEach.call(revokes, function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-revoke');
-        if (!window.confirm('撤销之后，这台设备就导不进来了。要继续吗？')) return;
-        btn.disabled = true;
-        api('/import-tokens/' + encodeURIComponent(id), { method: 'DELETE' })
-          .then(function () {
-            toast('已撤销', 'ok');
-            return loadDevices();
-          })
-          .catch(function (error) {
-            btn.disabled = false;
-            toast((error && error.message) || '撤销失败', 'error');
-          });
-      });
-    });
-  }
-
   /* -------------------------------- 数据流 --------------------------------- */
 
   function loadList(reset) {
@@ -1368,23 +1212,6 @@
       });
   }
 
-  function loadDevices() {
-    return api('/import-tokens')
-      .then(function (data) {
-        state.devices = data.items || [];
-        if (state.view === 'devices') render();
-      })
-      .catch(function (error) {
-        handleError(error);
-      });
-  }
-
-  function openDevices() {
-    state.view = 'devices';
-    state.newToken = '';
-    render();
-    return loadDevices();
-  }
 
   /* -------------------------------- 复制 ---------------------------------- */
 
@@ -1428,7 +1255,7 @@
     var badge = $('hpCueNum');
     if (!sub) return;
     if (!signedIn()) {
-      sub.textContent = '草稿转过来，或 MyCue 导入';
+      sub.textContent = '从草稿转过来';
       if (badge) badge.textContent = '';
       return;
     }
@@ -1472,7 +1299,6 @@
       state.detail = null;
       state.transcript = null;
       state.editing = null;
-      state.newToken = '';
       state.error = '';
 
       /**
@@ -1515,7 +1341,6 @@
     openAt: function (recordingId) {
       var target = String(recordingId || '');
       if (!root) root = $('cueBody');
-      state.newToken = '';
       state.error = '';
 
       if (!target) { CueStudio.open(); return; }
@@ -1546,7 +1371,6 @@
       if (authed) {
         state.needAuth = false;
         if (state.view === 'list') loadList(true);
-        else if (state.view === 'devices') loadDevices();
         else render();
         return;
       }
