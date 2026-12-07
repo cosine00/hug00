@@ -1,0 +1,106 @@
+{{- /*
+  时间线里「一枚节点」的完整标记：<li> + 图标 + 悬停浮窗。
+
+  抽成独立 partial 的唯一理由是两边必须长得一模一样：
+    · 首屏由 timeline-rail.html 直接调，交给浏览器先画出这 11 枚；
+    · 历史与单类型浏览在构建期同样调这个 partial，把每一枚的 HTML 塞进
+      timeline/a/<n>.json（时间序）和 timeline/k/<kind>/<n>.json（分类序），
+      前端滚到哪儿就把哪一枚插进 DOM。
+  抄一份 JS 模板会立刻出现「首页一枚长这样、滚下去那枚长那样」的漂移，
+  所以宁可多一层 partial。
+
+  参数：
+    row  —— 一行（dict: kind / items / collapsed / fallback）
+    first —— 是否是该批兜底里的第一条（要画那道小切口）
+    ui   —— 共用的图标、类型名、列表页地址
+
+  日期统一走 .day（yyyy/mm/dd，带时分的记录是 yyyy/mm/dd HH:MM，构建期按 +08:00
+  算好；要不要时分由原始精度决定，不看时分是不是 00:00）。这里不自己拼格式：
+  首屏、时间序分片、分类分片都出自这个 partial，格式只有一处。
+  右下角那枚 .tl-idx 是空的序号槽，由页面脚本按「当前序列里的第几条」填，
+  首屏状态留空（:empty 不占位），所以首屏看不到任何数字。
+*/ -}}
+{{- $row := .row -}}
+{{- $ui := .ui -}}
+{{- $k := $row.kind -}}
+{{- $who := index $ui.name $k | default "动态" -}}
+{{- $many := or (gt (len $row.items) 1) (default false $row.collapsed) -}}
+{{- $isFb := default false $row.fallback -}}
+{{- $cls := cond $isFb "tl-item is-fallback" "tl-item" -}}
+{{- if and $isFb .first -}}{{- $cls = printf "%s is-fb-first" $cls -}}{{- end -}}
+{{- if $many -}}
+  {{- $n := len $row.items -}}
+  {{- /* 组里只剩 1 条时不能说「已折叠」——那一条本来就露在外面，
+         只是位置被压到了省略号上，换成「较早 1 条」。 */ -}}
+  {{- $cnt := printf "%d 条 · 已折叠" $n -}}
+  {{- $where := printf "%s等 %d 条 · 已折叠" $who $n -}}
+  {{- if eq $n 1 -}}
+    {{- $cnt = "较早 1 条" -}}
+    {{- $where = printf "%s · 较早 1 条" $who -}}
+  {{- end -}}
+  <li class="{{ $cls }} is-more" data-kind="{{ $k }}" data-count="{{ $n }}">
+    <a class="tl-node" href="{{ index $ui.index $k | default "/" }}"{{ if hasPrefix (index $ui.index $k) "http" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ $where }}">
+      {{ index $ui.icon "more" | safeHTML }}
+    </a>
+    <span class="tl-idx" aria-hidden="true"></span>
+    <div class="tl-pop" role="tooltip">
+      <div class="tl-pop-c">
+        <div class="tl-pop-k"><b>{{ $who }}</b><span>{{ $cnt }}</span></div>
+        {{- range first 4 $row.items -}}
+        <p class="tl-mrow"><i>{{ .day | default .label }}</i><span>{{ .title }}</span></p>
+        {{- end -}}
+        {{- /* 组里只有 1 条时不写这句：那一条已经完整列在上面了，
+               没有「全部」可看，多一行只显得卡片空。 */ -}}
+        {{- if gt $n 4 -}}
+        <p class="tl-mmore">还有 <em>{{ sub $n 4 }}</em> 条，点开看全部</p>
+        {{- else if gt $n 1 -}}
+        <p class="tl-mmore">点开看全部</p>
+        {{- end -}}
+      </div>
+    </div>
+  </li>
+{{- else -}}
+  {{- range $row.items -}}
+  {{- $earlier := cond $isFb "较早的 · " "" -}}
+  <li class="{{ $cls }}" data-kind="{{ $k }}"{{ if $isFb }} data-fallback="1"{{ end }}>
+    {{- /* 外链一律新窗口；「发生」是外部来源，按惯例再带上 noreferrer */ -}}
+    <a class="tl-node" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="{{ if eq $k "rss" }}noopener noreferrer{{ else }}noopener{{ end }}"{{ end }} aria-label="{{ $earlier }}{{ $who }}：{{ .day | default .label }} {{ .title }}">
+      {{ index $ui.icon $k | default (index $ui.icon "post") | safeHTML }}
+    </a>
+    <span class="tl-idx" aria-hidden="true"></span>
+    <div class="tl-pop{{ if .cover }} has-cv{{ end }}" role="tooltip"{{ if .cover }} data-cv="{{ .cover }}"{{ end }}>
+      {{- if eq $k "move" -}}
+        {{- with .track -}}
+        <div class="tl-pop-bg" aria-hidden="true"><svg viewBox="0 0 300 92" preserveAspectRatio="none">
+          <path d="{{ .d }}" vector-effect="non-scaling-stroke"/>
+          <circle class="tl-track-s" cx="{{ index .s 0 }}" cy="{{ index .s 1 }}" r="2.6"/>
+          <circle class="tl-track-e" cx="{{ index .e 0 }}" cy="{{ index .e 1 }}" r="3"/>
+        </svg></div>
+        <div class="tl-pop-fade" aria-hidden="true"></div>
+        {{- end -}}
+      {{- end -}}
+      <div class="tl-pop-c">
+        <div class="tl-pop-k"><b>{{ $who }}</b><span>{{ .day | default .label }}</span>{{ if $isFb }}<span class="tl-earlier">较早</span>{{ end }}</div>
+        {{- if eq $k "memo" -}}
+          {{- $body := .full | default .title -}}
+          <p class="tl-pop-memo">{{ $body }}{{ if and (gt (int (or .pics 0)) 0) }}<span class="tl-pic" aria-label="{{ .pics }} 张图">{{ $ui.picIcon | safeHTML }}<b>{{ .pics }}</b></span>{{ end }}</p>
+        {{- else -}}
+          <p class="tl-pop-t">{{ .title }}</p>
+          {{- $text := .text | replaceRE "\\s+" " " | strings.TrimSpace -}}
+          {{- /* 源站摘要本身常以「...」结尾，再补一个「…」就成了「……」。 */ -}}
+          {{- if and (or (eq $k "post") (eq $k "rss")) $text (not (findRE "[。！？!?…]$|\\.{2,}$" $text)) -}}
+            {{- $text = printf "%s…" $text -}}
+          {{- end -}}
+          <p class="tl-pop-x">{{ $text }}</p>
+        {{- end -}}
+        {{- with .meta }}<p class="tl-pop-meta">{{ . }}</p>{{ end }}
+        {{- if eq $k "move" -}}{{- with .wellness }}<p class="tl-pop-w">当日 {{ . }}</p>{{ end }}{{- end -}}
+      </div>
+      {{- /* 封面走 .tl-pop.has-cv::after 的背景层，这里不再输出 img。
+             地址放在 data-cv 上而不是 inline 的 --cv：background-image 一旦
+             写进样式，节点进 DOM 就会开始下载，滚一趟能白拉几十张图。
+             脚本在真正悬停/聚焦时再把它塞进 --cv。 */ -}}
+    </div>
+  </li>
+  {{- end -}}
+{{- end -}}

@@ -4,20 +4,59 @@
   只放图标，不展开任何文字：正文区本来就有最新文章和最新哔哔两块，
   线上再铺一遍摘要只会把首页变长。细节放在悬停浮窗里，鼠标离开就收起。
 
-  数据来源两类：
-    · 哔哔 / 运动 / 足迹 / 阅读 / 观影 → assets/timeline.json
-      （scripts/build-timeline.mjs 生成，运动还带一条算好的小轨迹 path）
+  数据来源三类：
+    · 哔哔 / 运动 / 足迹 / 阅读 / 观影 / 红心 → assets/timeline.json
+      （scripts/build-timeline.mjs 生成，2023-01-01 起全量，一条不截）
     · 博客文章 → .Site.RegularPages，因为只有 .RelPermalink 是永远正确的地址，
       自己拼 /posts/:slug/ 迟早会在某篇没写 slug 的文章上出错。
+    · 发生（博友 RSS）→ assets/timeline-rss.json，来自「发生」页面同一份
+      assets/rss.json。它**不进** $sorted，也不进首屏：只在自己的分类分片里出现，
+      用户不切到「发生」就不下载任何一片。
 
-  连续同类折叠：发哔哔的频率远高于写文章、跑步，直接按时间取 12 条很容易
-  整条线全是哔哔。规则是同一类连续最多露 3 个，第 4 个起收成一枚省略号，
-  悬停时把被收掉的那几条一次列出来。
+  九种轮换状态
+  ────────────
+  全部 → 运动 → 文章 → 哔哔 → 红心 → 观影 → 阅读 → 足迹 → 发生 → 全部（左键反向）。
+  「发生」排在最后：它记的是博友的动态，不属于「我」的那七类。
 
-  兜底：阅读、观影这类一年也没几回的记录，按时间取 12 条时永远排不进来，
-  整条线上就再也不会出现那枚图标。所以时间窗取完之后，凡是「一个都没露面」
-  的类别，把它最新的一条补在下面——注意只有前面确实没取到才补，
-  已经出现过（哪怕只是被折叠进去的）就不重复放。
+  两套序列，彻底分开
+  ─────────────────
+  INIT —— 首屏这 11 枚。连续同类折叠（前两条各占一枚，第 3 条起收成省略号），
+          末尾补没露面的类别（兜底，弱化配色 + 小切口 + 「较早」）。
+  HIST —— 严格时间序，一条原始动态一个节点，不折叠、不兜底。
+  首屏那份仍是 Hugo 直出；HIST 在构建期同样用 timeline-item.html 渲染，
+  但不再打成一个大 JSON，而是按 100 行一片发成静态文件（见下）。
+
+  为什么不能只留折叠后的序列
+  ─────────────────────────
+  折叠组里藏着真记录（第 3 条以后全在省略号里）。历史浏览必须能逐条走到它们，
+  所以 HIST 直接从「排序后的原始动态」派生，不经过折叠再还原。
+
+  首屏 ↔ 历史的切换（initMode）
+  ───────────────────────────
+  首屏这一屏和 HIST 的第 0 窗并不是同一批东西：一个折叠、一个展开。所以两边
+  各有各的「第 1 条」，不能把 pos 当唯一状态。
+    · 首屏往下滚 / 点下箭头 → 进 HIST 的索引 0（这一步不推进）；
+    · 再往下 → 从索引 0 逐格（或按箭头一次 5 格）推进；
+    · 回到索引 0 再往上 → 切回首屏（索引 0 本身是有效的一屏，不跳过）；
+    · 只有离开首屏、进入 HIST 或某一类之后，才出现序号和重置按钮。
+  这样折叠组里的记录一条都不会被跨过去，也不用靠「首屏覆盖了几条」去猜锚点。
+
+  序号
+  ────
+  线右那列数字是「这条动态在当前序列里的第几条」，从 1 起，跟着节点一起换、
+  一起动；跨分片不会重编号。首屏不显示——折叠 + 兜底的展示序列里，编号没有
+  意义（一枚省略号代表好几条）。
+
+  分片
+  ────
+  全量 2500+ 条，每条的浮窗 HTML 都要由这个 partial 渲染，单文件会有几 MB。
+  所以：
+    /timeline/a/<n>.json          时间序第 n 片（100 条）——全部动态用
+    /timeline/k/<kind>/<n>.json   某一类第 n 片（100 条）——单类型浏览用
+    data-kinds 里只放每类总条数（几十字节），首屏不下载任何一片。
+  同一枚节点因此在磁盘上存了两份（时间序一份、分类序一份）。这是有意的：
+  单类型浏览因此永远只请求 1~2 片，而不是因为「阅读」这种稀疏类型要在
+  全量序列里跨十几片去捞。每条动态只属于一个类型，所以没有七套八套副本。
 
   只在首页渲染（home.html 里引用），其它页面完全不加载。
 
@@ -40,6 +79,7 @@
       "kind" "post"
       "ts" .Date.Unix
       "label" (.Date.Format "01.02 15:04")
+      "day" (.Date.Format "2006/01/02 15:04")
       "title" .Title
       "text" (.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 110 "")
       "meta" (delimit (.Params.tags | default (slice)) " · ")
@@ -138,13 +178,93 @@
   "movie" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="5.2" width="17.6" height="12.6" rx="2.1"/><path d="M10.4 9.4 15 11.5l-4.6 2.1z"/></svg>`
   "music" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.5V5.4l10.4-1.9v11.1"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.9" cy="14.6" r="2.5"/></svg>`
   "more" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5.6" r="1.72" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.72" fill="currentColor" stroke="none"/><circle cx="12" cy="18.4" r="1.72" fill="currentColor" stroke="none"/></svg>`
+  "rss" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6 11.4a8 8 0 0 1 8 8"/><path d="M4.6 4.9a14.5 14.5 0 0 1 14.5 14.5"/><circle cx="5.1" cy="18.9" r="1.5" fill="currentColor" stroke="none"/></svg>`
 -}}
 
-{{- $name := dict "memo" "哔哔" "post" "文章" "move" "运动" "place" "足迹" "book" "阅读" "movie" "观影" "music" "红心" -}}
+{{- $name := dict "memo" "哔哔" "post" "文章" "move" "运动" "place" "足迹" "book" "阅读" "movie" "观影" "music" "红心" "rss" "发生" -}}
 {{- /* 省略号那枚收起来的都是同一类，点它就跳到那个类的列表页 */ -}}
-{{- $index := dict "memo" "/bb/" "post" "/posts/" "move" "/exercise/" "place" "/footprints/" "book" "/books/" "movie" "/movies/" "music" "https://music.163.com/" -}}
+{{- $index := dict "memo" "/bb/" "post" "/posts/" "move" "/exercise/" "place" "/footprints/" "book" "/books/" "movie" "/movies/" "music" "https://music.163.com/" "rss" "/recent/" -}}
 {{- /* 图片角标：和哔哔条目里那枚相机按钮同一套图形 */ -}}
 {{- $picIcon := `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 4.5-4.5 3.5 3 2.5-2.5 5.5 5"/></svg>` -}}
+{{- /* 单枚节点的图标、类型名、列表页地址、相机小图标，打包给 timeline-item.html。
+       首屏和分片用的是同一份，两边样式不会漂。 */ -}}
+{{- $ui := dict "icon" $icon "name" $name "index" $index "picIcon" $picIcon -}}
+
+{{- /* ---------- 严格时间序：一条原始动态一枚节点（不折叠、不兜底） ---------- */ -}}
+{{- $html := slice -}}
+{{- range $sorted -}}
+  {{- $html = $html | append (partial "timeline-item.html" (dict
+        "row" (dict "kind" .kind "items" (slice .))
+        "first" false "ui" $ui)) -}}
+{{- end -}}
+
+{{- $chunk := 100 -}}
+{{- $total := len $html -}}
+
+{{- /* ---------- 发生：博友 RSS，自成一条序列 ----------
+       它不参与 $sorted：不进全类型时间序、不进首屏、不参与同类折叠和低频兜底，
+       也不计入 $total（那是「七类个人动态」的条数）。只在自己的分类分片里出现，
+       用户不切到「发生」就不会请求任何一片。
+       数据来自 assets/timeline-rss.json（build-timeline.mjs 从「发生」页面同一份
+       assets/rss.json 投影出来的纯文本字段）。 */ -}}
+{{- $rss := slice -}}
+{{- with resources.Get "timeline-rss.json" -}}
+  {{- range (. | transform.Unmarshal) -}}{{- $rss = $rss | append . -}}{{- end -}}
+{{- end -}}
+{{- $rhtml := slice -}}
+{{- range $rss -}}
+  {{- $rhtml = $rhtml | append (partial "timeline-item.html" (dict
+        "row" (dict "kind" "rss" "items" (slice .)) "first" false "ui" $ui)) -}}
+{{- end -}}
+{{- $rtotal := len $rhtml -}}
+
+{{- /* 时间序分片：全部动态浏览时按片取 */ -}}
+{{- $np := int (math.Ceil (div (float $total) (float $chunk))) -}}
+{{- range $p := seq 0 (sub $np 1) -}}
+  {{- $part := first $chunk (after (mul $p $chunk) $html) -}}
+  {{- $r := resources.FromString (printf "timeline/a/%d.json" $p) (dict "i" $p "items" $part | jsonify) -}}
+  {{- $r.Publish -}}
+{{- end -}}
+
+{{- /* 分类分片：单类型浏览时只走自己那几片。$byKind 直接存 HTML 字符串，
+       每条动态只属于一个类型，所以这里不是「七套副本」，而是每种排序各存一遍。 */ -}}
+{{- $byKind := dict -}}
+{{- range $i, $it := $sorted -}}
+  {{- $k := $it.kind -}}
+  {{- $cur := index $byKind $k | default (slice) -}}
+  {{- $byKind = merge $byKind (dict $k ($cur | append (index $html $i))) -}}
+{{- end -}}
+{{- range $k := $kinds -}}
+  {{- $hs := index $byKind $k | default (slice) -}}
+  {{- $n := len $hs -}}
+  {{- if gt $n 0 -}}
+    {{- $npk := int (math.Ceil (div (float $n) (float $chunk))) -}}
+    {{- range $p := seq 0 (sub $npk 1) -}}
+      {{- $part := first $chunk (after (mul $p $chunk) $hs) -}}
+      {{- $r := resources.FromString (printf "timeline/k/%s/%d.json" $k $p) (dict "i" $p "items" $part | jsonify) -}}
+      {{- $r.Publish -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* 每类总条数，只几十字节：箭头要知道「这一类有几条」，不该为此下一片数据 */ -}}
+{{- $ks := slice -}}
+{{- range $k := $kinds -}}
+  {{- $ks = $ks | append (printf "%s:%d" $k (len (index $byKind $k | default (slice)))) -}}
+{{- end -}}
+{{- $ks = $ks | append (printf "rss:%d" $rtotal) -}}
+{{- $ksStr := delimit $ks "," -}}
+
+{{- /* 发生的分片：目录和命名跟其它分类完全一致（timeline/k/rss/<n>.json），
+       前端的取数、缓存、失败重试一个字都不用改。 */ -}}
+{{- if gt $rtotal 0 -}}
+  {{- $npr := int (math.Ceil (div (float $rtotal) (float $chunk))) -}}
+  {{- range $p := seq 0 (sub $npr 1) -}}
+    {{- $part := first $chunk (after (mul $p $chunk) $rhtml) -}}
+    {{- $r := resources.FromString (printf "timeline/k/rss/%d.json" $p) (dict "i" $p "items" $part | jsonify) -}}
+    {{- $r.Publish -}}
+  {{- end -}}
+{{- end -}}
 
 <style>
   /* 只在首页用：这条轨钉在视口上，不是页面的绝对定位。
@@ -180,6 +300,10 @@
      试过用低饱和的墨色（不占色相环），不行：图标是 1.9px 细描边，抗锯齿之后
      墨色会被稀释成浅灰，视觉重量比六枚彩色都轻，看着像失效的图标。 */
   .tl-item[data-kind=music]{--tl-c:#b0243a}
+  /* 发生：博友 RSS。它不是「我」的动态，颜色也要和七类分开又不抢眼。
+     取琥珀 40° 一带、明度压到和其余六枚同一档：比足迹那枚砖橘（23°）冷一点，
+     比运动那枚苔绿（78°）暖一点，1.9px 细描边铺在纸面和深色底上都还立得住。 */
+  .tl-item[data-kind=rss]{--tl-c:#a2701c}
 
   /* 图标一律挂在线的左侧、整齐排成一条，离线的距离统一是 12px。
      早先是把图标居中、再拿一块纸面同色的 17px 圆把线挖掉——线于是被切成
@@ -239,8 +363,36 @@
     transform:translateX(-50%); pointer-events:none;
   }
 
+  /* 行号：贴在分割线右侧，整串数字顺时针转 90°，读成线上的纵向刻度。
+     为什么不再横着写：四位数的 2745 横着约 21px，右端离正文只剩 4~5px，
+     翻到第一千条之后每个数字都在挤那一栏的起始笔。
+     做法是「零尺寸锚点 + 整串旋转」：.tl-idx 是一个 0×0 的 flex 盒，文字在盒
+     里居中并溢出两边，所以锚点天然是数字串的正中心；再对这个 0×0 盒
+     rotate(90deg)，旋转中心就是锚点本身——一位数、四位数、跨 999→1000 的
+     中心严格重合，不会因为字宽变了而左右漂。
+     整串旋转而不是逐位竖排：逐位竖排读出来是「1 0 0 0」四个字符。
+     顺时针 90° → 数字顶端朝右、底端朝左，正好贴着线。left 是量出来的：
+     线本身 2px（右沿在线心 +1px），旋转后字身实测 13px 宽（含行盒），
+     锚点放在 11px 处，字左沿就落在离线右沿 3.5px 的地方——比横排时的 8px
+     近得多，读成「挂在线上的一列刻度」，又不会压到那条线上。
+     首屏是折叠+兜底的展示序列，编号没有意义，所以默认是个空 span，
+     :empty 直接不生成盒子——首屏连一个空档都不留。 */
+  .tl-idx{
+    position:absolute; left:11px; top:50%; width:0; height:0;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(90deg);
+    /* 旋转之后 9.5px 的字身只剩 13px 宽、笔画又细，整体看上去像一串虚影；
+       抬到 10px（+一个极小的字距）才和横排时的 9.5px 观感相当，
+       四位数纵向 24px，矮窗口最小格距 31px，仍然不会叠。 */
+    font-size:10px; line-height:1; letter-spacing:.02em; white-space:nowrap;
+    font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1;
+    color:var(--faint, #9ba09d);
+    pointer-events:none; -webkit-user-select:none; user-select:none;
+  }
+  .tl-idx:empty{display:none}
+
   /* ------------------------------ 悬停浮窗 ------------------------------ */
-  /* 七类卡片共用同一个宽度（就是 .tl-pop 里的 min(300px, 34vw)）。
+  /* 各类卡片共用同一个宽度（就是 .tl-pop 里的 min(300px, 34vw)）。
      早先红心只有两行、为了不空掉半张收窄到 232px，书影为放封面放宽到 340px，
      结果一列浮窗宽窄交错，扫一眼像没对齐。现在统一，封面改为从文字列里让出来。 */
   /* 红心的边框减一档：卡片描边是类型色 62%，青色靛蓝那样用没问题，正红在浅底上
@@ -249,22 +401,26 @@
   .tl-item[data-kind=music] .tl-pop::before{
     border-color:color-mix(in srgb, var(--tl-c) 38%, transparent);
   }
-  /* 书、影、红心的封面不做独立图片元素，而是铺成卡片右侧的一整块背景：
+  /* 书、影、红心、足迹的封面不做独立图片元素，而是铺成卡片右侧的一整块背景：
      上下贴满（高度天然等于卡片高度，不用算宽高比），左边用一道线性遮罩淡出，
      所以看不到「一块图贴在卡上」的硬边，像是卡片自己透出来的一层色。
      blur 只留 3px：再糊就只剩色团，再清就成了贴图。 */
   .tl-pop.has-cv{--cv-w:min(40%, 126px)}
+  /* 封面默认不透明度 0，脚本把图真正取回来（Image.onload）才加 .cv-on。
+     这样既不会在滚动时预拉图片，图挂了也不会留下一块破图。 */
   .tl-pop.has-cv::after{
     content:""; position:absolute; top:0; right:0; bottom:0; z-index:0;
     width:var(--cv-w); border-radius:0 14px 14px 0;
     background-image:var(--cv); background-size:cover; background-position:center;
-    opacity:.94;
+    opacity:0;
     -webkit-mask-image:linear-gradient(to right,
       transparent 0, rgba(0, 0, 0, .45) 26%, #000 66%);
     mask-image:linear-gradient(to right,
       transparent 0, rgba(0, 0, 0, .45) 26%, #000 66%);
     pointer-events:none;
+    transition:opacity .18s ease;
   }
+  .tl-pop.has-cv.cv-on::after{opacity:.94}
   /* 文字列让出同一段宽度，标题不会压到封面那块上 */
   .tl-pop.has-cv .tl-pop-c{padding-right:var(--cv-w)}
   /* 圆角卡片 + 左侧一个指向图标的小三角，没有描边，只靠影子浮起来。
@@ -333,11 +489,19 @@
       transparent 76%, color-mix(in srgb, var(--surface, #fff) 48%, transparent) 100%);
   }
 
+  /* 日期带上时分（yyyy/mm/dd HH:MM）之后，「观影 2026/11/23 23:20 │ 较早」这一行
+     在带封面的卡片里差 3px 装不下（可用 156.2，理想 159）。flex 默认会把三个片段
+     一起压窄，于是类型名断成竖排的「观/影」、日期折成两行、「较早」也断成两行，
+     整行高翻倍，和别的类目一眼就不一样。
+     这里一律不许折行、不许压窄；带封面的卡片再借回 6px——封面左缘本来就是
+     渐隐的透明区，多出的那几像素落在空处，看不出来，也不动封面宽度。 */
   .tl-pop-k{
-    display:flex; align-items:baseline; gap:6px;
+    display:flex; align-items:baseline; gap:6px; flex-wrap:nowrap;
     font-size:11px; letter-spacing:.02em; color:var(--faint, #9ba09d);
     font-variant-numeric:tabular-nums;
   }
+  .tl-pop-k > *{flex:none; white-space:nowrap}
+  .tl-pop.has-cv .tl-pop-k{margin-right:-6px}
   .tl-pop-k b{font-weight:600; color:var(--tl-c); letter-spacing:.04em}
   /* 「较早」原先靠 margin-left:auto 飘到类型行最右端，正好落在封面那块上，
      压在色块里几乎看不清。改成紧跟日期的一个小尾巴：前面一根淡竖线分隔，
@@ -406,99 +570,100 @@
   }
   .tl-mmore em{font-style:normal; color:var(--tl-c)}
 
+  /* ------------------------------ 控制区 ------------------------------ */
+  /* 细箭头住在上下那 56px 的留白里：绝对定位，不占节点位置，
+     所以出现和消失都不会让 11 枚图标挪一下。没有底色、没有边框、
+     不写常驻文字——它的存在感应该低到要凑近才看得见。
+
+     底下这一排是「‹ ∨ ›」：左右切换类型，中间还是往下翻。
+     三个按钮中心分别落在线左 38px、左 12px、右 14px；各自 22px 宽，
+     相邻之间留 3~4px 空隙，不叠、也不往正文里探（正文从线上算起 30px 才起步）。
+
+     第二排是重置（↺），居中落在线左 12px。两排 22px 要挤进同一条 56px 留白：
+     上排从原来的 16~38 抬到 5~27，两排之间 2px，下排 29~51，离主栏底还剩 5px。
+     抬这一下只是控件自己动了，节点位置、行距、首页高度一格没变。 */
+  .tl-more{
+    position:absolute; left:-12px; width:22px; height:22px; margin:0; padding:0;
+    display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+    transform:translateX(-50%);
+    background:none; border:0; border-radius:50%; z-index:2;
+    color:color-mix(in srgb, var(--muted, #707673) 66%, transparent);
+    cursor:pointer; transition:color .16s ease, transform .16s ease;
+  }
+  .tl-more[hidden]{display:none}
+  .tl-more-up{top:-38px}
+  .tl-more-down{bottom:-27px}
+  .tl-more-prev{bottom:-27px; left:-38px}
+  .tl-more-next{bottom:-27px; left:14px}
+  /* 重置只在离开首屏之后才露出来；它的出现与消失纯属绝对定位切换，
+     不会推另外三枚，也不会让 11 个节点重排。
+     盒子收成 20px、和上一排隔开 6px：这两枚都是「一点就走远」的按钮，
+     贴太近容易点串（想往下翻一格，结果把整条时间线重置了）。 */
+  .tl-more-reset{bottom:-53px; left:-12px; width:20px; height:20px}
+  .tl-more svg{
+    width:13px; height:13px; display:block; fill:none; stroke:currentColor;
+    stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .tl-more:hover{color:var(--tl-c, var(--text, #2f3332)); transform:translateX(-50%) scale(1.12)}
+  .tl-more:focus-visible{outline:2px solid var(--accent, #6870a8); outline-offset:2px}
+  /* 箭头跟的是整条轨的强调色，不是某一类的颜色——它不属于任何一条记录 */
+  .tl-rail{--tl-c:var(--accent, #6870a8)}
+
+  /* 切换类型后的那一下提示：贴在「‹」左边，1 秒后自己淡掉。
+     不做常驻标签、不加底色，读起来像时间线自己嘀咕了一声。 */
+  .tl-tip{
+    position:absolute; left:-52px; bottom:-23px; transform:translateX(-100%);
+    font-size:11px; line-height:1.4; letter-spacing:.04em; white-space:nowrap;
+    color:var(--faint, #9ba09d); pointer-events:none;
+    opacity:0; transition:opacity .18s ease;
+  }
+  .tl-tip.on{opacity:1}
+
   /* 窄屏没有左右分栏，这条轨就没有立足之地，直接收掉 */
   @media screen and (max-width:960px){
     .tl-rail{display:none}
   }
   @media (prefers-reduced-motion: reduce){
-    .tl-node, .tl-pop{transition:none}
+    .tl-node, .tl-pop, .tl-pop.has-cv::after{transition:none}
   }
 </style>
 
 {{- if $top -}}
-<aside class="tl-rail" id="tlRail" aria-label="最近动态">
+{{- /* 前端要的几个数直接写 data- 属性：放进 <script type="application/json">
+       会被 html/template 当成 JS 上下文再转义一遍，出来是带引号的字符串
+       （踩过：结果 fetch 了一个叫 undefined 的地址）。 */ -}}
+<aside class="tl-rail" id="tlRail" aria-label="最近动态"
+       data-cap="{{ $cap }}" data-rows="{{ $total }}" data-chunk="{{ $chunk }}"
+       data-hist="{{ relURL "timeline/a" }}" data-kbase="{{ relURL "timeline/k" }}" data-kinds="{{ $ksStr }}">
+  <button class="tl-more tl-more-up" type="button" title="更新的动态" aria-label="更新的动态" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 14.5 5.5-5.5 5.5 5.5"/></svg>
+  </button>
   <ol class="tl-list">
     {{- $idx := 0 -}}
     {{- $fbFrom := len $timeRows -}}
     {{- range $top -}}
-    {{- $k := .kind -}}
-    {{- $who := index $name $k | default "动态" -}}
-    {{- $many := or (gt (len .items) 1) (default false .collapsed) -}}
-    {{- $isFb := default false .fallback -}}
-    {{- $cls := cond $isFb "tl-item is-fallback" "tl-item" -}}
-    {{- if and $isFb (eq $idx $fbFrom) -}}{{- $cls = printf "%s is-fb-first" $cls -}}{{- end -}}
-    {{- if $many -}}
-      {{- $n := len .items -}}
-      {{- /* 组里只剩 1 条时不能说「已折叠」——那一条本来就露在外面，
-             只是位置被压到了省略号上，换成「较早 1 条」。 */ -}}
-      {{- $cnt := printf "%d 条 · 已折叠" $n -}}
-      {{- $where := printf "%s等 %d 条 · 已折叠" $who $n -}}
-      {{- if eq $n 1 -}}
-        {{- $cnt = "较早 1 条" -}}
-        {{- $where = printf "%s · 较早 1 条" $who -}}
-      {{- end -}}
-      <li class="{{ $cls }} is-more" data-kind="{{ $k }}" data-count="{{ $n }}">
-        <a class="tl-node" href="{{ index $index $k | default "/" }}"{{ if hasPrefix (index $index $k) "http" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ $where }}">
-          {{ index $icon "more" | safeHTML }}
-        </a>
-        <div class="tl-pop" role="tooltip">
-          <div class="tl-pop-c">
-            <div class="tl-pop-k"><b>{{ $who }}</b><span>{{ $cnt }}</span></div>
-            {{- range first 4 .items -}}
-            <p class="tl-mrow"><i>{{ .label }}</i><span>{{ .title }}</span></p>
-            {{- end -}}
-            {{- /* 组里只有 1 条时不写这句：那一条已经完整列在上面了，
-                   没有「全部」可看，多一行只显得卡片空。 */ -}}
-            {{- if gt $n 4 -}}
-            <p class="tl-mmore">还有 <em>{{ sub $n 4 }}</em> 条，点开看全部</p>
-            {{- else if gt $n 1 -}}
-            <p class="tl-mmore">点开看全部</p>
-            {{- end -}}
-          </div>
-        </div>
-      </li>
-    {{- else -}}
-      {{- range .items -}}
-      {{- $earlier := cond $isFb "较早的 · " "" -}}
-      <li class="{{ $cls }}" data-kind="{{ $k }}"{{ if $isFb }} data-fallback="1"{{ end }}>
-        <a class="tl-node" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ $earlier }}{{ $who }}：{{ .label }} {{ .title }}">
-          {{ index $icon $k | default (index $icon "post") | safeHTML }}
-        </a>
-        <div class="tl-pop{{ if .cover }} has-cv{{ end }}" role="tooltip"{{ if .cover }} style="--cv:url('{{ .cover }}')"{{ end }}>
-          {{- if eq $k "move" -}}
-            {{- with .track -}}
-            <div class="tl-pop-bg" aria-hidden="true"><svg viewBox="0 0 300 92" preserveAspectRatio="none">
-              <path d="{{ .d }}" vector-effect="non-scaling-stroke"/>
-              <circle class="tl-track-s" cx="{{ index .s 0 }}" cy="{{ index .s 1 }}" r="2.6"/>
-              <circle class="tl-track-e" cx="{{ index .e 0 }}" cy="{{ index .e 1 }}" r="3"/>
-            </svg></div>
-            <div class="tl-pop-fade" aria-hidden="true"></div>
-            {{- end -}}
-          {{- end -}}
-          <div class="tl-pop-c">
-            <div class="tl-pop-k"><b>{{ $who }}</b><span>{{ .label }}</span>{{ if $isFb }}<span class="tl-earlier">较早</span>{{ end }}</div>
-            {{- if eq $k "memo" -}}
-              {{- $body := .full | default .title -}}
-              <p class="tl-pop-memo">{{ $body }}{{ if and (gt (int (or .pics 0)) 0) }}<span class="tl-pic" aria-label="{{ .pics }} 张图">{{ $picIcon | safeHTML }}<b>{{ .pics }}</b></span>{{ end }}</p>
-            {{- else -}}
-              <p class="tl-pop-t">{{ .title }}</p>
-              {{- $text := .text | replaceRE "\\s+" " " | strings.TrimSpace -}}
-              {{- if and (eq $k "post") $text (not (findRE "[。！？!?…]$" $text)) -}}
-                {{- $text = printf "%s…" $text -}}
-              {{- end -}}
-              <p class="tl-pop-x">{{ $text }}</p>
-            {{- end -}}
-            {{- with .meta }}<p class="tl-pop-meta">{{ . }}</p>{{ end }}
-            {{- if eq $k "move" -}}{{- with .wellness }}<p class="tl-pop-w">当日 {{ . }}</p>{{ end }}{{- end -}}
-          </div>
-          {{- /* 封面走 .tl-pop.has-cv::after 的背景层，这里不再输出 img。 */ -}}
-        </div>
-      </li>
-      {{- end -}}
-    {{- end -}}
-    {{- $idx = add $idx 1 -}}
+      {{- $isFb := default false .fallback -}}
+      {{- partial "timeline-item.html" (dict "row" . "first" (and $isFb (eq $idx $fbFrom)) "ui" $ui) -}}
+      {{- $idx = add $idx 1 -}}
     {{- end -}}
   </ol>
+  <button class="tl-more tl-more-prev" type="button" title="切换类型" aria-label="上一个类型">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>
+  </button>
+  {{- /* 悬停提示只留「你滚」这三个字（点名的文案）；完整的动作用无障碍名字表达，
+         读屏时听到的仍然是「浏览更早的动态」。 */ -}}
+  <button class="tl-more tl-more-down" type="button" title="你滚" aria-label="浏览更早的动态" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
+  </button>
+  <button class="tl-more tl-more-next" type="button" title="切换类型" aria-label="下一个类型">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"/></svg>
+  </button>
+  {{- /* 重置：退出历史 / 单类型，回到首屏那套折叠+兜底的展示。只在离开首屏后出现，
+         所以它同时是「你现在不在首屏」的唯一提示。 */ -}}
+  <button class="tl-more tl-more-reset" type="button" title="恢复初始状态" aria-label="恢复初始状态" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+  </button>
+  <span class="tl-tip" aria-live="polite"></span>
 </aside>
 
 <script>
@@ -506,35 +671,100 @@
     var rail = document.getElementById('tlRail');
     if (!rail) return;
     var list = rail.querySelector('.tl-list');
-    var items = list ? list.children : [];
-    var GAP = 12;
-
     var main = document.querySelector('.main');
-    var PAD = 56;    // 竖线上下两端各留一段空白，首尾两枚不贴视口边
-    var NODE = 18;   // 每格只占一枚 18px 的图标
-    var MIN_GAP = 13;
+    var CFG = rail.dataset;
+    var CAP = parseInt(CFG.cap, 10) || 11;      // 同屏最多几枚
+    var TOTAL = parseInt(CFG.rows, 10) || 0;    // 时间序一共几行（构建期算好）
+    var CHUNK = parseInt(CFG.chunk, 10) || 100; // 每片几条
+    var HBASE = CFG.hist;                       // /timeline/a
+    var KBASE = CFG.kbase;                      // /timeline/k
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    /* 轨道始终铺满「当前看得见的那段分割线」：上端从 .main 顶算起（滚过半屏
-       之后就顶在视口上沿），下端到 .main 结束或视口底为止。页面向下滚时它
-       是 fixed 的，所以不会跟着正文跑掉，只是可视高度变化时重新均分一次。 */
+    /* 九种状态：全部 → 运动 → 文章 → 哔哔 → 红心 → 观影 → 阅读 → 足迹 → 发生，
+       然后回到全部。顺序按的是首页上这几类的显眼程度，不是数据量，也不是分类页
+       的先后；左箭头就是倒着走一遍，所以首屏按左键直接落到「发生」。
+       「发生」排在最后是有意的：它记的是博友的动态，不属于「我」的七类，
+       夹在中间会被误读成第八种个人动态。 */
+    var ORDER = ['all', 'move', 'post', 'memo', 'music', 'movie', 'book', 'place', 'rss'];
+    var KIND_NAME = { all: '全部动态', post: '文章', memo: '哔哔', move: '运动',
+                      place: '足迹', book: '阅读', movie: '观影', music: '红心', rss: '发生' };
+    var COUNTS = { all: TOTAL };
+    String(CFG.kinds || '').split(',').forEach(function (pair) {
+      var p = pair.split(':');
+      if (p.length === 2) COUNTS[p[0]] = parseInt(p[1], 10) || 0;
+    });
+
+    /* 首屏那 11 枚的 HTML 记成字符串，回退时原样贴回来，不用再请求一次。 */
+    var INIT = [];
+    Array.prototype.forEach.call(list.children, function (n) {
+      INIT.push(n.outerHTML);
+    });
+
+    var seq = 'all';     // 当前序列：all=时间序，其余=某一类
+    var pos = 0;         // 当前窗口首条在该序列里的下标
+    /* 首屏与历史是两种状态，不是同一个 pos。
+       initMode=true  → 显示 INIT（折叠 + 兜底 + 无序号）；
+       initMode=false → 显示 HIST / 单类型里从 pos 起的那一窗（展开、带序号）。
+       所以 seq==='all' && pos===0 有两个含义，必须靠这个标记分开：
+       它既是「首屏」，也是「刚进历史、还停在第 1 条」的那一屏。 */
+    var initMode = true;
+    var visible = INIT.length;
+    var cache = {};      // "seq:片号" → 该片 HTML 数组
+    var pending = {};    // 正在飞的请求
+    var failUntil = {};  // 哪条序列刚取失败，冷却一会儿再试，别把滚轮卡死在重试里
+
+    var GAP = 12;         // 浮窗离视口上下沿至少留这么多
+    var PAD = 56;         // 竖线上下留白，箭头也住在这里
+    var RETRY = 4000;     // 分片取失败后的冷却时长：这段时间里滚轮照常滚动，只是不重试
+    var NODE = 18;        // 每格只占一枚 18px 的图标
+    var GAP_MIN = 22;     // 宁可少放几枚，也不把间距压实
+    var slot = 0;         // 一格的实际高度（图标 + 行距），动画按它走
+    var railH = 0;
+
+    var down = rail.querySelector('.tl-more-down');
+    var up = rail.querySelector('.tl-more-up');
+    var prev = rail.querySelector('.tl-more-prev');
+    var next = rail.querySelector('.tl-more-next');
+    var resetBtn = rail.querySelector('.tl-more-reset');
+    var tip = rail.querySelector('.tl-tip');
+
+    /* ================= 布局 ================= */
     function layout() {
-      if (!main || window.innerWidth <= 960) { rail.style.display = 'none'; return; }
+      if (!main || window.innerWidth <= 960) { rail.style.display = 'none'; railH = 0; return; }
       var r = main.getBoundingClientRect();
       var top = Math.max(r.top, 0) + PAD;
       var bottom = Math.min(r.bottom, window.innerHeight) - PAD;
       var h = bottom - top;
-      if (h < 60) { rail.style.display = 'none'; return; }
+      if (h < 60) { rail.style.display = 'none'; railH = 0; return; }
       rail.style.display = '';
-      rail.style.left = (r.left + 1) + 'px';  // 落在 2px 分割线的中线上
+      rail.style.left = (r.left + 1) + 'px';
       rail.style.top = top + 'px';
       rail.style.height = h + 'px';
+      railH = h;
 
-      var n = items.length;
+      /* 矮窗口里 11 枚塞不下就少放几枚，绝不靠继续压行距硬塞。
+         注意这里是「容量」：某一类只有 3 条时也按 11 格算行距，
+         那 3 枚就贴着上面排，不会为了铺满整条线被拉开。 */
+      var n = Math.floor((h + GAP_MIN) / (NODE + GAP_MIN));
+      n = Math.max(3, Math.min(CAP, n));
       var gap = n > 1 ? (h - n * NODE) / (n - 1) : 0;
-      if (gap < MIN_GAP) gap = MIN_GAP;
+      if (gap < 13) gap = 13;
+      slot = NODE + gap;
       list.style.gap = gap.toFixed(2) + 'px';
-      // 兜底那条上面的小切口，放在上一格空隙的中间
       rail.style.setProperty('--tl-cut', Math.min(22, Math.max(9, gap / 2)) + 'px');
+
+      if (n !== visible) {
+        visible = n;
+        clampPos();
+        apply({});
+      }
+      syncArrows();
+    }
+
+    function clampPos() {
+      var max = Math.max(0, seqLen() - visible);
+      if (pos > max) pos = max;
+      if (pos < 0) pos = 0;
     }
 
     var queued = false;
@@ -543,12 +773,208 @@
       queued = true;
       requestAnimationFrame(function () { queued = false; layout(); });
     }
-    layout();
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    // 字体、栏头那张图加载完会把主栏顶推一下，位置变了要重算
-    window.addEventListener('load', layout);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+    /* ================= 取数 ================= */
+    function seqLen(s) { s = s || seq; return s === 'all' ? TOTAL : (COUNTS[s] || 0); }
+    function base(s) { return s === 'all' ? HBASE : KBASE + '/' + s; }
+    function chunkKey(s, c) { return s + ':' + c; }
+    function chunkOf(i) { return Math.floor(i / CHUNK); }
+
+    function grab(url) {
+      return fetch(url, { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (j) {
+          if (!j || !j.items || !j.items.length) throw new Error('empty');
+          return j.items;
+        });
+    }
+
+    function loadChunk(s, c) {
+      var k = chunkKey(s, c);
+      if (cache[k]) return Promise.resolve(true);
+      if (pending[k]) return pending[k];
+      if ((failUntil[s] || 0) > Date.now()) return Promise.resolve(false);
+      var url = base(s) + '/' + c + '.json';
+      var p = grab(url)
+        .catch(function () { return grab(url); })   // 一次失败再试一次：切网络时偶发
+        .then(function (items) { cache[k] = items; delete failUntil[s]; return true; })
+        .catch(function () {
+          /* 不把这条序列判死：位置和类型都留着，冷却 RETRY 之后下一次滚动/
+             点击会重新来一遍。先前是直接退回「全部动态」，等于顺手把用户
+             刚选的那一类也抹掉了。 */
+          failUntil[s] = Date.now() + RETRY;
+          delete pending[k];
+          return false;
+        });
+      pending[k] = p;
+      return p;
+    }
+
+    function ensure(s, a, b, cb) {
+      if ((failUntil[s] || 0) > Date.now()) { cb(false); return; }
+      if (b < a) { cb(true); return; }
+      var jobs = [];
+      for (var c = chunkOf(a); c <= chunkOf(b); c++) jobs.push(loadChunk(s, c));
+      Promise.all(jobs).then(function (rs) {
+        var ok = rs.every(Boolean);
+        if (!ok && !failUntil[s]) failUntil[s] = Date.now() + RETRY;
+        cb(ok);
+      });
+    }
+
+    /* ================= 渲染 ================= */
+
+    /* 取当前窗口该显示的 HTML；有没取回来的就返回 null，由调用方去等数据。 */
+    function pick() {
+      var len = seqLen(seq);
+      if (!len) return [];
+      if (initMode) return INIT.slice(0, Math.min(visible, INIT.length));
+      var take = Math.min(visible, len - pos);
+      if (take <= 0) return [];
+      var out = [];
+      for (var i = pos; i < pos + take; i++) {
+        var arr = cache[chunkKey(seq, chunkOf(i))];
+        if (!arr) return null;
+        var h = arr[i - chunkOf(i) * CHUNK];
+        if (h == null) return null;
+        out.push(h);
+      }
+      return out;
+    }
+
+    var rtoken = 0, clearT = null, fadeT = null;
+
+    function write(htmls) {
+      list.innerHTML = htmls.join('');
+      bind();
+      paintIndex();
+      syncArrows();
+      prefetch();
+    }
+
+    /* 序号 = 这条动态在当前序列里的绝对位置（1 起），不随分片、不随窗口、也不随
+       可见枚数变。它挂在各自的 <li> 里，所以整列滑动时和图标是一起走的。
+       首屏空着——那是折叠 + 兜底的展示序列，给第几条编号都没有意义。 */
+    function paintIndex() {
+      var base = pos;
+      Array.prototype.forEach.call(list.children, function (li, i) {
+        var s = li.querySelector('.tl-idx');
+        if (s) s.textContent = initMode ? '' : String(base + i + 1);
+      });
+    }
+
+    function commit(htmls, anim, fade) {
+      clearTimeout(fadeT);
+      if (fade && !reduce) {
+        /* 换类型不走纵向位移：两套序列之间没有「格子」的对应关系，
+           整列滑动反而像翻页。只做一次很短的淡入。 */
+        list.style.transition = 'opacity .12s ease';
+        list.style.opacity = '0';
+        fadeT = setTimeout(function () {
+          write(htmls);
+          list.style.transition = 'opacity .16s ease';
+          list.style.opacity = '1';
+          fadeT = setTimeout(function () {
+            list.style.transition = '';
+            list.style.opacity = '';
+          }, 200);
+        }, reduce ? 0 : 120);
+        return;
+      }
+      list.style.opacity = '';
+      if (anim && slot && !reduce) {
+        /* 先整体挪开一格，换完内容再滑回原位：读起来就是整列向上（或向下）
+           流过一格，比逐枚淡入淡出安静，也没有任何弹跳。 */
+        list.style.transition = 'none';
+        list.style.transform = 'translateY(' + (anim > 0 ? slot : -slot) + 'px)';
+        void list.offsetHeight;
+      }
+      write(htmls);
+      if (anim && slot && !reduce) {
+        list.style.transition = 'transform .17s cubic-bezier(.22,.72,.3,1)';
+        list.style.transform = 'translateY(0)';
+        clearTimeout(clearT);
+        clearT = setTimeout(function () {
+          list.style.transition = '';
+          list.style.transform = '';
+        }, 220);
+      }
+    }
+
+    function apply(opts) {
+      opts = opts || {};
+      var token = ++rtoken;
+      /* 先按「目标状态」把箭头和重置按钮摆好，别等数据回来才更新：
+         分片慢的时候，用户已经切到「运动」，控件却还停在首屏那一套，
+         连个能退回首屏的重置都按不到。 */
+      syncArrows();
+      var htmls = pick();
+      if (htmls) { commit(htmls, opts.anim, opts.fade); return; }
+      /* 要等数据。旧内容先淡下去而不是清空：万一取不回来，屏幕上还留着上一屏，
+         总比一条空轨强。 */
+      if (opts.fade && !reduce) {
+        list.style.transition = 'opacity .12s ease';
+        list.style.opacity = '.35';
+      }
+      var len = seqLen(seq);
+      ensure(seq, pos, Math.min(pos + visible, len) - 1, function (ok) {
+        if (token !== rtoken) return;
+        var h = ok ? pick() : null;
+        if (h) { commit(h, 0, opts.fade); return; }
+        /* 取不回来：类型和位置都原地保留（不踢回「全部动态」），恢复不透明度，
+           给一句提示；RETRY 之后下一次滚动会自己重试。 */
+        restore();
+        showTip('加载失败 · 稍后重试');
+        syncArrows();
+      });
+    }
+
+    /* 把列表的不透明度还原（失败路径专用，别让 .35 留在屏幕上）。 */
+    function restore() {
+      list.style.transition = 'opacity .16s ease';
+      list.style.opacity = '1';
+      setTimeout(function () {
+        list.style.transition = '';
+        list.style.opacity = '';
+      }, 220);
+    }
+
+    function prefetch() {
+      var len = seqLen(seq);
+      var edge = pos + visible;
+      if (edge >= len) return;
+      loadChunk(seq, chunkOf(edge));
+    }
+
+    function bind() {
+      Array.prototype.forEach.call(list.children, function (item) {
+        var node = item.querySelector('.tl-node');
+        if (!node) return;
+        var pop = item.querySelector('.tl-pop');
+        node.addEventListener('mouseenter', function () { place(item); });
+        node.addEventListener('focus', function () { place(item); cover(item); });
+        node.addEventListener('mouseenter', function () { cover(item); });
+        // 浮窗里没有任何按钮，点整块卡片等同于点图标
+        if (pop) pop.addEventListener('click', function () { node.click(); });
+      });
+    }
+
+    /* 封面只在真的要展示时才去取：地址挂在 data-cv 上，悬停/聚焦才换成 --cv，
+       图片真正解码完再加 .cv-on 淡进来。图挂了就永远不加类，卡片保持纯文字，
+       不会出现一块破图。 */
+    function cover(item) {
+      var pop = item.querySelector('.tl-pop');
+      if (!pop || pop.dataset.cvDone) return;
+      var src = pop.getAttribute('data-cv');
+      if (!src) return;
+      pop.dataset.cvDone = '1';
+      var probe = new Image();
+      probe.onload = function () {
+        pop.style.setProperty('--cv', 'url("' + src.replace(/"/g, '%22') + '")');
+        pop.classList.add('cv-on');
+      };
+      probe.src = src;
+    }
 
     /* 浮窗默认贴着节点顶对齐；靠近视口上下沿时往里推一点，
        只处理这两个场景，不做「聪明」的自动换边——那会让浮窗左右乱跳。 */
@@ -575,15 +1001,213 @@
       pop.style.setProperty('--tl-tri', tri.toFixed(1) + 'px');
     }
 
-    Array.prototype.forEach.call(items, function (item) {
-      var node = item.querySelector('.tl-node');
-      var pop = item.querySelector('.tl-pop');
-      if (!node) return;
-      node.addEventListener('mouseenter', function () { place(item); });
-      node.addEventListener('focus', function () { place(item); });
-      // 浮窗里没有任何按钮，点整块卡片等同于点图标
-      if (pop) pop.addEventListener('click', function () { node.click(); });
-    });
+    /* ================= 边界与推进 ================= */
+    function canOlder() {
+      var len = seqLen(seq);
+      if (!len) return false;
+      if (initMode) return TOTAL > Math.min(visible, INIT.length);
+      /* 窗口已经装到序列末尾（pos + visible === len）就算到底了。
+         写成 pos + 1 < len 会让「最后 11 条」这一屏还留着向下的箭头，
+         点了不动、滚轮又被 preventDefault，人就卡在一条不动的时间线上。 */
+      return pos + visible < len;
+    }
+    /* 首屏没有「更新」可退；进了历史之后，停在索引 0 还能再往上一滚回首屏，
+       所以 seq==='all' 时 pos===0 也算「有更新的」。 */
+    function canNewer() {
+      if (initMode) return false;
+      return seq === 'all' || pos > 0;
+    }
+
+    /* 从首屏往下：先进索引 0 的完整时间序，这一下不推进——否则折叠组里那几条
+       会一步被跨过去，用户得往回滚才能看见它们。再往后才按格推进。 */
+    function older(steps) {
+      if (!canOlder()) return;
+      if (initMode) {
+        initMode = false;
+        pos = 0;
+        /* 不位移：这一屏和首屏几乎是同一批记录（只是展开了折叠组、亮出序号），
+           整列滑一格反而像「已经翻过去了」。 */
+        apply({});
+        return;
+      }
+      pos += steps;
+      clampPos();
+      apply({ anim: 1 });
+    }
+
+    /* 索引 0 是有效的一屏（展开、带序号），回到这里不算回首屏；
+       在索引 0 再往上滚，才切回折叠+兜底的首屏。 */
+    function newer(steps) {
+      if (!canNewer()) return;
+      if (seq === 'all' && pos === 0) {
+        initMode = true;
+        apply({});
+        return;
+      }
+      pos = Math.max(0, pos - steps);
+      apply({ anim: -1 });
+    }
+
+    /* 一键着落：不管现在在哪一类、第几条，都回到首屏那套。只改本组件状态，
+       不动 URL、不滚正文；已经取回来的分片仍在 cache 里，不会重新下载。 */
+    function reset() {
+      seq = 'all';
+      pos = 0;
+      initMode = true;
+      acc = 0; lastDir = 0; coolUntil = Date.now() + COOL;
+      clearTimeout(clearT);
+      list.style.transform = '';
+      list.style.transition = '';
+      list.style.opacity = '';
+      hideTip();
+      blurList();
+      /* apply 会把 rtoken +1，之前飞着的请求回来时对不上号，直接作废——
+         否则它会把刚恢复的首屏又覆盖回某一类。 */
+      apply({});
+    }
+
+    function syncArrows() {
+      if (down) down.hidden = !canOlder();
+      if (up) up.hidden = !canNewer();
+      if (resetBtn) resetBtn.hidden = initMode;
+      var i = ORDER.indexOf(seq);
+      var pName = KIND_NAME[ORDER[(i + ORDER.length - 1) % ORDER.length]];
+      var nName = KIND_NAME[ORDER[(i + 1) % ORDER.length]];
+      if (prev) {
+        prev.setAttribute('title', '切换至' + pName);
+        prev.setAttribute('aria-label', '切换至' + pName);
+      }
+      if (next) {
+        next.setAttribute('title', '切换至' + nName);
+        next.setAttribute('aria-label', '切换至' + nName);
+      }
+    }
+
+    var tipT = null;
+    function showTip(text) {
+      if (!tip) return;
+      tip.textContent = text;
+      tip.classList.add('on');
+      clearTimeout(tipT);
+      tipT = setTimeout(function () { tip.classList.remove('on'); }, 1000);
+    }
+    /* 重置时连提示一起收掉：那半句「观影」没有理由留在刚恢复的首屏上。 */
+    function hideTip() {
+      if (!tip) return;
+      clearTimeout(tipT);
+      tip.classList.remove('on');
+      tip.textContent = '';
+    }
+
+    /* 换类型：从该类型最新的一条开始，清掉滚轮积压和还开着的浮窗。
+       「全部动态」落回首屏那套（折叠 + 兜底），不是未折叠的时间序。 */
+    function switchKind(delta) {
+      var i = (ORDER.indexOf(seq) + delta + ORDER.length) % ORDER.length;
+      var to = ORDER[i];
+      if (to === seq) return;
+      seq = to;
+      pos = 0;
+      initMode = (to === 'all');
+      acc = 0; lastDir = 0; coolUntil = Date.now() + COOL;
+      /* 上一步的纵向滑动可能还在半路：不掐掉的话，淡入之后整列会停在
+         偏了半格的位置上。 */
+      clearTimeout(clearT);
+      list.style.transform = '';
+      list.style.transition = '';
+      blurList();
+      apply({ fade: true });
+      showTip((COUNTS[to] || 0) === 0 ? KIND_NAME[to] + ' · 暂无动态' : KIND_NAME[to]);
+    }
+
+    /* 换类型时不要把焦点留在已经被换掉的那枚节点上（浮窗跟着一起消失） */
+    function blurList() {
+      var a = document.activeElement;
+      if (a && a !== prev && a !== next && a !== up && a !== down && a !== resetBtn &&
+          list.contains(a) && a.blur) a.blur();
+    }
+
+    /* ================= 滚轮 ================= */
+    /* 热区：横向上只认「图标那一窄条 + 线本身」，右侧到线就收住——浮窗是从
+       线的右边展开的，收在这里，鼠标进了浮窗正文就绝不会被当成在滚时间线。
+       左侧 −20px 够盖住图标（离线 12px、半径 6.5px），又碰不到菜单文字。
+       纵向把上下留白也算进来，箭头那一块滚轮一样能推。 */
+    function zoneHit(e) {
+      if (!railH) return false;
+      var rr = rail.getBoundingClientRect();
+      return e.clientX >= rr.left - 20 && e.clientX <= rr.left + 2 &&
+             e.clientY >= rr.top - PAD && e.clientY <= rr.top + rr.height + PAD;
+    }
+
+    var acc = 0, lastDir = 0, coolUntil = 0;
+    var THRESH = 120;   // 攒够一格才推一步：鼠标一格滚轮约 100~120，触控板要划两下
+    var COOL = 180;     // 比动画（170ms）略长：上一步还没落位就再推一步，整列会被
+                        // 拽回去一小截，看着像抖了一下。宁可慢一点也不要抖。
+    var BACKLOG = 360;  // 攒下的量最多留三步，避免快速滚完还带着一串惯性继续跑
+
+    function onWheel(e) {
+      if (!zoneHit(e)) return;
+      var d = e.deltaY;
+      if (e.deltaMode === 1) d *= 16;
+      else if (e.deltaMode === 2) d *= window.innerHeight;
+      if (!d) return;
+      var dir = d > 0 ? 1 : -1;
+      if (dir !== lastDir) { acc = 0; lastDir = dir; }
+
+      // 到头（最早 / 最新 / 这一类到头）就放行，不在边界上吃滚动
+      if (dir > 0 ? !canOlder() : !canNewer()) return;
+
+      e.preventDefault();
+      arm();
+      acc += d;
+      if (acc > BACKLOG) acc = BACKLOG;
+      if (acc < -BACKLOG) acc = -BACKLOG;
+      var now = Date.now();
+      if (now < coolUntil) return;
+      if (Math.abs(acc) < THRESH) return;
+      var steps = Math.min(3, Math.floor(Math.abs(acc) / THRESH));
+      acc -= steps * THRESH * dir;
+      coolUntil = now + COOL;
+      if (dir > 0) older(steps); else newer(steps);
+    }
+    document.addEventListener('wheel', onWheel, { passive: false });
+
+    /* 指针靠近分割线就开始把当前序列的第一片取回来——不等到真滚起来才发现
+       「还在下」。只取这一片，绝不是整份历史。 */
+    var armed = false;
+    function arm() {
+      if (armed) return;
+      armed = true;
+      document.removeEventListener('mousemove', onMove);
+      loadChunk(seq, chunkOf(pos));
+    }
+    function onMove(e) {
+      if (!railH) return;
+      var rr = rail.getBoundingClientRect();
+      if (e.clientX > rr.left - 90 && e.clientX < rr.left + 40) arm();
+    }
+    document.addEventListener('mousemove', onMove, { passive: true });
+
+    /* ================= 启动 ================= */
+    if (down) down.addEventListener('click', function () { older(5); });
+    if (up) up.addEventListener('click', function () { newer(5); });
+    if (prev) prev.addEventListener('click', function () { switchKind(-1); });
+    if (next) next.addEventListener('click', function () { switchKind(1); });
+    if (resetBtn) resetBtn.addEventListener('click', reset);
+
+    layout();
+    bind();
+    /* 空闲时先把时间序第一片取回来：箭头要能自己冒出来，不能非得等鼠标蹭到线边。
+       100 条一片、gzip 二三十 KB，放在首屏之后不影响第一屏。 */
+    if (window.innerWidth > 960) {   // 窄屏这条轨本来就不显示，别白下一片
+      var warm = function () { loadChunk('all', 0); };
+      if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 2500 });
+      else setTimeout(warm, 1500);
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    // 字体、栏头那张图加载完会把主栏顶推一下，位置变了要重算
+    window.addEventListener('load', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   })();
 </script>
 {{- end -}}
