@@ -81,6 +81,21 @@ jobs:
             echo "::warning::没有 NETEASE_COOKIE，跳过红心"
             exit 0
           fi
+          # cookie 体检：只打结构，不打值。MUSIC_U 必须是「键名=值」的整条，
+          # 只填那一长串十六进制的话，网易云会当成匿名请求，症状就是认不出登录态。
+          echo "cookie 长度 ${#NETEASE_COOKIE}"
+          case "$NETEASE_COOKIE" in
+            MUSIC_U=*) echo "✓ 以 MUSIC_U= 开头" ;;
+            *) echo "::warning::cookie 不是以 MUSIC_U= 开头，很可能只填了值、漏了键名" ;;
+          esac
+          case "$NETEASE_COOKIE" in
+            *$'\n'*) echo "::warning::cookie 里含换行，Secret 必须是一整行" ;;
+          esac
+          if curl -sf -o /dev/null "http://127.0.0.1:3000/login/status"; then
+            echo "✓ 转发服务在线"
+          else
+            echo "::warning::3000 端口没有服务，上一步可能没起住"
+          fi
           node scripts/fetch-timeline-sources.mjs --music
 
       # ---------------------------------------------------------------- 提交

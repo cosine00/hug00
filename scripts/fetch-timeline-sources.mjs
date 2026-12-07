@@ -87,6 +87,34 @@ async function fetchMusic() {
   if (!uid) {
     const st = await call('/login/status');
     uid = st.data && st.data.profile && st.data.profile.userId;
+
+    /* 转发服务说没登录时，直连官方接口再验一次：两者结论不同就说明问题在
+       中间那一层（cookie 没被带过去），而不是 cookie 本身失效。
+       这一步也只打结构，不打值。 */
+    if (!uid) {
+      const d = st.data || {};
+      const keys = cookie.split(';').map((s) => s.trim().split('=')[0]).filter(Boolean);
+      console.error(`  cookie 结构：${keys.length} 个键 [${keys.join(', ')}]，整串长度 ${cookie.length}`);
+      console.error(`  /login/status：code=${st.code} account=${JSON.stringify(d.account || null)}`);
+      try {
+        const r = await fetch('https://music.163.com/api/nuser/account/get', {
+          headers: {
+            Cookie: cookie,
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+            Referer: 'https://music.163.com/',
+          },
+        });
+        const j = await r.json();
+        const prof = j.profile || (j.data && j.data.profile);
+        console.error(`  官方接口直验：HTTP ${r.status}，profile.userId=${prof && prof.userId ? prof.userId : 'null'}`);
+        if (prof && prof.userId) {
+          uid = prof.userId;
+          console.log(`官方接口认了这条 cookie，uid ${uid}（转发层没带上，已改用官方接口的结果）`);
+        }
+      } catch (e) {
+        console.error(`  官方接口直验失败：${e.message}`);
+      }
+    }
     if (!uid) fail('未登录：NETEASE_COOKIE 没给，或 cookie 已失效（重新从浏览器复制整条）');
     console.log(`从登录态取到 uid ${uid}`);
   }
