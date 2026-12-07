@@ -1,5 +1,39 @@
 [
  {
+  "kind": "music",
+  "ts": 1796647085,
+  "iso": "2026-12-07T12:38:05",
+  "label": "12.07 20:38",
+  "title": "如愿",
+  "text": "",
+  "meta": "王菲 · 如愿",
+  "url": "https://music.163.com/#/song?id=1888381008",
+  "cover": "https://p2.music.126.net/SvTfw8UsSPbt6bk-i0n3IQ==/109951166537609949.jpg?param=130y130"
+ },
+ {
+  "kind": "memo",
+  "ts": 1796576460,
+  "iso": "2026-12-06T17:01:00",
+  "label": "12.07 01:01",
+  "title": "利用主题原本的分栏分隔线，把时间线带到主页",
+  "text": "",
+  "full": "利用主题原本的分栏分隔线，把时间线带到主页。",
+  "meta": "",
+  "pics": 0,
+  "url": "/m/1316"
+ },
+ {
+  "kind": "book",
+  "ts": 1796569854,
+  "iso": "2026-12-06T15:10:54",
+  "label": "12.06 23:10",
+  "title": "长日将尽",
+  "text": "时间、记忆与自我欺骗。",
+  "meta": "★ 8.8 · [英] 石黑一雄",
+  "url": "https://book.douban.com/subject/35069479/",
+  "cover": "https://neodb.social/m/book/2021/12/1273d60878-4c3f-453b-838e-54ec47c3a8e6.jpg"
+ },
+ {
   "kind": "memo",
   "ts": 1796548973,
   "iso": "2026-12-06T09:22:53",
@@ -42,7 +76,8 @@
     158,
     44
    ]
-  }
+  },
+  "wellness": "体能 14 · 疲劳 30 · 静息 63"
  },
  {
   "kind": "memo",
@@ -75,7 +110,8 @@
     163.4,
     83
    ]
-  }
+  },
+  "wellness": "体能 14 · 疲劳 31 · 静息 69"
  },
  {
   "kind": "memo",
@@ -120,7 +156,8 @@
     231.1,
     63.3
    ]
-  }
+  },
+  "wellness": "体能 13 · 疲劳 30 · 静息 72"
  },
  {
   "kind": "memo",
@@ -153,7 +190,8 @@
     214.5,
     14.5
    ]
-  }
+  },
+  "wellness": "体能 12 · 疲劳 37 · 静息 73"
  },
  {
   "kind": "place",
@@ -206,7 +244,8 @@
     171.7,
     9
    ]
-  }
+  },
+  "wellness": "体能 12 · 疲劳 37 · 静息 77"
  },
  {
   "kind": "memo",
@@ -251,7 +290,8 @@
     111.8,
     9.1
    ]
-  }
+  },
+  "wellness": "体能 10 · 疲劳 27 · 静息 67"
  },
  {
   "kind": "move",
@@ -272,7 +312,8 @@
     183.2,
     18
    ]
-  }
+  },
+  "wellness": "体能 10 · 疲劳 27 · 静息 67"
  },
  {
   "kind": "place",
@@ -313,7 +354,19 @@
     145.9,
     10.2
    ]
-  }
+  },
+  "wellness": "体能 10 · 疲劳 27 · 静息 67"
+ },
+ {
+  "kind": "music",
+  "ts": 1795738990,
+  "iso": "2026-11-27T00:23:10",
+  "label": "11.27 08:23",
+  "title": "有谁共鸣",
+  "text": "",
+  "meta": "瓦特 · 有谁共鸣",
+  "url": "https://music.163.com/#/song?id=3381866473",
+  "cover": "https://p2.music.126.net/BnXg4nWXkOaFFoVR9C53vA==/109951173218349636.jpg?param=130y130"
  },
  {
   "kind": "move",
@@ -334,7 +387,8 @@
     238.6,
     10.8
    ]
-  }
+  },
+  "wellness": "体能 9 · 疲劳 23 · 静息 72"
  },
  {
   "kind": "place",
@@ -385,7 +439,8 @@
     148.2,
     79.9
    ]
-  }
+  },
+  "wellness": "体能 9 · 疲劳 23 · 静息 72"
  },
  {
   "kind": "memo",
@@ -440,10 +495,32 @@
   "label": "11.25 08:43",
   "title": "- 洛阳团建旅行回来了，游记流水账没拖延，已上线 - 股灾 n.0，三倍做多家务 - 体…",
   "text": "",
-  "full": "- 洛阳团建旅行回来了，游记流水账没拖延，已上线 - 股灾 n.0，三倍做多家务 - 体重曲线与 A 股走向背离 - 利用主题原本的分栏分隔线，把时间线带到主页 Now",
+  "full": "- 洛阳团建旅行回来了，游记流水账没拖延，已上线 - 股灾 n.0，三倍做多家务 - 体重曲线与 A 股走向背离 Now",
   "meta": "Now",
   "pics": 0,
   "url": "/m/1303"
+ },
+ {
+  "kind": "music",
+  "ts": 1795566933,
+  "iso": "2026-11-25T00:35:33",
+  "label": "11.25 08:35",
+  "title": "人生碰碰碰",
+  "text": "",
+  "meta": "王朝1982 / 宝石Gem · 人生碰碰碰",
+  "url": "https://music.163.com/#/song?id=1940627790",
+  "cover": "https://p2.music.126.net/Ifv90vg0F__oZ5py50mezQ==/109951167329907991.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1795566868,
+  "iso": "2026-11-25T00:34:28",
+  "label": "11.25 08:34",
+  "title": "望故乡 (Live版)",
+  "text": "",
+  "meta": "于冬然 / 文夫 · 有歌2024 第9期",
+  "url": "https://music.163.com/#/song?id=2653382720",
+  "cover": "https://p2.music.126.net/yPa4BhuI33YFkVkPMcpC_w==/109951170222500285.jpg?param=130y130"
  },
  {
   "kind": "memo",
@@ -465,7 +542,8 @@
   "title": "海市蜃楼",
   "text": "剧本依旧牛逼，稳如毛骗。",
   "meta": "★ 8.3 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36382628/",
+  "cover": "https://neodb.social/m/item/tmdb_tvseason/2026/01/01/cccd84f1-fbcf-40b7-a448-45ea631ab17b.jpg"
  },
  {
   "kind": "memo",
@@ -534,7 +612,8 @@
     149.5,
     76.6
    ]
-  }
+  },
+  "wellness": "体能 9 · 疲劳 33 · 静息 65"
  },
  {
   "kind": "memo",
@@ -603,7 +682,8 @@
     94.1,
     79.2
    ]
-  }
+  },
+  "wellness": "体能 8 · 疲劳 33"
  },
  {
   "kind": "memo",
@@ -630,6 +710,17 @@
   "url": "/m/1292"
  },
  {
+  "kind": "music",
+  "ts": 1795136899,
+  "iso": "2026-11-20T01:08:19",
+  "label": "11.20 09:08",
+  "title": "一点",
+  "text": "",
+  "meta": "Muyoi / 徐梦洁 · 一点",
+  "url": "https://music.163.com/#/song?id=2686266146",
+  "cover": "https://p2.music.126.net/ZwkGx2jo4lHWg9ilK2Jv5w==/109951170627253383.jpg?param=130y130"
+ },
+ {
   "kind": "memo",
   "ts": 1795082241,
   "iso": "2026-11-19T09:57:21",
@@ -652,6 +743,28 @@
   "meta": "",
   "pics": 0,
   "url": "/m/1290"
+ },
+ {
+  "kind": "music",
+  "ts": 1795003499,
+  "iso": "2026-11-18T12:04:59",
+  "label": "11.18 20:04",
+  "title": "我曾用心爱着你",
+  "text": "",
+  "meta": "洋澜一 · 我曾用心爱着你",
+  "url": "https://music.163.com/#/song?id=2655774465",
+  "cover": "https://p2.music.126.net/S-NclpuWvonjiDPIm-sD-Q==/109951170247920490.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1794964006,
+  "iso": "2026-11-18T01:06:46",
+  "label": "11.18 09:06",
+  "title": "今晚不想睡",
+  "text": "",
+  "meta": "王大毛 · 今晚不想睡",
+  "url": "https://music.163.com/#/song?id=2716789944",
+  "cover": "https://p2.music.126.net/nP2GYtfBfrFL9Fhflw-tjA==/109951171326972904.jpg?param=130y130"
  },
  {
   "kind": "memo",
@@ -690,6 +803,28 @@
   "url": "/m/1287"
  },
  {
+  "kind": "music",
+  "ts": 1794833368,
+  "iso": "2026-11-16T12:49:28",
+  "label": "11.16 20:49",
+  "title": "眉飞色舞",
+  "text": "",
+  "meta": "郑秀文 · 眉飞色舞",
+  "url": "https://music.163.com/#/song?id=329125",
+  "cover": "https://p2.music.126.net/HPQEKlZ_CuRT_3KR8mrWEA==/109951167156496043.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1794833240,
+  "iso": "2026-11-16T12:47:20",
+  "label": "11.16 20:47",
+  "title": "夜猫",
+  "text": "",
+  "meta": "马赛克 · NO CLUB",
+  "url": "https://music.163.com/#/song?id=454069877",
+  "cover": "https://p2.music.126.net/r41r-QMkIqFct-pei6ErUA==/109951172945821684.jpg?param=130y130"
+ },
+ {
   "kind": "move",
   "ts": 1794829117,
   "iso": "2026-11-16T11:38:37",
@@ -708,7 +843,8 @@
     158.1,
     42
    ]
-  }
+  },
+  "wellness": "体能 5 · 疲劳 27"
  },
  {
   "kind": "memo",
@@ -766,7 +902,19 @@
   "title": "奥德赛",
   "text": "对于我来说，是荷马史诗入门。",
   "meta": "★ 8.6 · 2026 · 美国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36808876/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2026/08/23/da5df2a8-ab85-4ded-8a05-9df5d8e7d685.webp"
+ },
+ {
+  "kind": "music",
+  "ts": 1794788822,
+  "iso": "2026-11-16T00:27:02",
+  "label": "11.16 08:27",
+  "title": "远远的时光",
+  "text": "",
+  "meta": "吉克隽逸 · 远远的时光",
+  "url": "https://music.163.com/#/song?id=569200116",
+  "cover": "https://p2.music.126.net/4KGD4qRkQhrEuZbDvcGn0Q==/109951163322524089.jpg?param=130y130"
  },
  {
   "kind": "memo",
@@ -799,7 +947,8 @@
     227.3,
     9
    ]
-  }
+  },
+  "wellness": "体能 3 · 疲劳 17"
  },
  {
   "kind": "memo",
@@ -862,18 +1011,6 @@
   "url": "/m/1277"
  },
  {
-  "kind": "memo",
-  "ts": 1794451254,
-  "iso": "2026-11-12T02:40:54",
-  "label": "11.12 10:40",
-  "title": "卖出长芯博创",
-  "text": "但又买入了胜宏科技，一天坑了我快10个点，彻底拉黑滚粗。ID.1271",
-  "full": "卖出长芯博创。但又买入了胜宏科技，一天坑了我快10个点，彻底拉黑滚粗。ID.1271",
-  "meta": "",
-  "pics": 0,
-  "url": "/m/1276"
- },
- {
   "kind": "move",
   "ts": 1794351480,
   "iso": "2026-11-10T22:58:00",
@@ -882,7 +1019,30 @@
   "text": "",
   "meta": "爬楼 · 57:00 · 138 bpm",
   "url": "/exercise/?run=20261111001",
-  "track": ""
+  "track": "",
+  "wellness": "体能 2 · 疲劳 17"
+ },
+ {
+  "kind": "music",
+  "ts": 1794318211,
+  "iso": "2026-11-10T13:43:31",
+  "label": "11.10 21:43",
+  "title": "贼",
+  "text": "",
+  "meta": "戴佩妮 · 贼",
+  "url": "https://music.163.com/#/song?id=424264770",
+  "cover": "https://p2.music.126.net/uytzbNOwA2S17QKWRnMwDA==/109951171780048792.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1794317954,
+  "iso": "2026-11-10T13:39:14",
+  "label": "11.10 21:39",
+  "title": "风吹过",
+  "text": "",
+  "meta": "张玮 · 风吹过",
+  "url": "https://music.163.com/#/song?id=3450861646",
+  "cover": "https://p2.music.126.net/FVhGgk0lNOGwhJ0P-j8w1Q==/109951174134103379.jpg?param=130y130"
  },
  {
   "kind": "move",
@@ -893,7 +1053,8 @@
   "text": "",
   "meta": "爬楼 · 1:00:00 · 134 bpm",
   "url": "/exercise/?run=20261109001",
-  "track": ""
+  "track": "",
+  "wellness": "体能 2 · 疲劳 13"
  },
  {
   "kind": "move",
@@ -914,7 +1075,63 @@
     113.6,
     27.8
    ]
-  }
+  },
+  "wellness": "体能 2 · 疲劳 7"
+ },
+ {
+  "kind": "music",
+  "ts": 1793960856,
+  "iso": "2026-11-06T10:27:36",
+  "label": "11.06 18:27",
+  "title": "原罪",
+  "text": "",
+  "meta": "zss · 原罪",
+  "url": "https://music.163.com/#/song?id=1818537382",
+  "cover": "https://p2.music.126.net/JFf04tOrv_YHRG4Po1LFxA==/109951165705150406.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1793940072,
+  "iso": "2026-11-06T04:41:12",
+  "label": "11.06 12:41",
+  "title": "心湖",
+  "text": "",
+  "meta": "张靓颖 · 心湖",
+  "url": "https://music.163.com/#/song?id=3455169579",
+  "cover": "https://p2.music.126.net/T4jEfKxzb1U_LDWVL7LBqw==/109951174197603331.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1793792403,
+  "iso": "2026-11-04T11:40:03",
+  "label": "11.04 19:40",
+  "title": "春秋",
+  "text": "",
+  "meta": "张敬轩 · No. Eleven",
+  "url": "https://music.163.com/#/song?id=188550",
+  "cover": "https://p2.music.126.net/03y9L1aVTe0ys8FCq_5ECw==/109951174060929423.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1793600837,
+  "iso": "2026-11-02T06:27:17",
+  "label": "11.02 14:27",
+  "title": "寻寻觅觅",
+  "text": "",
+  "meta": "Christine Welch · 一百万个可能",
+  "url": "https://music.163.com/#/song?id=29722584",
+  "cover": "https://p2.music.126.net/0sII2q20ugVpTHpxYmRLQw==/109951165762755001.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1793492059,
+  "iso": "2026-11-01T00:14:19",
+  "label": "11.01 08:14",
+  "title": "勇敢的幸福",
+  "text": "",
+  "meta": "Sweety · 绿光森林(绿光有氧加值版)",
+  "url": "https://music.163.com/#/song?id=4874976",
+  "cover": "https://p2.music.126.net/_L8-xtrjZNG3Fzrspu_DQg==/109951163061819369.jpg?param=130y130"
  },
  {
   "kind": "move",
@@ -935,7 +1152,8 @@
     152.5,
     34.7
    ]
-  }
+  },
+  "wellness": "体能 1 · 疲劳 7"
  },
  {
   "kind": "move",
@@ -956,7 +1174,8 @@
     120.6,
     81.9
    ]
-  }
+  },
+  "wellness": "体能 0 · 疲劳 0"
  },
  {
   "kind": "move",
@@ -1022,6 +1241,72 @@
   }
  },
  {
+  "kind": "music",
+  "ts": 1792628257,
+  "iso": "2026-10-22T00:17:37",
+  "label": "10.22 08:17",
+  "title": "往事",
+  "text": "",
+  "meta": "凤凰传奇 · 时光音乐会 第7期",
+  "url": "https://music.163.com/#/song?id=1900216743",
+  "cover": "https://p2.music.126.net/MWB7swtLuBk2FAuo83hPSg==/109951166684984395.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1792456948,
+  "iso": "2026-10-20T00:42:28",
+  "label": "10.20 08:42",
+  "title": "蝴蝶夫人",
+  "text": "",
+  "meta": "黄霄雲 / 王赫野 · 蝴蝶夫人",
+  "url": "https://music.163.com/#/song?id=1950046157",
+  "cover": "https://p2.music.126.net/H3qGG4OazarW-J5ND3lkaw==/109951171781102932.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1792455413,
+  "iso": "2026-10-20T00:16:53",
+  "label": "10.20 08:16",
+  "title": "一万次悲伤",
+  "text": "",
+  "meta": "逃跑计划 · 世界",
+  "url": "https://music.163.com/#/song?id=25706279",
+  "cover": "https://p2.music.126.net/625-tE8OzdM-rWO37PgqlQ==/109951168111472442.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1792455249,
+  "iso": "2026-10-20T00:14:09",
+  "label": "10.20 08:14",
+  "title": "有梦的人",
+  "text": "",
+  "meta": "任贤齐 · 两极",
+  "url": "https://music.163.com/#/song?id=144109",
+  "cover": "https://p2.music.126.net/eZ8iMFnN2fDEqf-kst5cHw==/109951169530663619.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1792384968,
+  "iso": "2026-10-19T04:42:48",
+  "label": "10.19 12:42",
+  "title": "安和桥",
+  "text": "",
+  "meta": "宇西 · 安和桥",
+  "url": "https://music.163.com/#/song?id=416892296",
+  "cover": "https://p2.music.126.net/Nze7lE61wH1bhTSXpVBvGQ==/109951163445284035.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1792384906,
+  "iso": "2026-10-19T04:41:46",
+  "label": "10.19 12:41",
+  "title": "安和桥",
+  "text": "",
+  "meta": "宋冬野 · 安和桥北",
+  "url": "https://music.163.com/#/song?id=27646205",
+  "cover": "https://p2.music.126.net/B8XyAbneWgxRcD95SGMBbA==/109951173825645527.jpg?param=130y130"
+ },
+ {
   "kind": "move",
   "ts": 1792291719,
   "iso": "2026-10-18T02:48:39",
@@ -1062,6 +1347,39 @@
     19.3
    ]
   }
+ },
+ {
+  "kind": "music",
+  "ts": 1792147029,
+  "iso": "2026-10-16T10:37:09",
+  "label": "10.16 18:37",
+  "title": "冰山",
+  "text": "",
+  "meta": "邱锋泽 Feng Ze · 冰山",
+  "url": "https://music.163.com/#/song?id=1903686813",
+  "cover": "https://p2.music.126.net/U6ixkpS295EhpDepOntM4Q==/109951172549760848.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1792126298,
+  "iso": "2026-10-16T04:51:38",
+  "label": "10.16 12:51",
+  "title": "怎么说我不爱你(DJAh)伴奏",
+  "text": "",
+  "meta": "DJAh",
+  "url": "https://music.163.com/#/song?id=3371225223",
+  "cover": "https://p2.music.126.net/ttJPTo8yZ0LmFzoBycdxMg==/109951173072378857.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1792110018,
+  "iso": "2026-10-16T00:20:18",
+  "label": "10.16 08:20",
+  "title": "我的爱",
+  "text": "",
+  "meta": "许巍 · 我的爱",
+  "url": "https://music.163.com/#/song?id=1303026566",
+  "cover": "https://p2.music.126.net/QAh2LRdcJUsp12hNhJIKKg==/109951163509463684.jpg?param=130y130"
  },
  {
   "kind": "move",
@@ -1448,6 +1766,17 @@
   "url": "/footprints/"
  },
  {
+  "kind": "music",
+  "ts": 1790122876,
+  "iso": "2026-09-23T00:21:16",
+  "label": "09.23 08:21",
+  "title": "Following the Sun",
+  "text": "",
+  "meta": "SUPER-Hi / Neeka · Following the Sun",
+  "url": "https://music.163.com/#/song?id=1497013052",
+  "cover": "https://p2.music.126.net/TcBHTwTJlYTg5K04k9K__Q==/109951167810294528.jpg?param=130y130"
+ },
+ {
   "kind": "move",
   "ts": 1790035233,
   "iso": "2026-09-22T00:00:33",
@@ -1467,6 +1796,17 @@
     72.7
    ]
   }
+ },
+ {
+  "kind": "music",
+  "ts": 1789986839,
+  "iso": "2026-09-21T10:33:59",
+  "label": "09.21 18:33",
+  "title": "哥本哈根的童话",
+  "text": "",
+  "meta": "王心如 · 哥本哈根的童话",
+  "url": "https://music.163.com/#/song?id=299630",
+  "cover": "https://p2.music.126.net/y_L5Fs_d7cHNLIlT0uIm8A==/57174604661356.jpg?param=130y130"
  },
  {
   "kind": "move",
@@ -1490,6 +1830,138 @@
   }
  },
  {
+  "kind": "music",
+  "ts": 1789864897,
+  "iso": "2026-09-20T00:41:37",
+  "label": "09.20 08:41",
+  "title": "因你而来",
+  "text": "",
+  "meta": "银河快递 · 银河彩蛋",
+  "url": "https://music.163.com/#/song?id=2674748029",
+  "cover": "https://p2.music.126.net/OgWAecA25Ty9bRMguf6Njw==/109951170479710222.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1789864461,
+  "iso": "2026-09-20T00:34:21",
+  "label": "09.20 08:34",
+  "title": "小行迹",
+  "text": "",
+  "meta": "赵雷 · 署前街少年",
+  "url": "https://music.163.com/#/song?id=1974444808",
+  "cover": "https://p2.music.126.net/9bVOooAY6U6EJLzpv1Fikw==/109951169682871673.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1789828269,
+  "iso": "2026-09-19T14:31:09",
+  "label": "09.19 22:31",
+  "title": "Somewhere Only We Know",
+  "text": "",
+  "meta": "Rhianne · Somewhere Only We Know",
+  "url": "https://music.163.com/#/song?id=1985018775",
+  "cover": "https://p2.music.126.net/DOMKcHdSurwXMuQZzyGT4Q==/109951169900880232.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1789730096,
+  "iso": "2026-09-18T11:14:56",
+  "label": "09.18 19:14",
+  "title": "别错过 (Live版)",
+  "text": "",
+  "meta": "杨宗纬 / 姚晓棠 · 天赐的声音第七季 第6期",
+  "url": "https://music.163.com/#/song?id=3407803347",
+  "cover": "https://p2.music.126.net/vVtUT4iA2CXUtxf9Lfd9_g==/109951173577479026.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1789729912,
+  "iso": "2026-09-18T11:11:52",
+  "label": "09.18 19:11",
+  "title": "放爱情一个假",
+  "text": "",
+  "meta": "萧亚轩 · Super Girl 爱 无畏 新歌＋精选",
+  "url": "https://music.163.com/#/song?id=25648033",
+  "cover": "https://p2.music.126.net/8WysudpkjZUa2f-vKQWCAg==/109951168803753478.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1789692795,
+  "iso": "2026-09-18T00:53:15",
+  "label": "09.18 08:53",
+  "title": "天空之外",
+  "text": "",
+  "meta": "曹杨Young · 天空之外",
+  "url": "https://music.163.com/#/song?id=2617670700",
+  "cover": "https://p1.music.126.net/sawjsz9C5bOIywmF9XHt2Q==/109951169875040092.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1789692292,
+  "iso": "2026-09-18T00:44:52",
+  "label": "09.18 08:44",
+  "title": "无悔当下",
+  "text": "",
+  "meta": "潘德林 / 莫文迪 / 刘金羽 · 无悔当下",
+  "url": "https://music.163.com/#/song?id=2646490319",
+  "cover": "https://p1.music.126.net/2nG1lW-vFIiipk91DodxGA==/109951170151303346.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1789690878,
+  "iso": "2026-09-18T00:21:18",
+  "label": "09.18 08:21",
+  "title": "Masquerade",
+  "text": "",
+  "meta": "Lindsey Stirling · Artemis",
+  "url": "https://music.163.com/#/song?id=1390430684",
+  "cover": "https://p1.music.126.net/VIGuneFrc4p9u3N-9sOOjA==/109951172580124455.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1789605778,
+  "iso": "2026-09-17T00:42:58",
+  "label": "09.17 08:42",
+  "title": "故湘，风 (live)",
+  "text": "",
+  "meta": "GAI周延 · 歌手2025 第10期",
+  "url": "https://music.163.com/#/song?id=2726883035",
+  "cover": "https://p1.music.126.net/IYZV5n-Kju9GoILXu3WwAQ==/109951171477267191.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1789605371,
+  "iso": "2026-09-17T00:36:11",
+  "label": "09.17 08:36",
+  "title": "野心家 (Live版)",
+  "text": "",
+  "meta": "杨丞琳 / 黄霄雲 · 天赐的声音第七季 第7期",
+  "url": "https://music.163.com/#/song?id=3410661564",
+  "cover": "https://p1.music.126.net/AZcj5MyK_h5ZdkUh8nM7rQ==/109951173627817582.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1788660980,
+  "iso": "2026-09-06T02:16:20",
+  "label": "09.06 10:16",
+  "title": "全世界下雨 (Live)",
+  "text": "",
+  "meta": "周深 · 音乐缘计划2 第9期",
+  "url": "https://music.163.com/#/song?id=3330125078",
+  "cover": "https://p1.music.126.net/WphIFnDUpf4JhxKTZbRo0A==/109951172454584686.jpg?param=130y130"
+ },
+ {
+  "kind": "music",
+  "ts": 1787980061,
+  "iso": "2026-08-29T05:07:41",
+  "label": "08.29 13:07",
+  "title": "双重世界",
+  "text": "",
+  "meta": "花与刀Flower&Knife · 河的南岸",
+  "url": "https://music.163.com/#/song?id=3383752463",
+  "cover": "https://p1.music.126.net/7RV0gFLWrc15Rre5NZNzQg==/109951173429500354.jpg?param=130y130"
+ },
+ {
   "kind": "movie",
   "ts": 1786718975,
   "iso": "2026-08-14T14:49:35",
@@ -1497,7 +1969,8 @@
   "title": "一代宗师",
   "text": "现在才看，不如不看，云里雾里。",
   "meta": "★ 8.2 · 2013 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/3821067/",
+  "cover": "https://neodb.social/m/item/movie/2023/05/17/542ea8a4-8766-4e72-87be-68dd26b6cd0a.webp"
  },
  {
   "kind": "movie",
@@ -1507,7 +1980,8 @@
   "title": "欢迎来龙餐馆",
   "text": "不落俗套的反战片。沈腾的表演出色，蒋奇明也演的好，就是口音跟之前几部电视剧中的角色相同，在片中略感出戏，还有，李治廷真的好像二哥呀，在电影院中我都嘀咕这王力宏。",
   "meta": "★ 8.7 · 2026 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/35811064/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2026/08/05/762a0056-53ca-4121-9b7d-2ee9e885b81a.webp"
  },
  {
   "kind": "book",
@@ -1517,7 +1991,8 @@
   "title": "秋园",
   "text": "一个普通中国人家在时代大浪中载沉载浮、挣扎求生的过程。",
   "meta": "★ 9 · 杨本芬",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/34998019/",
+  "cover": "https://neodb.social/m/item/goodreads/2023/07/08/438dadd5-f337-4cb1-bcee-e9a070364a39.jpg"
  },
  {
   "kind": "movie",
@@ -1527,7 +2002,8 @@
   "title": "八仙！",
   "text": "这动画电影如果也说不好看，那还看什么，强推。",
   "meta": "★ 8.2 · 2026 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36882191/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2026/07/14/51994191-44f0-49a9-b91a-ec9978226bd2.webp"
  },
  {
   "kind": "movie",
@@ -1537,7 +2013,8 @@
   "title": "铁拳教育",
   "text": "爽剧，不过能凑出十集也不容易。",
   "meta": "★ 8.7 · 2026 · 韩国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/37071123/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2026/06/09/2d270fd4-8cb9-43dc-9274-fb3db1e21a2a.webp"
  },
  {
   "kind": "place",
@@ -1557,7 +2034,8 @@
   "title": "给阿嬷的情书",
   "text": "木棉花：英雄风骨、三人羁绊、相思遗憾、珍惜当下。",
   "meta": "★ 9.3 · 2026 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/37116446/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2026/06/25/ba94ca1b-2bb4-48a4-bafe-df6d719ebaa3.webp"
  },
  {
   "kind": "movie",
@@ -1567,7 +2045,8 @@
   "title": "低智商犯罪",
   "text": "几个脱口秀演员演的蛮好。",
   "meta": "★ 8.2 · 2026 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/35517044/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2024/08/24/4ce64149-6b3f-4774-9ed6-2dc61f9a2ede.jpg"
  },
  {
   "kind": "movie",
@@ -1577,7 +2056,8 @@
   "title": "真相捕捉 第三季",
   "text": "评分直降是有原因呢，前两季那么好，本来有望成为神剧之一的，可惜了。",
   "meta": "★ 8.1 · 2026 · 英国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/37168326/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2026/03/17/7c16c32b-8f03-4a5e-a936-5eddc8002637.webp"
  },
  {
   "kind": "movie",
@@ -1587,7 +2067,8 @@
   "title": "山河令",
   "text": "温客行真俊呀。",
   "meta": "★ 8.5 · 2021 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/34923491/",
+  "cover": "https://neodb.social/m/movie/2021/09/15a257ca61-6b9f-444c-984f-dd9a80948672.jpg"
  },
  {
   "kind": "movie",
@@ -1597,7 +2078,8 @@
   "title": "八千里路云和月",
   "text": "弃剧了",
   "meta": "★ 6.4 · 2026 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/33371937/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2026/04/09/12722a4a-b459-41e3-b0a4-6ec0326f5f62.webp"
  },
  {
   "kind": "movie",
@@ -1607,7 +2089,8 @@
   "title": "挽救计划",
   "text": "拖着疲惫的身体下班后去电影院看的，想释放一下工作压力。电影前半段看的差点快睡着了，直到高司令与 Rocky 相遇。为什么会这么巧，两艘不同文明的飞船会遇到一起，而且能迅速理解对方说的话。电影的结局很好，在波江座当老师，没…",
   "meta": "★ 8.6 · 2026 · 美国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/35010610/",
+  "cover": "https://neodb.social/m/item/movie/2025/11/22/f0659886-8a6d-4ca2-b485-0e0c4a66c0d0.webp"
  },
  {
   "kind": "movie",
@@ -1617,7 +2100,8 @@
   "title": "可可西里",
   "text": "震撼，致敬。",
   "meta": "★ 8.9 · 2004 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/1308857/",
+  "cover": "https://neodb.social/m/movie/2021/09/1411627d58-0bd7-40b3-81cb-66db12fd27c2.jpg"
  },
  {
   "kind": "book",
@@ -1627,7 +2111,8 @@
   "title": "乱世人心",
   "text": "读完多了许多看人的角度，也看到了历史人物不为人知的多面性，人性本复杂。",
   "meta": "★ 8.3 · 押沙龙",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/37465126/",
+  "cover": "https://neodb.social/m/item/doubanbook/2025/08/18/b7d133b7-a7de-48f9-bee1-29ba46cea5dd.jpg"
  },
  {
   "kind": "movie",
@@ -1637,7 +2122,8 @@
   "title": "小巷人家",
   "text": "蒋欣在这部剧中的角色真是太幸福啦❤❤❤",
   "meta": "★ 8.4 · 2024 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36534750/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2024/12/16/411c9835-003f-45e2-81e0-1fd861bd88db.jpg"
  },
  {
   "kind": "movie",
@@ -1647,7 +2133,8 @@
   "title": "古相思曲",
   "text": "",
   "meta": "★ 8.6 · 2023 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36155049/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2023/07/13/56df9b6d-d255-4ed2-b6be-006d334d5980.jpg"
  },
  {
   "kind": "movie",
@@ -1657,7 +2144,8 @@
   "title": "真相捕捉 第二季",
   "text": "第六集的反转太过瘾了。",
   "meta": "★ 9.3 · 2022 · 英国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/35088783/",
+  "cover": "https://neodb.social/m/movie/2022/10/065560e8b7-e063-4307-95a4-9cb60d8b6ef1.jpg"
  },
  {
   "kind": "movie",
@@ -1667,7 +2155,8 @@
   "title": "真相捕捉 第一季",
   "text": "",
   "meta": "★ 8.9 · 2019 · 英国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/30305530/",
+  "cover": "https://neodb.social/m/movie/2021/09/15f80f5a9f-dec3-4049-b22c-553792367974.jpg"
  },
  {
   "kind": "movie",
@@ -1677,7 +2166,8 @@
   "title": "极速车王",
   "text": "好燃，Ken 对赛车的热爱太纯粹了。 结尾福特要求三台车同时冲线时，我本来以为以 Ken 的性格，要么直接油门冲到底不理高层，要么在终点前一脚刹停赌气。结果我猜错了，他真的乖乖减速，等另外两辆车追上来并排冲线。 更遗憾的…",
   "meta": "★ 8.5 · 2019 · 美国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/6538866/",
+  "cover": "https://neodb.social/m/item/fedi/2025/01/20/228df4ee-270f-4fa1-a897-a5118aed3533.jpg"
  },
  {
   "kind": "movie",
@@ -1687,7 +2177,8 @@
   "title": "飞驰人生3",
   "text": "今天返深，带爸妈一起去看的。",
   "meta": "★ 7.1 · 2026 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/37311135/",
+  "cover": "https://neodb.social/m/item/movie/2026/02/27/5bf6ff98-b578-4464-a61d-05c368256a5b.webp"
  },
  {
   "kind": "movie",
@@ -1697,7 +2188,8 @@
   "title": "捕风追影",
   "text": "两位七旬老人打斗，看得真过瘾呐。",
   "meta": "★ 8 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36600459/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2025/08/26/1e4d6296-5462-47f4-a745-b2975b78507b.jpg"
  },
  {
   "kind": "movie",
@@ -1707,7 +2199,8 @@
   "title": "一战再战",
   "text": "",
   "meta": "★ 8 · 2025 · 美国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36176155/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2025/09/30/f80bc17b-7fee-46e0-9697-7689772ce7c4.jpg"
  },
  {
   "kind": "movie",
@@ -1717,7 +2210,8 @@
   "title": "百米。",
   "text": "结果往往是虚无的，意义只存在于那个全情投入的瞬间。",
   "meta": "★ 7.9 · 2025 · 日本",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36907263/",
+  "cover": "https://neodb.social/m/item/movie/2026/01/12/3645631a-0b81-4262-9601-58e37875910c.webp"
  },
  {
   "kind": "movie",
@@ -1727,7 +2221,8 @@
   "title": "长安二十四计",
   "text": "一盘散沙一样，太乱太散。",
   "meta": "★ 6.9 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36782453/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2025/12/15/4263708f-86b0-4975-9cd3-a1f1fae0949f.jpg"
  },
  {
   "kind": "place",
@@ -1747,7 +2242,8 @@
   "title": "都是她的错",
   "text": "都是他的错。",
   "meta": "★ 9.1 · 2025 · 美国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36778966/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2025/11/10/f90738d8-e072-4fd1-bb5a-221d6e26ea70.jpg"
  },
  {
   "kind": "movie",
@@ -1757,7 +2253,8 @@
   "title": "南京照相馆",
   "text": "巧于 12·13 公祭日观影，铭记历史，吾辈自强。",
   "meta": "★ 8.7 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36809864/",
+  "cover": "https://neodb.social/m/item/fedi/2025/07/22/5e7a338f-0988-4fb2-9e41-ff98c50eea56.jpg"
  },
  {
   "kind": "movie",
@@ -1767,7 +2264,8 @@
   "title": "浪浪山小妖怪",
   "text": "",
   "meta": "★ 8.5 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36438475/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2025/08/07/09dda457-f038-4c8e-874a-e1c5e96cce07.jpg"
  },
  {
   "kind": "movie",
@@ -1777,7 +2275,8 @@
   "title": "罗小黑战记2",
   "text": "",
   "meta": "★ 8.7 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36448279/",
+  "cover": "https://neodb.social/m/item/movie/2025/11/26/c7d793db-bc70-4de8-adfc-8d0b5317f201.webp"
  },
  {
   "kind": "movie",
@@ -1787,7 +2286,8 @@
   "title": "长安的荔枝",
   "text": "照着现代牛马复刻的。",
   "meta": "★ 7.5 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36185502/",
+  "cover": "https://neodb.social/m/item/imdb/2025/07/19/277c040f-ec7f-42d9-a223-b69a39aa4fce.jpg"
  },
  {
   "kind": "place",
@@ -1807,7 +2307,8 @@
   "title": "弃长安",
   "text": "对安史之乱有了更加深入的了解，不再只停留在这个名词层面了。",
   "meta": "★ 8.4 · 张明扬",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/35678328/",
+  "cover": "https://neodb.social/m/book/2022/04/28d7fcf531-d234-4d09-a7a6-500c39eed6ca.jpg"
  },
  {
   "kind": "place",
@@ -1837,7 +2338,8 @@
   "title": "窗外是蓝星",
   "text": "带娃去看的。小朋友抱着爆米花，边吃边看边问“什么”、“为什么”…",
   "meta": "★ 8.7 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/37007685/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2025/09/07/dd63515c-105b-49e4-9b08-ed050504f583.jpg"
  },
  {
   "kind": "movie",
@@ -1847,7 +2349,8 @@
   "title": "扫毒风暴",
   "text": "不喜欢段奕宏在这部的表演，秦日天还是一如既往稳定发挥。",
   "meta": "★ 7.5 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36721436/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2025/07/10/2e20da4a-1b38-40f7-a333-4b7fdb86cb50.jpg"
  },
  {
   "kind": "place",
@@ -1867,7 +2370,8 @@
   "title": "F1：狂飙飞车",
   "text": "为影院而生的爽片，燃。",
   "meta": "★ 8.7 · 2025 · 美国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/35689244/",
+  "cover": "https://neodb.social/m/item/movie/2026/02/14/67fa96f0-1daf-4bd0-b358-ac7755b73d74.jpeg"
  },
  {
   "kind": "movie",
@@ -1877,7 +2381,8 @@
   "title": "雄狮少年2",
   "text": "看过，我觉得一般。其他你们去吵。",
   "meta": "★ 8.5 · 2024 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/35883131/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2024/12/14/f54a53b9-77dd-4f10-9de5-0453470d388c.jpg"
  },
  {
   "kind": "movie",
@@ -1887,7 +2392,8 @@
   "title": "大风杀",
   "text": "可能影片有些什么内涵吧，我GET不到。",
   "meta": "★ 6.6 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36512371/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2025/06/19/6ec2ddf5-353b-4c2b-b31b-7466f12369bf.jpg"
  },
  {
   "kind": "movie",
@@ -1897,7 +2403,8 @@
   "title": "后宫·甄嬛传",
   "text": "说剧荒的时候很多人推荐看，我嫌76集太长一直不敢点开，这次一周时间刷完了。",
   "meta": "★ 9.4 · 2011 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/4922787/",
+  "cover": "https://neodb.social/m/item/tmdb_tvseason/2023/06/01/74a7e6bb-bb62-492c-90ff-b495e7dc9cc9.jpg"
  },
  {
   "kind": "movie",
@@ -1907,7 +2414,8 @@
   "title": "彩排 第一季",
   "text": "看了一集，不是我的菜，弃。",
   "meta": "★ 8.7 · 2022 · 美国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/35935299/",
+  "cover": "https://neodb.social/m/movie/2022/07/16c340826c-62d3-4171-9464-5f5c99a6dc87.jpg"
  },
  {
   "kind": "movie",
@@ -1917,7 +2425,8 @@
   "title": "豺狼的日子 第一季",
   "text": "爽。干两票都没收到尾款，太难了。",
   "meta": "★ 8.8 · 2024 · 英国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36323224/",
+  "cover": "https://neodb.social/m/item/tmdb_tvseason/2025/04/09/a37673a8-c0a5-4e5a-a144-d8abc94b791a.jpg"
  },
  {
   "kind": "movie",
@@ -1927,7 +2436,8 @@
   "title": "攻壳机动队",
   "text": "意识与存在",
   "meta": "★ 9 · 1995 · 日本",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/1291936/",
+  "cover": "https://neodb.social/m/item/movie/2026/03/10/6ee5e6d5-6012-466d-90b8-2b081df6a13c.jpeg"
  },
  {
   "kind": "movie",
@@ -1937,7 +2447,8 @@
   "title": "苦尽柑来遇见你",
   "text": "太好哭了。",
   "meta": "★ 9.4 · 2025 · 韩国",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36053256/",
+  "cover": "https://neodb.social/m/item/tmdb_tvseason/2025/10/20/39bdc2e3-e74c-4d1a-b09f-57fb1ee8ed52.jpg"
  },
  {
   "kind": "movie",
@@ -1947,7 +2458,8 @@
   "title": "荒蛮故事",
   "text": "不服就干，谁也别怂。",
   "meta": "★ 8.7 · 2014 · 阿根廷",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/24750126/",
+  "cover": "https://neodb.social/m/movie/2021/09/15f256c6b1-f219-480e-8f70-1e90706db250.jpg"
  },
  {
   "kind": "movie",
@@ -1957,7 +2469,8 @@
   "title": "沙尘暴",
   "text": "人性的恶之花，每个人身上都有，只是不知道什么时候被激活，没有碰到事情，谁都不知道什么时候绽放。",
   "meta": "★ 8.1 · 2025 · 中国大陆",
-  "url": "/movies/"
+  "url": "https://movie.douban.com/subject/36305412/",
+  "cover": "https://neodb.social/m/item/doubanmovie/2025/03/31/00165408-cfb5-434d-9f73-59aecabf853b.jpg"
  },
  {
   "kind": "book",
@@ -1967,7 +2480,8 @@
   "title": "小城与不确定性的墙",
   "text": "一般吧，不是我喜欢阅读的类型。看了三分之二，后三分之一速翻。村上的作品，我还是更喜欢跑步。",
   "meta": "★ 7.9 · [日] 村上春树",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/37016658/",
+  "cover": "https://neodb.social/m/item/doubanbook/2024/09/30/baa6b29e-0ce4-4346-82da-76035dadf251.jpg"
  },
  {
   "kind": "place",
@@ -2027,7 +2541,8 @@
   "title": "数字极简",
   "text": "给出的一些案例或者方法值得借鉴、践行。",
   "meta": "★ 7.2 · [美] 卡尔·纽波特",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/36889034/",
+  "cover": "https://neodb.social/m/item/doubanbook/2024/11/16/183b8723-3931-4848-a4a3-d266c4ab0ff9.jpg"
  },
  {
   "kind": "place",
@@ -2057,7 +2572,8 @@
   "title": "当我谈跑步时我谈些什么",
   "text": "跑步进入我的日常生活，是在很早以前，准确说来是一九八二年的秋天。那时候我三十三岁。 真巧，跑步进入我的生活，也是在我33岁的时候。",
   "meta": "★ 8.2 · [日] 村上春树",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/3369600/",
+  "cover": "https://neodb.social/m/book/2021/09/15c4e01995-9709-4f7d-8925-d20c89a88c2d.jpg"
  },
  {
   "kind": "book",
@@ -2066,8 +2582,9 @@
   "label": "05.28 08:38",
   "title": "货币未来：从金本位到区块链",
   "text": "前半部分讲货币历史还可以，后半部分讲到比特币就是作者的信仰了。",
-  "meta": "★ 8.3 · [黎] 赛费迪安·阿莫斯（Saifedean Ammous）",
-  "url": "/books/"
+  "meta": "★ 8.4 · [黎] 赛费迪安·阿莫斯（Saifedean Ammous）",
+  "url": "https://book.douban.com/subject/35178904/",
+  "cover": "https://neodb.social/m/book/2022/04/296093142a-e349-43a3-a97a-ccfba0ab7125.jpg"
  },
  {
   "kind": "book",
@@ -2077,7 +2594,8 @@
   "title": "我在北京送快递",
   "text": "看完前面两个在佛山和北京送快递的章节后，后面写的有关在上海的和做过的其他工作章节弃读了。作者很真诚，干着劳累繁重的体力活还能保持独立思考，而且心态很乐观。",
   "meta": "★ 8.1 · 胡安焉",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/36150423/",
+  "cover": "https://neodb.social/m/item/doubanbook/2023/03/26/0ac4642d-4552-4a23-884e-5abc9d3f2864.jpg"
  },
  {
   "kind": "book",
@@ -2087,7 +2605,8 @@
   "title": "金钱心理学",
   "text": "大道至简，值得反复翻阅。",
   "meta": "★ 8.2 · [美] 摩根 · 豪泽尔",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/36415996/",
+  "cover": "https://neodb.social/m/item/doubanbook/2023/06/01/2170e21b-46af-43da-8303-8e4805f94745.jpg"
  },
  {
   "kind": "book",
@@ -2097,7 +2616,8 @@
   "title": "一本书看透股权架构",
   "text": "本书作者拥有律师、注册会计师、注册税务师执业经历，服务过联想控股、拉卡拉等百余家公司的股权设计项目。本书是其15年实战经验的系统总结。 本书四大特点： 1. 模型化 书中归纳了股权架构的9种应用模型，不仅可以让读者快速理…",
   "meta": "★ 9.1 · 李利威",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/33413106/",
+  "cover": "https://neodb.social/m/book/2021/09/165ba2eab9-6643-4d02-8f77-d2fb013c43bb.jpg"
  },
  {
   "kind": "book",
@@ -2107,7 +2627,8 @@
   "title": "重来",
   "text": "标题速览一遍就行了",
   "meta": "★ 8.2 · [美] 贾森·弗里德 [丹] 戴维·海涅迈尔·汉森",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/5320866/",
+  "cover": "https://neodb.social/m/book/2021/09/18e70e339b-dd83-4df0-9f6b-8c5b0a14825a.jpg"
  },
  {
   "kind": "book",
@@ -2117,7 +2638,8 @@
   "title": "挪威的森林",
   "text": "“哪里会有人喜欢孤独，不过是不喜欢失望。” ♦ 关于爱情、记忆、生死，和每个人心中寂静又纯洁的那一小片森林。 《挪威的森林》是村上春树代表作，也是他创作的第五部长篇小说，日本小说销量排行榜总榜第一，影响了一代又一代年轻人…",
   "meta": "★ 8.4 · [日] 村上春树",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/36344438/",
+  "cover": "https://neodb.social/m/item/goodreads/2023/08/01/2cb68b5f-0c8c-4576-86f8-9113f6bee0bf.jpg"
  },
  {
   "kind": "book",
@@ -2127,7 +2649,8 @@
   "title": "金钱博弈",
   "text": "近年来，私市股权投资逐渐走入大众视野，但很少有私市股权投资收购的交易被清晰、详细和深刻地描写过。这本书旨在填补这个空白。这本书讲述的是一起影响深远的重大收购交易：单伟建博士率领新桥的团队收购韩国银行。 当时在亚洲金融危机…",
   "meta": "★ 9.1 · 单伟建",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/35902211/",
+  "cover": "https://neodb.social/m/book/2022/05/312e8e5414-5260-4a82-a81b-5d64921b6c5b.jpg"
  },
  {
   "kind": "book",
@@ -2137,7 +2660,8 @@
   "title": "夜晚的潜水艇",
   "text": "★ 《亚洲周刊》2020年度十大小说 ★ 豆瓣读书2020年度中国文学（小说类）Top1 ★ 2021年宝珀理想国文学奖首奖作品 ★ 2020年单向街书店文学奖年度作品 ★ 首届pageone文学赏 首赏 仿佛鸟栖树，鱼…",
   "meta": "★ 8.3 · 陈春成",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/35005045/",
+  "cover": "https://neodb.social/m/book/2021/09/15e5228d29-f93c-4c99-84cc-af506997f071.jpg"
  },
  {
   "kind": "book",
@@ -2147,7 +2671,8 @@
   "title": "太白金星有点烦",
   "text": "天庭社畜太白金星的职场记，处处讽刺，这以后还咋正脸看《西游记》，一想到全是浊念。最后，太白金星真的转世为李白了吗？",
   "meta": "★ 9 · 马伯庸",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/36328704/",
+  "cover": "https://neodb.social/m/item/doubanbook/2023/05/29/cc933957-9ec9-4c69-a74d-23f7e3a52ef0.jpg"
  },
  {
   "kind": "book",
@@ -2157,7 +2682,8 @@
   "title": "被讨厌的勇气",
   "text": "知道很多的道理却依旧过不好这一生。我就似书中的青年一样，阿德勒心理学的很多观点初听就想排斥，说的什么东西，根本做不到嘛。原因论与目的论、接纳自己、人生课题、人生不是一条线，而是一个个刹那。",
   "meta": "★ 8.2 · [日] 岸见一郎 [日] 古贺史健",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/36150914/",
+  "cover": "https://neodb.social/m/book/2021/09/158e842e60-8b17-4c8d-b7e1-25f288e1d13e.jpg"
  },
  {
   "kind": "place",
@@ -2187,7 +2713,8 @@
   "title": "轻松主义",
   "text": "你是否觉得自己： ● 想做出更大的贡献，但缺乏精力？ ● 跑得更快了，但没有更接近自己的目标？ ● 面对职场内卷，在崩溃的边缘摇摇欲坠？ ● 生活中只剩关键的事，时间还是不够用？ 那么，《轻松主义》就是你的救星！ 《精要…",
   "meta": "★ 7.4 · [英] 格雷戈·麦吉沃恩",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/35799638/",
+  "cover": "https://neodb.social/m/book/2022/05/311190b445-440b-49b6-8394-5f43f3f206cb.jpg"
  },
  {
   "kind": "book",
@@ -2197,7 +2724,8 @@
   "title": "可能性的艺术",
   "text": "「内容简介」 一个和平“爆发”的年代？ 历史“终结论”的终结？ 国家能力从何而来？ 文明的冲突是一个过时的预言？ …… 面对林林总总的政治问题，作者带领我们以一种比较的视角，在民主问责和国家能力两个政治比较的核心维度下…",
   "meta": "★ 9.1 · 刘瑜",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/35819419/",
+  "cover": "https://neodb.social/m/item/doubanbook/2023/05/12/81a7b6c3-503a-4d5b-a8c5-20c64fb8a894.jpg"
  },
  {
   "kind": "book",
@@ -2207,7 +2735,8 @@
   "title": "金融的本质",
   "text": "本·伯南克著的《金融的本质》一书，延续伯南克擅长的通俗、直接的方式，汇集了伯南克关于美联储在应对金融危机时采取的诸多政策背后的金融思想，以及他的金融理念。 该书主要分为四部分，内容贯穿了美联储从1913年成立至此次金融危…",
   "meta": "★ 8 · [美] 本·伯南克",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/27046569/",
+  "cover": "https://neodb.social/m/item/doubanbook/2023/01/28/2fbd9102-ccac-472d-8532-fff0b7e50132.jpg"
  },
  {
   "kind": "place",
@@ -2257,7 +2786,8 @@
   "title": "罪与罚",
   "text": "无论是谁，都不应该为实现自己的理想而践踏他人的生命。不管希望实现理想的人，其理想有多么崇高，其追求的目标有多善，其关怀之指向是多少人的幸福；也不管被践踏之人的社会地位有多么低微卑贱，不管这些人的品性有多么恶劣，“英雄”都…",
   "meta": "★ 9.5 · [俄] 陀思妥耶夫斯基",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/35406615/",
+  "cover": "https://neodb.social/m/book/2021/12/032714e1d3-f595-4004-abe4-2ae0d2cd7417.jpg"
  },
  {
   "kind": "book",
@@ -2267,7 +2797,8 @@
   "title": "西线无战事",
   "text": "他于1918年10月阵亡。那天，整个前线寂静无声。军队指挥部战报上的记录仅有一句：西线无战事。",
   "meta": "★ 9.4 · [德] 埃里希·玛丽亚·雷马克",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/35272817/",
+  "cover": "https://neodb.social/m/book/2021/09/15049c03ce-1ab1-494b-ba25-a0311721eb98.jpg"
  },
  {
   "kind": "book",
@@ -2277,7 +2808,8 @@
   "title": "微尘",
   "text": "所谓的坚强，不过是真正的不幸没有降临在自己头上。",
   "meta": "★ 8.4 · 陈年喜",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/35585201/",
+  "cover": "https://neodb.social/m/book/2021/09/26df19d28c-7aa4-4ad5-a406-70cc7f5717c3.jpg"
  },
  {
   "kind": "book",
@@ -2287,7 +2819,8 @@
   "title": "告白",
   "text": "当伦理和正义出现分歧，你选择站在哪边？ “爱美的死并非意外，而是被我们班的学生杀害的。”故事以爱女死于校内的中学女教师在班会上的告白开始。这个单亲妈妈独自抚养着可爱的女儿，却在学校游泳池内发现四岁的女儿意外溺毙，经过私下…",
   "meta": "★ 8.8 · [日]湊佳苗",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/26681984/",
+  "cover": "https://neodb.social/m/book/2021/10/237c49b06d-5b3a-4a9e-a78a-3bc5f7640f0e.jpg"
  },
  {
   "kind": "book",
@@ -2297,7 +2830,8 @@
   "title": "蝲蛄吟唱的地方",
   "text": "◆2019全美现象级畅销小说。登上《纽约时报》《今日美国》、美国亚马逊、北美独立书店四大重量级畅销榜榜首；连续上榜超过57周。 ◆美国国内总销量已逾400万册。 ◆Goodreads上超过40万读者评论，仍保持4.51的…",
   "meta": "★ 8.7 · [美] 迪莉娅·欧文斯",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/34813209/",
+  "cover": "https://neodb.social/m/book/2021/09/15265fce4f-f012-44df-bf0b-d9683abd9c47.jpg"
  },
  {
   "kind": "place",
@@ -2317,7 +2851,8 @@
   "title": "献给阿尔吉侬的花束",
   "text": "声称能改造智能的科学实验在白老鼠阿尔吉侬身上获得了突破性的进展，下一步急需进行人体实验。个性和善、学习态度积极的心智障碍者查理·高登成为最佳人选。手术成功后，查理的智商从68跃升为185，然而那些从未有过的情绪和记忆也逐…",
   "meta": "★ 9.1 · [美] 丹尼尔·凯斯",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/26362836/",
+  "cover": "https://neodb.social/m/book/2021/09/152a683f39-9001-4143-8685-88d82921d571.jpg"
  },
  {
   "kind": "book",
@@ -2327,7 +2862,8 @@
   "title": "鱼翅与花椒",
   "text": "扶霞是我的好友，也是我认识的所有外国人中，非常了解中国烹饪的一位。这本屡获殊荣的《鱼翅与花椒》无疑是很多外国人写中国食物的书籍里极为鲜活有趣和精准的 。——陈晓卿（“舌尖上的中国”总导演） 这里是中国，一个奇妙的饮食大国…",
   "meta": "★ 8.3 · [英] 扶霞·邓洛普",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/30183051/",
+  "cover": "https://neodb.social/m/book/2021/09/15451e403e-9d77-4bba-9aac-66155a966128.jpg"
  },
  {
   "kind": "book",
@@ -2337,7 +2873,8 @@
   "title": "我的精神家园",
   "text": "一九九七年六月，王小波逝世两个月后，他的杂文自选集《我的精神家园》出版。这是第一版的封面。相比于2002版出版的《我的精神家园》纪念版来说，这一版本没有纪念文章，只收有王自己的文字。当时这本书，和九七年五月第一次在大陆出…",
   "meta": "★ 9.1 · 王小波",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/1014578/",
+  "cover": "https://neodb.social/m/book/2021/09/13281cd1a0-dec8-4f53-9cce-e9335419d814.jpg"
  },
  {
   "kind": "book",
@@ -2347,7 +2884,8 @@
   "title": "动物凶猛",
   "text": "他们逃课、泡妞、打群架，他们由于“不必学习那些后来注定要忘掉的无用的知识”而使自身的动物本能获得了空前的解放； 他们深知自己的未来已被框定于固定的范畴之内，所以他们一点也不担心自己的前程。“一切都无须争取，我只要等待，十…",
   "meta": "★ 8.3 · 王朔",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/1143694/",
+  "cover": "https://neodb.social/m/book/2021/09/15c08f9759-9562-4387-8156-32bc2afdfaed.jpg"
  },
  {
   "kind": "book",
@@ -2357,7 +2895,8 @@
   "title": "百年孤独",
   "text": "咬着牙将全书的字连起来读了一遍。暂时无法发表意见，以后再翻看。",
   "meta": "★ 9.3 · [哥伦比亚] 加西亚·马尔克斯",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/6082808/",
+  "cover": "https://neodb.social/m/book/2021/09/130e598f31-673c-4530-aa8d-87a59d783f8e.jpg"
  },
  {
   "kind": "book",
@@ -2367,7 +2906,8 @@
   "title": "历史深处的忧虑",
   "text": "通过实例故事来了解美国的民主与自由，美国人的生活方式和精神世界。一边看一边觉得悲哀，言论自由是何物。联想最近武汉八位“造谣者”，即使他们说的是实情，武汉局表示只是进行了训诫，并没有处罚。即使最高院为他们平反，可是终究换不…",
   "meta": "★ 9 · 林达",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/1027191/",
+  "cover": "https://neodb.social/m/book/2021/09/1649ce234e-94df-4061-8526-353fd9dc1235.jpg"
  },
  {
   "kind": "book",
@@ -2377,7 +2917,8 @@
   "title": "美丽新世界",
   "text": "反乌托邦三部曲之一。美丽新世界，人人都很幸福。想要的都能得到，得不到的从未想要。好几年前读过1984，那种全世界被压抑控制的气氛让人恐怖，但美丽新世界中这种幸福你想要吗，一出生就被设定好，没有思考没有自由。我们一直对19…",
   "meta": "★ 9.1 · [英] 阿道司·赫胥黎",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/27002046/",
+  "cover": "https://neodb.social/m/book/2021/09/150fba9fcf-580c-49f6-a047-3a16cf32df38.jpg"
  },
  {
   "kind": "place",
@@ -2397,7 +2938,8 @@
   "title": "秦谜",
   "text": "这是一段被秦始皇本人试图彻底删除的历史，即使是司马迁在《史记》中也只字未提。 在后世的文物发掘中，这段历史才一点点露出了零星的马脚，但从未有人能把这些零散的史料拼接起来，完成这幅对中国至关重要的历史拼图。 秦始皇到底在隐…",
   "meta": "★ 8.1 · 李开元",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/26388931/",
+  "cover": "https://neodb.social/m/book/2021/12/04faf52cc7-41d7-4fcc-b920-d3cd91c08a89.jpg"
  },
  {
   "kind": "book",
@@ -2407,7 +2949,8 @@
   "title": "巨人的陨落",
   "text": "每一个迈向死亡的生命都在热烈地生长",
   "meta": "★ 8.9 · [英]肯·福莱特",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/26698660/",
+  "cover": "https://neodb.social/m/book/2021/09/155e5d4341-720d-41c9-a0a7-7184aca0375e.jpg"
  },
  {
   "kind": "place",
@@ -2437,7 +2980,8 @@
   "title": "博弈论的诡计",
   "text": "博弈论就是在书上看着思考着好像是这么回事，把书一扔回到生活中立刻变为心理学经济学数学错综复杂我才懒得去用呢。",
   "meta": "★ 7.6 · 王春永 常博逸",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/2026086/",
+  "cover": "https://neodb.social/m/book/2021/12/09d4455ce5-f613-488f-ae4e-e1e56cce1eda.jpg"
  },
  {
   "kind": "book",
@@ -2447,7 +2991,8 @@
   "title": "统计数字会撒谎",
   "text": "在日常生活中我们常常被诸如“2013届毕业生平均月薪xx元”、“x地区2014年会计人员人均年终奖xx万”之类的报道迷惑，时刻感慨自己被平均。丫的，编出这些报道的人，敢公布你的样本数据吗？此书虽浅显，没有摆什么复杂的统计…",
   "meta": "★ 7.4 · [美] 达莱尔·哈夫",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/3595095/",
+  "cover": "https://neodb.social/m/book/2021/09/16ab1e8e18-b35e-4a53-88a8-ee542b6ad11b.jpg"
  },
  {
   "kind": "book",
@@ -2457,7 +3002,8 @@
   "title": "从你的全世界路过",
   "text": "一星都嫌多，读这种烂书真是浪费生命。故作文艺，Duang 矫了个情，活像七八年前的我。脑中浮现出一个个纯情小少年登上豆瓣点五星的画面，高分就是这样刷出来的！",
   "meta": "★ 6.9 · 张嘉佳",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/25747921/",
+  "cover": "https://neodb.social/m/book/2021/09/15a073bd7b-d960-45b7-96d3-033e6495866c.jpg"
  },
  {
   "kind": "book",
@@ -2467,7 +3013,8 @@
   "title": "解忧杂货店",
   "text": "现代人内心流失的东西，这家杂货店能帮你找回—— 僻静的街道旁有一家杂货店，只要写下烦恼投进卷帘门的投信口，第二天就会在店后的牛奶箱里得到回答。 因男友身患绝症，年轻女孩静子在爱情与梦想间徘徊；克郎为了音乐梦想离家漂泊，却…",
   "meta": "★ 8.5 · [日] 东野圭吾",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/25862578/",
+  "cover": "https://neodb.social/m/book/2021/09/15b35a9b1d-647e-487c-a6e4-6b072c09b812.jpg"
  },
  {
   "kind": "book",
@@ -2477,7 +3024,8 @@
   "title": "倾城之恋",
   "text": "一对现实庸俗的男女，在战争的兵荒马乱之中被命运掷骰子般地掷到了一起，于“一刹那”体会到了“一对平凡的夫妻”之间的“一点真心”⋯⋯张爱玲是作为中国现代文学史上的一位杰出作家，而不是作为一个怪人、异人而存在的。也许她将不仅仅…",
   "meta": "★ 8.5 · 张爱玲",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/1090043/",
+  "cover": "https://neodb.social/m/book/2021/09/15d8de7625-d31e-4b07-9ed8-c34edc3fdc98.jpg"
  },
  {
   "kind": "book",
@@ -2487,16 +3035,7 @@
   "title": "寻路中国",
   "text": "何伟笔下的中国，总是比绝大多数中国人看来都透彻，这是一个不停快速变化的国度，悖论的是，可能由于生活在其中，或过于热爱速度，中国人自己对这个魔幻现实主义的中国，有时看得还不如外国人清楚。 在这里，现实就很魔幻，一切都在以近…",
   "meta": "★ 9 · [美] 彼得·海斯勒",
-  "url": "/books/"
- },
- {
-  "kind": "book",
-  "ts": 1372844259,
-  "iso": "2013-07-03T09:37:39",
-  "label": "07.03 17:37",
-  "title": "刀锋",
-  "text": "最悲惨的人生莫过于是：当一切结束的时候，你发现自己倾尽一生追逐的，无非是一场虚无。对应书本外的生活，拉里、伊莎贝尔和艾略特三人，严正对应了我们人生中的三个决定了个人价值观的三个因素，分别是自我认同、欲望和社会期待，我们每…",
-  "meta": "★ 9 · [英] 毛姆",
-  "url": "/books/"
+  "url": "https://book.douban.com/subject/5414391/",
+  "cover": "https://neodb.social/m/book/2021/09/1503f443bd-0c91-424f-ab6d-15fbe72f4776.jpg"
  }
 ]

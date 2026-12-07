@@ -20,6 +20,10 @@
   已经出现过（哪怕只是被折叠进去的）就不重复放。
 
   只在首页渲染（home.html 里引用），其它页面完全不加载。
+
+  位置：图标统一挂在分割线左侧 12px 处，用一根 1px 短枝连回线上——
+  线本身始终完整，不在图标处断开。
+  悬停热区比图形大一圈（约 33×34），不必精准命中那枚 13px 的图标。
 */ -}}
 
 {{- $asset := resources.Get "timeline.json" -}}
@@ -44,13 +48,15 @@
   {{- end -}}
 {{- end -}}
 
-{{- /* 同类型连续超过 3 条就折叠，所以先按时间排完再分组，最后才截断。 */ -}}
+{{- /* 同类型连续第 3 条起就折叠：一次连续最多占 3 格——前两条各占一格，
+       第 3 条起全归进同一枚省略号（组里可能只有 1 条，渲染处换一套措辞）。
+       所以先按时间排完再分组，最后才截断。 */ -}}
 {{- /* 线上最多 11 枚（含兜底）：枚数由脚本按视口高度均分，间距不会松到
        散架，也不会挤成一串。兜底要占位，所以时间窗得先让出来——先按 11 条
        试算缺哪些类别，缺几类就把时间窗减几条；减掉尾巴上那一条可能又让某个
        类别消失，所以再核一遍，一直减到不再变为止。 */ -}}
 {{- $cap := 11 -}}
-{{- $kinds := slice "post" "move" "place" "book" "movie" "memo" -}}
+{{- $kinds := slice "post" "move" "place" "book" "movie" "memo" "music" -}}
 {{- $sorted := sort $items "ts" "desc" -}}
 
 {{- $rows := slice -}}
@@ -64,15 +70,17 @@
     {{- $prev = $k -}}
     {{- $run = 1 -}}
   {{- end -}}
-  {{- if le $run 3 -}}
+  {{- if le $run 2 -}}
     {{- $rows = $rows | append (dict "kind" $k "items" (slice .)) -}}
-  {{- else if eq $run 4 -}}
-    {{- /* 第 4 条开一个新的「省略号」行，后面同类的都往这一行里塞 */ -}}
-    {{- $rows = $rows | append (dict "kind" $k "items" (slice .)) -}}
+  {{- else if eq $run 3 -}}
+    {{- /* 第 3 条起开一枚省略号，后面同类的都往这一行里塞。
+           collapsed 标记不能省：组里只剩 1 条时 items 的长度骗不过模板，
+           得靠它知道「这已经是折叠组了」。 */ -}}
+    {{- $rows = $rows | append (dict "kind" $k "items" (slice .) "collapsed" true) -}}
   {{- else -}}
     {{- $lastIdx := sub (len $rows) 1 -}}
     {{- $grow := (index $rows $lastIdx).items | append . -}}
-    {{- $rows = (first $lastIdx $rows) | append (dict "kind" $k "items" $grow) -}}
+    {{- $rows = (first $lastIdx $rows) | append (dict "kind" $k "items" $grow "collapsed" true) -}}
   {{- end -}}
 {{- end -}}
 
@@ -128,12 +136,13 @@
   "place" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.8c4.3-4.1 6.4-7.3 6.4-10.1a6.4 6.4 0 1 0-12.8 0c0 2.8 2.1 6 6.4 10.1z"/><circle cx="12" cy="10.4" r="2.3"/></svg>`
   "book" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.9C10.4 5.4 8.4 4.9 4.4 4.9v12.3c4 0 6 .5 7.6 2 1.6-1.5 3.6-2 7.6-2V4.9c-4 0-6 .5-7.6 2z"/><path d="M12 6.9v12.3"/></svg>`
   "movie" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="5.2" width="17.6" height="12.6" rx="2.1"/><path d="M10.4 9.4 15 11.5l-4.6 2.1z"/></svg>`
+  "music" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.5V5.4l10.4-1.9v11.1"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.9" cy="14.6" r="2.5"/></svg>`
   "more" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5.6" r="1.72" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.72" fill="currentColor" stroke="none"/><circle cx="12" cy="18.4" r="1.72" fill="currentColor" stroke="none"/></svg>`
 -}}
 
-{{- $name := dict "memo" "哔哔" "post" "文章" "move" "运动" "place" "足迹" "book" "阅读" "movie" "观影" -}}
+{{- $name := dict "memo" "哔哔" "post" "文章" "move" "运动" "place" "足迹" "book" "阅读" "movie" "观影" "music" "红心" -}}
 {{- /* 省略号那枚收起来的都是同一类，点它就跳到那个类的列表页 */ -}}
-{{- $index := dict "memo" "/bb/" "post" "/posts/" "move" "/exercise/" "place" "/footprints/" "book" "/books/" "movie" "/movies/" -}}
+{{- $index := dict "memo" "/bb/" "post" "/posts/" "move" "/exercise/" "place" "/footprints/" "book" "/books/" "movie" "/movies/" "music" "https://music.163.com/" -}}
 {{- /* 图片角标：和哔哔条目里那枚相机按钮同一套图形 */ -}}
 {{- $picIcon := `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 4.5-4.5 3.5 3 2.5-2.5 5.5 5"/></svg>` -}}
 
@@ -165,20 +174,43 @@
   .tl-item[data-kind=place]{--tl-c:#c2410c}  /* 砖橘 · 23° */
   .tl-item[data-kind=book]{--tl-c:#a8206a}   /* 玫紫 · 330° */
   .tl-item[data-kind=movie]{--tl-c:#7c3aed}  /* 紫 · 275° */
+  /* 红心只能借「红」：环上六个位置已经排满（23/78/174/245/275/330），
+     唯一还能放下的是 350 一带的正红，和足迹那枚砖橘差 30°——一个偏冷、一个偏橙，
+     实际同框时靠明度也能分开。
+     试过用低饱和的墨色（不占色相环），不行：图标是 1.9px 细描边，抗锯齿之后
+     墨色会被稀释成浅灰，视觉重量比六枚彩色都轻，看着像失效的图标。 */
+  .tl-item[data-kind=music]{--tl-c:#b0243a}
 
-  /* 节点本身透明：没有底板、没有外圈。竖线要在图标处断开，只能靠底下这层
-     和正文同色的柔边 —— 否则 2px 的黑线会从气泡图标中间穿过去。 */
+  /* 图标一律挂在线的左侧、整齐排成一条，离线的距离统一是 12px。
+     早先是把图标居中、再拿一块纸面同色的 17px 圆把线挖掉——线于是被切成
+     一段段长短不齐的线段。改成外挂之后，那条 2px 的结构线从上到下完整不断，
+     图标读成「挂在页边的一条注记」，也不再需要任何挖空。
+     12px 是量出来的：左边那 30px 空白里还压着菜单的一排 • 标点，再远
+     （试过 17px）图标就挤进标点那一竖列，像菜单有了两套记号；再近就贴住线。
+     也试过左右交替、左栏内深浅交替，都不如一条直的干净，已弃。 */
   .tl-node{
+    --tl-off:12px;   /* 图标中心离线的距离，全行统一 */
     position:relative; display:grid; place-items:center; width:18px; height:18px;
     margin:0; padding:0; border:0; background:transparent;
     color:color-mix(in srgb, var(--tl-c) 88%, var(--muted, #707673));
-    text-decoration:none; cursor:pointer; transform:translateX(-50%);
+    text-decoration:none; cursor:pointer;
+    transform:translateX(calc(-50% - var(--tl-off)));
     transition:color .16s ease, transform .16s ease;
   }
+  /* 一根 1px 短枝把图标和线接起来。没有这根枝，图标就只是漂在线的旁边，
+     和分割线没有一点关系；有了它才读成同一个物件。枝长由进深算出（5.5px）。 */
   .tl-node::before{
-    content:""; position:absolute; left:50%; top:50%; width:17px; height:17px;
-    border-radius:50%; background:var(--page-bg, #fafafa); transform:translate(-50%, -50%);
-    z-index:-1;
+    content:""; position:absolute; left:calc(50% + 6.5px); top:50%;
+    width:calc(var(--tl-off) - 6.5px); height:1px;
+    background:color-mix(in srgb, var(--muted, #707673) 62%, transparent);
+    transition:background .16s ease;
+  }
+  /* 悬停热区比图标本身大一圈：图形只有 13px，非要正中才算悬停太苛。
+     这块透明热区上下各撑 8px（相邻行最小间距 31px，再大就会叠住），
+     外侧收 6px，朝线那侧按进深补到线上为止，不往正文里探。整块约 33×34。 */
+  .tl-node::after{
+    content:""; position:absolute; top:-8px; bottom:-8px; left:-6px;
+    right:calc(9px - var(--tl-off));
   }
   .tl-node svg{
     width:13px; height:13px; display:block; overflow:visible;
@@ -187,8 +219,12 @@
   }
   .tl-node:hover, .tl-node:focus-visible{
     color:var(--tl-c);
-    transform:translateX(-50%) scale(1.16);
+    transform:translateX(calc(-50% - var(--tl-off))) scale(1.16);
     outline:none;
+  }
+  /* 悬停时短枝跟着回到类型色，图标、枝、线在那一瞬连成一条 */
+  .tl-node:hover::before, .tl-node:focus-visible::before{
+    background:color-mix(in srgb, var(--tl-c) 62%, transparent);
   }
   .tl-node:focus-visible{outline:2px solid var(--tl-c); outline-offset:3px; border-radius:3px}
   /* 折叠节点不是一条记录而是一组，压暗一点，和真记录区分开 */
@@ -204,9 +240,40 @@
   }
 
   /* ------------------------------ 悬停浮窗 ------------------------------ */
-  /* 圆角卡片 + 左侧一个指向图标的小三角，没有描边，只靠影子浮起来。 */
+  /* 七类卡片共用同一个宽度（就是 .tl-pop 里的 min(300px, 34vw)）。
+     早先红心只有两行、为了不空掉半张收窄到 232px，书影为放封面放宽到 340px，
+     结果一列浮窗宽窄交错，扫一眼像没对齐。现在统一，封面改为从文字列里让出来。 */
+  /* 红心的边框减一档：卡片描边是类型色 62%，青色靛蓝那样用没问题，正红在浅底上
+     对比太高，整张卡会泛出粉色，和版面的黑白灰打架。 */
+  .tl-item[data-kind=music] .tl-pop,
+  .tl-item[data-kind=music] .tl-pop::before{
+    border-color:color-mix(in srgb, var(--tl-c) 38%, transparent);
+  }
+  /* 书、影、红心的封面不做独立图片元素，而是铺成卡片右侧的一整块背景：
+     上下贴满（高度天然等于卡片高度，不用算宽高比），左边用一道线性遮罩淡出，
+     所以看不到「一块图贴在卡上」的硬边，像是卡片自己透出来的一层色。
+     blur 只留 3px：再糊就只剩色团，再清就成了贴图。 */
+  .tl-pop.has-cv{--cv-w:min(40%, 126px)}
+  .tl-pop.has-cv::after{
+    content:""; position:absolute; top:0; right:0; bottom:0; z-index:0;
+    width:var(--cv-w); border-radius:0 14px 14px 0;
+    background-image:var(--cv); background-size:cover; background-position:center;
+    opacity:.94;
+    -webkit-mask-image:linear-gradient(to right,
+      transparent 0, rgba(0, 0, 0, .45) 26%, #000 66%);
+    mask-image:linear-gradient(to right,
+      transparent 0, rgba(0, 0, 0, .45) 26%, #000 66%);
+    pointer-events:none;
+  }
+  /* 文字列让出同一段宽度，标题不会压到封面那块上 */
+  .tl-pop.has-cv .tl-pop-c{padding-right:var(--cv-w)}
+  /* 圆角卡片 + 左侧一个指向图标的小三角，没有描边，只靠影子浮起来。
+     卡片从线的右侧 5px 处起步（早先是 21px，那是图标还在线上时的距离）：
+     它现在挂的是「那一行」，不是那颗图标——小尖尖端正好落在分割线上，
+     加上左边那根短枝，图标与卡片仍然属于同一条记录。
+     再往左挪就会盖住这条 2px 黑线，磨砂底透出线来会糊成一片脏印子。 */
   .tl-pop{
-    position:absolute; left:21px; top:-6px; width:min(300px, 34vw);
+    position:absolute; left:6px; top:-6px; width:min(300px, 34vw);
     padding:14px 17px 15px; border-radius:15px;
     /* 磨砂玻璃：本身半透明 + 背后来一层模糊，卡片后面的正文会化成色块，
        文字仍然压在实色上，所以可读性不受影响。 */
@@ -272,8 +339,14 @@
     font-variant-numeric:tabular-nums;
   }
   .tl-pop-k b{font-weight:600; color:var(--tl-c); letter-spacing:.04em}
+  /* 「较早」原先靠 margin-left:auto 飘到类型行最右端，正好落在封面那块上，
+     压在色块里几乎看不清。改成紧跟日期的一个小尾巴：前面一根淡竖线分隔，
+     字号再小一档，读起来是「红心 12.07 20:38 │ 较早」。 */
+  /* 「较早」仍在类型行最右端。它其实落不到封面那块上：文字列右侧让出了
+     和封面同宽的 padding，它推到的是白区右边缘，所以不需要任何底色托底
+     （之前那层半透明白底在卡上就是一块膏药）。字色沿用最淡那一档即可。 */
   .tl-pop-k .tl-earlier{
-    margin-left:auto; padding-left:8px; font-size:10px; letter-spacing:.06em;
+    margin-left:auto; padding-left:8px; font-size:10px; letter-spacing:.05em;
     color:var(--faint, #9ba09d);
   }
   .tl-pop-t{
@@ -289,6 +362,16 @@
   }
   .tl-pop-meta{margin:7px 0 0; font-size:11.5px; color:var(--faint, #9ba09d); font-variant-numeric:tabular-nums}
   .tl-pop-meta:empty{display:none}
+  /* 当日身体状态：压在运动浮窗最底下，靠一道分隔线把它和记录本身隔开。
+     试过用类型色染色，不行——那行绿比 km / bpm 还亮，读起来像这次跑步的成绩，
+     而它其实是那一天的整体状态。所以用和 meta 同一档的灰，只让分隔线说明
+     「这是另一回事」。 */
+  .tl-pop-w{
+    margin:9px 0 0; padding-top:7px; font-size:11.5px; line-height:1.5;
+    color:var(--faint, #9ba09d);
+    border-top:1px solid color-mix(in srgb, var(--muted, #707673) 30%, transparent);
+    font-variant-numeric:tabular-nums;
+  }
 
   /* 图片张数：相机图标 + 角标，和哔哔条目里那枚按钮一样挂着数字 */
   .tl-pic{
@@ -340,26 +423,35 @@
     {{- range $top -}}
     {{- $k := .kind -}}
     {{- $who := index $name $k | default "动态" -}}
-    {{- $many := gt (len .items) 1 -}}
+    {{- $many := or (gt (len .items) 1) (default false .collapsed) -}}
     {{- $isFb := default false .fallback -}}
     {{- $cls := cond $isFb "tl-item is-fallback" "tl-item" -}}
     {{- if and $isFb (eq $idx $fbFrom) -}}{{- $cls = printf "%s is-fb-first" $cls -}}{{- end -}}
     {{- if $many -}}
       {{- $n := len .items -}}
-      {{- $where := printf "%s 等 %d 条 · 已折叠" $who $n -}}
+      {{- /* 组里只剩 1 条时不能说「已折叠」——那一条本来就露在外面，
+             只是位置被压到了省略号上，换成「较早 1 条」。 */ -}}
+      {{- $cnt := printf "%d 条 · 已折叠" $n -}}
+      {{- $where := printf "%s等 %d 条 · 已折叠" $who $n -}}
+      {{- if eq $n 1 -}}
+        {{- $cnt = "较早 1 条" -}}
+        {{- $where = printf "%s · 较早 1 条" $who -}}
+      {{- end -}}
       <li class="{{ $cls }} is-more" data-kind="{{ $k }}" data-count="{{ $n }}">
-        <a class="tl-node" href="{{ index $index $k | default "/" }}" aria-label="{{ $where }}">
+        <a class="tl-node" href="{{ index $index $k | default "/" }}"{{ if hasPrefix (index $index $k) "http" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ $where }}">
           {{ index $icon "more" | safeHTML }}
         </a>
         <div class="tl-pop" role="tooltip">
           <div class="tl-pop-c">
-            <div class="tl-pop-k"><b>{{ $who }}</b><span>{{ $n }} 条 · 已折叠</span></div>
+            <div class="tl-pop-k"><b>{{ $who }}</b><span>{{ $cnt }}</span></div>
             {{- range first 4 .items -}}
             <p class="tl-mrow"><i>{{ .label }}</i><span>{{ .title }}</span></p>
             {{- end -}}
+            {{- /* 组里只有 1 条时不写这句：那一条已经完整列在上面了，
+                   没有「全部」可看，多一行只显得卡片空。 */ -}}
             {{- if gt $n 4 -}}
             <p class="tl-mmore">还有 <em>{{ sub $n 4 }}</em> 条，点开看全部</p>
-            {{- else -}}
+            {{- else if gt $n 1 -}}
             <p class="tl-mmore">点开看全部</p>
             {{- end -}}
           </div>
@@ -369,10 +461,10 @@
       {{- range .items -}}
       {{- $earlier := cond $isFb "较早的 · " "" -}}
       <li class="{{ $cls }}" data-kind="{{ $k }}"{{ if $isFb }} data-fallback="1"{{ end }}>
-        <a class="tl-node" href="{{ .url }}" aria-label="{{ $earlier }}{{ $who }}：{{ .label }} {{ .title }}">
+        <a class="tl-node" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ $earlier }}{{ $who }}：{{ .label }} {{ .title }}">
           {{ index $icon $k | default (index $icon "post") | safeHTML }}
         </a>
-        <div class="tl-pop" role="tooltip">
+        <div class="tl-pop{{ if .cover }} has-cv{{ end }}" role="tooltip"{{ if .cover }} style="--cv:url('{{ .cover }}')"{{ end }}>
           {{- if eq $k "move" -}}
             {{- with .track -}}
             <div class="tl-pop-bg" aria-hidden="true"><svg viewBox="0 0 300 92" preserveAspectRatio="none">
@@ -397,7 +489,9 @@
               <p class="tl-pop-x">{{ $text }}</p>
             {{- end -}}
             {{- with .meta }}<p class="tl-pop-meta">{{ . }}</p>{{ end }}
+            {{- if eq $k "move" -}}{{- with .wellness }}<p class="tl-pop-w">当日 {{ . }}</p>{{ end }}{{- end -}}
           </div>
+          {{- /* 封面走 .tl-pop.has-cv::after 的背景层，这里不再输出 img。 */ -}}
         </div>
       </li>
       {{- end -}}

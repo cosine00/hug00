@@ -22,6 +22,13 @@ const PER_KIND = 40;
 
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
+/** 可选数据源：文件不存在就当作「这一类还没接上」，不让构建挂掉。
+ *  红心与身体指标是定时抓来的，cookie 过期、接口抽风、Actions 没跑成功时，
+ *  最坏的结果应该是这两类暂时消失，而不是整站构建失败。 */
+const readOpt = (p, dflt) => {
+  try { return read(p); } catch { return dflt; }
+};
+
 /** Markdown 压成一行纯文本：图片、链接、标题符号、行内代码全去掉。 */
 function plain(md) {
   return String(md || '')
@@ -56,7 +63,7 @@ function imageCount(md) {
   return md_.length + html.length;
 }
 
-const KIND_LABEL = { memo: '哔哔', move: '运动', place: '足迹', book: '阅读', movie: '观影' };
+const KIND_LABEL = { memo: '哔哔', move: '运动', place: '足迹', book: '阅读', movie: '观影', music: '红心' };
 
 /** 秒级时间戳 → ISO8601（模板按字符串排序，统一成同一格式才可比） */
 const iso = (sec) => new Date(sec * 1000).toISOString().slice(0, 19);
@@ -197,6 +204,25 @@ function trackPath(polyline) {
   };
 }
 
+/* ------------------------- 身体指标（wellness） -------------------------
+   来自 intervals.icu 的 /wellness，一天一条：ctl 是 42 天加权平均出来的「体能」，
+   atl 是 7 天的「疲劳」，hrv / restingHR 是当天的测量值。
+
+   它不进时间线做节点——那是一天一条的曲线，摆成节点只会把事件淹掉。
+   这里只把它按日期索引起来，挂到同一天的运动记录上，做成浮窗里的注脚。 */
+const wellness = readOpt('assets/wellness.json', {});
+
+function wellnessLine(date) {
+  const w = wellness[date];
+  if (!w) return '';
+  const bits = [];
+  if (w.ctl != null) bits.push(`体能 ${Math.round(w.ctl)}`);
+  if (w.atl != null) bits.push(`疲劳 ${Math.round(w.atl)}`);
+  if (w.hrv != null) bits.push(`HRV ${Math.round(w.hrv)}`);
+  if (w.rhr != null) bits.push(`静息 ${Math.round(w.rhr)}`);
+  return bits.join(' · ');
+}
+
 /** 两个来源的文件有重叠记录，按 run_id 去重，否则同一次跑步会在浮窗里出现两遍。 */
 const moveMap = new Map();
 for (const a of [...read('assets/activities.json'), ...read('assets/act.json')]) {
@@ -214,7 +240,7 @@ const moves = [...moveMap.values()]
     const type = TYPE_CN[a.type] || a.type || '运动';
     const km = a.distance ? `${(a.distance / 1000).toFixed(2)} km` : '';
     const bits = [km, sec ? hhmmss(sec) : '', a.average_heartrate ? `${a.average_heartrate} bpm` : ''].filter(Boolean);
-    return {
+    const item = {
       kind: 'move',
       ts,
       iso: ts ? iso(ts) : '',
@@ -226,6 +252,11 @@ const moves = [...moveMap.values()]
       url: `/exercise/?run=${a.run_id}`,
       track: trackPath(a.summary_polyline) || '',
     };
+    // 同一天的身体状态：没接上 wellness.json 就不写这个键，
+    // 否则时间线文件里会平白多出几十行空字符串，每次 diff 都是噪音
+    const day = wellnessLine(local.slice(0, 10));
+    if (day) item.wellness = day;
+    return item;
   })
   .filter((x) => x.ts)
   .sort((a, b) => b.ts - a.ts)
@@ -276,7 +307,8 @@ function douban(file, kind, page) {
   const rows = parseCSV(fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/^\uFEFF/, ''));
   const head = rows[0] || [];
   const at = (name) => head.indexOf(name);
-  const [iT, iS, iR, iC, iI, iCard] = ['title', 'star_time', 'rating', 'comment', 'intro', 'card'].map(at);
+  const [iT, iS, iR, iC, iI, iCard, iPos, iUrl] =
+    ['title', 'star_time', 'rating', 'comment', 'intro', 'card', 'poster', 'url'].map(at);
 
   return rows.slice(1)
     .filter((r) => r.length > 5 && r[iT] && r[iS])
@@ -289,7 +321,7 @@ function douban(file, kind, page) {
         ? card[0]
         : [card[0], (card[1] || '').split(/\s+/)[0]].filter(Boolean).join(' · ');
       const rating = String(r[iR] || '').trim();
-      return {
+      const item = {
         kind,
         ts,
         iso: ts ? iso(ts) : '',
@@ -297,8 +329,13 @@ function douban(file, kind, page) {
         title: r[iT],
         text: clip(plain(r[iC] || r[iI] || ''), 110),
         meta: [rating ? `★ ${rating}` : '', who].filter(Boolean).join(' · '),
-        url: page,
+        // 点节点直接去豆瓣那条目：CSV 的 url 是权威地址，缺失时才退回站内列表页
+        url: String(r[iUrl] || '').trim() || page,
       };
+      // 封面只在确实有图时才写键，缺图的条目不要留一个空字符串进 timeline.json
+      const cover = String(r[iPos] || '').trim();
+      if (cover) item.cover = cover;
+      return item;
     })
     .filter((x) => x.ts)
     .sort((a, b) => b.ts - a.ts)
@@ -308,14 +345,41 @@ function douban(file, kind, page) {
 const books = douban('assets/data/douban/book.csv', 'book', '/books/');
 const movies = douban('assets/data/douban/movie.csv', 'movie', '/movies/');
 
-const out = [...memos, ...moves, ...places, ...books, ...movies].sort((a, b) => b.ts - a.ts);
+/* ------------------------------ 红心 ------------------------------
+   网易云的「我喜欢的音乐」，由 scripts/fetch-timeline-sources.mjs 抓成
+   assets/music.json。字段只要四样：收藏时间、歌名、歌手（专辑可选）、歌曲页地址。
+   一首一条，不按天合并——用户明确要的是「每首一条」。 */
+const music = readOpt('assets/music.json', [])
+  .map((m) => {
+    const ts = Number(m.ts) || 0;
+    const songId = m.songId ? String(m.songId) : '';
+    const item = {
+      kind: 'music',
+      ts,
+      iso: ts ? iso(ts) : '',
+      label: ts ? label(ts) : '',
+      title: m.title || '未知曲目',
+      text: '',
+      meta: [m.artist, m.album].filter(Boolean).join(' · '),
+      // 站外：点进去就是网易云那一首歌，模板里会补 target
+      url: m.url || (songId ? `https://music.163.com/#/song?id=${songId}` : 'https://music.163.com/'),
+    };
+    if (m.cover) item.cover = m.cover;
+    return item;
+  })
+  .filter((x) => x.ts)
+  .sort((a, b) => b.ts - a.ts)
+  .slice(0, PER_KIND);
+
+const out = [...memos, ...moves, ...places, ...books, ...movies, ...music].sort((a, b) => b.ts - a.ts);
 
 const file = path.join(ROOT, 'assets/timeline.json');
 fs.writeFileSync(file, JSON.stringify(out, null, 1), 'utf8');
 
 console.log(
-  `哔哔 ${memos.length} · 运动 ${moves.length} · 足迹 ${places.length} · 阅读 ${books.length} · 观影 ${movies.length} → 合计 ${out.length} 条`,
+  `哔哔 ${memos.length} · 运动 ${moves.length} · 足迹 ${places.length} · 阅读 ${books.length} · 观影 ${movies.length} · 红心 ${music.length} → 合计 ${out.length} 条`,
 );
+console.log(`身体指标覆盖 ${Object.keys(wellness).length} 天，挂到运动记录上`);
 console.log(`最新 12 条：`);
 out.slice(0, 12).forEach((x) => console.log(`  ${x.iso}  [${KIND_LABEL[x.kind]}] ${x.title} — ${x.meta}`));
 console.log(`已写入 ${path.relative(ROOT, file)}`);

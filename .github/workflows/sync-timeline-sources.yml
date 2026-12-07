@@ -1,0 +1,100 @@
+name: Sync Timeline Sources
+
+# 定时抓两类 Hugo 自己算不出来的数据，落成 assets/music.json 与 assets/wellness.json。
+# 构建期不碰凭证：Vercel 只读仓库里的文件，抓不到就沿用上一版，站点不会挂。
+#
+# 需要配的 secrets（Settings → Secrets and variables → Actions）：
+#   INTERVALS_API_KEY      intervals.icu → Settings → Developer 里生成
+#   INTERVALS_ATHLETE_ID   i 开头那串，个人页 URL 里能看到
+#   NETEASE_COOKIE         浏览器里整条 cookie，至少含 MUSIC_U
+#   NETEASE_UID            可选，不填就从 /login/status 读
+#   GH_PAT                 已有（另一个 workflow 也在用），用来推送提交
+#
+# 上面四项任一没配，对应那一步会打印 warning 后跳过，不会让整个 job 变红。
+
+on:
+  workflow_dispatch: # 也可以手动跑一次
+  schedule: # cron 是 UTC：01:17 = 北京时间 09:17
+    - cron: '17 1 * * *'
+
+concurrency:
+  group: sync-timeline-sources
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # ---------------------------------------------------------------- 身体指标
+      - name: Fetch wellness (intervals.icu)
+        continue-on-error: true
+        env:
+          INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
+          INTERVALS_ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
+        run: |
+          if [ -z "$INTERVALS_API_KEY" ] || [ -z "$INTERVALS_ATHLETE_ID" ]; then
+            echo "::warning::没有 INTERVALS_API_KEY / INTERVALS_ATHLETE_ID，跳过身体指标"
+            exit 0
+          fi
+          node scripts/fetch-timeline-sources.mjs --wellness
+
+      # ---------------------------------------------------------------- 红心
+      - name: Start NeteaseCloudMusicApi
+        continue-on-error: true
+        env:
+          NETEASE_COOKIE: ${{ secrets.NETEASE_COOKIE }}
+        run: |
+          if [ -z "$NETEASE_COOKIE" ]; then
+            echo "::warning::没有 NETEASE_COOKIE，跳过红心"
+            exit 0
+          fi
+          # 这个服务只做 weapi 加密的转发，登录态由每条请求的 ?cookie= 带进去
+          npx -y NeteaseCloudMusicApi@latest > /tmp/ncm.log 2>&1 &
+          for i in $(seq 1 30); do
+            sleep 2
+            if curl -sf -o /dev/null "http://127.0.0.1:3000/login/status"; then
+              echo "API 已就绪（等了 $((i * 2)) 秒）"
+              exit 0
+            fi
+          done
+          echo "::warning::网易云 API 60 秒内没起来，跳过红心"
+          tail -40 /tmp/ncm.log || true
+
+      - name: Fetch liked songs (netease)
+        continue-on-error: true
+        env:
+          NETEASE_COOKIE: ${{ secrets.NETEASE_COOKIE }}
+          NETEASE_UID: ${{ secrets.NETEASE_UID }}
+          NETEASE_API_BASE: http://127.0.0.1:3000
+        run: |
+          if [ -z "$NETEASE_COOKIE" ]; then
+            echo "::warning::没有 NETEASE_COOKIE，跳过红心"
+            exit 0
+          fi
+          node scripts/fetch-timeline-sources.mjs --music
+
+      # ---------------------------------------------------------------- 提交
+      - name: Rebuild timeline.json
+        run: node scripts/build-timeline.mjs
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A assets
+          if git diff --cached --quiet; then
+            echo "数据没有变化，不提交"
+            exit 0
+          fi
+          git commit -m "chore(data): sync timeline sources"
+          git push
