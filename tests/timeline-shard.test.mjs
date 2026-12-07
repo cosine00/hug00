@@ -329,3 +329,47 @@ test('浮窗头部一行：日期带上时分也不许折行（曾把「观影�
   /* 带封面的卡片宽度比别家少一截，靠借回 6px（封面左缘是渐隐透明区）才装得下。 */
   assert.match(html, /\.tl-pop\.has-cv \.tl-pop-k\{margin-right:-6px\}/, '带封面的头部行没有借回那 6px');
 });
+
+test('序号只在滚动过之后才出现：首屏与刚切进来的类型都先空着', { skip }, () => {
+  const html = fs.readFileSync(IDX, 'utf8');
+  const script = html.slice(html.indexOf('var ORDER'));
+  assert.match(script, /var idxOn = false;/, '缺少「是否已经滚动过」的标记');
+  /* 画序号时两个条件都要看：首屏态、以及有没有滚动过。 */
+  const paint = script.slice(script.indexOf('function paintIndex('), script.indexOf('function commit('));
+  assert.match(paint, /initMode \|\| !idxOn/, 'paintIndex 没有同时看首屏态与滚动标记');
+  assert.match(paint, /\? '' : String\(base \+ i \+ 1\)/, '序号没有在未滚动时留空');
+  /* 推进/回退都算「滚动过」 */
+  for (const fn of ['older', 'newer']) {
+    const body = script.slice(script.indexOf('function ' + fn + '('), script.indexOf('function ' + (fn === 'older' ? 'newer' : 'reset') + '('));
+    assert.match(body, /idxOn = true;/, `${fn} 没有把序号亮出来`);
+    // 位置没变就别亮：闸门仍在最前面
+    assert.ok(body.indexOf('if (!can') < body.indexOf('idxOn = true;'), `${fn} 的顺序不对：先亮序号再判断能不能滚`);
+  }
+  /* 重置与换类型把它收起来 */
+  assert.match(script.slice(script.indexOf('function reset('), script.indexOf('function syncArrows(')), /idxOn = false;/,
+    '重置后序号没有收起来');
+  assert.match(script.slice(script.indexOf('function switchKind('), script.indexOf('function blurList(')), /idxOn = false;/,
+    '切换类型后序号没有收起来');
+});
+
+test('序号只在滚动过之后才出现：首屏与刚切进来的类型都先空着', { skip }, () => {
+  const html = fs.readFileSync(IDX, 'utf8');
+  const script = html.slice(html.indexOf('var ORDER'));
+  assert.match(script, /var idxOn = false;/, '缺少「是否已经滚动过」的标记');
+  /* 画序号时两个条件都要看：首屏态、以及有没有滚动过。 */
+  const paint = script.slice(script.indexOf('function paintIndex('), script.indexOf('function commit('));
+  assert.match(paint, /initMode \|\| !idxOn/, 'paintIndex 没有同时看首屏态与滚动标记');
+  assert.match(paint, /\? '' : String\(base \+ i \+ 1\)/, '序号没有在未滚动时留空');
+  /* 推进/回退都算「滚动过」 */
+  for (const fn of ['older', 'newer']) {
+    const body = script.slice(script.indexOf('function ' + fn + '('), script.indexOf('function ' + (fn === 'older' ? 'newer' : 'reset') + '('));
+    assert.match(body, /idxOn = true;/, `${fn} 没有把序号亮出来`);
+    // 位置没变就别亮：闸门仍在最前面
+    assert.ok(body.indexOf('if (!can') < body.indexOf('idxOn = true;'), `${fn} 的顺序不对：先亮序号再判断能不能滚`);
+  }
+  /* 重置与换类型把它收起来 */
+  assert.match(script.slice(script.indexOf('function reset('), script.indexOf('function syncArrows(')), /idxOn = false;/,
+    '重置后序号没有收起来');
+  assert.match(script.slice(script.indexOf('function switchKind('), script.indexOf('function blurList(')), /idxOn = false;/,
+    '切换类型后序号没有收起来');
+});

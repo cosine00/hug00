@@ -38,14 +38,16 @@
     · 首屏往下滚 / 点下箭头 → 进 HIST 的索引 0（这一步不推进）；
     · 再往下 → 从索引 0 逐格（或按箭头一次 5 格）推进；
     · 回到索引 0 再往上 → 切回首屏（索引 0 本身是有效的一屏，不跳过）；
-    · 只有离开首屏、进入 HIST 或某一类之后，才出现序号和重置按钮。
+    · 只有离开首屏、进入 HIST 或某一类之后，才出现重置按钮。
   这样折叠组里的记录一条都不会被跨过去，也不用靠「首屏覆盖了几条」去猜锚点。
 
   序号
   ────
   线右那列数字是「这条动态在当前序列里的第几条」，从 1 起，跟着节点一起换、
   一起动；跨分片不会重编号。首屏不显示——折叠 + 兜底的展示序列里，编号没有
-  意义（一枚省略号代表好几条）。
+  意义（一枚省略号代表好几条）。另外，刚切进来还没滚动的那一屏也不显示：
+  无论首屏的 11 枚还是某一类的前 11 枚，序号都要等用户真的滚动/推进过一次
+  才亮出来（idxOn）；之后常亮，重置与切换类型再收起。
 
   分片
   ────
@@ -708,6 +710,11 @@
        所以 seq==='all' && pos===0 有两个含义，必须靠这个标记分开：
        它既是「首屏」，也是「刚进历史、还停在第 1 条」的那一屏。 */
     var initMode = true;
+    /* 序号只在用户真的滚动/推进过之后才出现。
+       首屏是折叠 + 兜底的展示序列，编号本来就没意义；而「刚切进来的某一类」
+       虽然确实是真序列，但那一屏上的 1~11 是静止的刻度，还没开始翻，先不占视线。
+       一旦滚动过就常亮（往回滚也留着），重置与换类型再把它收起来。 */
+    var idxOn = false;
     var visible = INIT.length;
     var cache = {};      // "seq:片号" → 该片 HTML 数组
     var pending = {};    // 正在飞的请求
@@ -854,12 +861,14 @@
 
     /* 序号 = 这条动态在当前序列里的绝对位置（1 起），不随分片、不随窗口、也不随
        可见枚数变。它挂在各自的 <li> 里，所以整列滑动时和图标是一起走的。
-       首屏空着——那是折叠 + 兜底的展示序列，给第几条编号都没有意义。 */
+       首屏空着——那是折叠 + 兜底的展示序列，给第几条编号都没有意义；
+       刚切进来还没滚的那一屏也空着（idxOn），滚过之后才亮出来。 */
     function paintIndex() {
       var base = pos;
+      var off = initMode || !idxOn;
       Array.prototype.forEach.call(list.children, function (li, i) {
         var s = li.querySelector('.tl-idx');
-        if (s) s.textContent = initMode ? '' : String(base + i + 1);
+        if (s) s.textContent = off ? '' : String(base + i + 1);
       });
     }
 
@@ -1022,6 +1031,7 @@
        会一步被跨过去，用户得往回滚才能看见它们。再往后才按格推进。 */
     function older(steps) {
       if (!canOlder()) return;
+      idxOn = true;
       if (initMode) {
         initMode = false;
         pos = 0;
@@ -1039,6 +1049,7 @@
        在索引 0 再往上滚，才切回折叠+兜底的首屏。 */
     function newer(steps) {
       if (!canNewer()) return;
+      idxOn = true;
       if (seq === 'all' && pos === 0) {
         initMode = true;
         apply({});
@@ -1054,6 +1065,7 @@
       seq = 'all';
       pos = 0;
       initMode = true;
+      idxOn = false;
       acc = 0; lastDir = 0; coolUntil = Date.now() + COOL;
       clearTimeout(clearT);
       list.style.transform = '';
@@ -1108,6 +1120,7 @@
       seq = to;
       pos = 0;
       initMode = (to === 'all');
+      idxOn = false;
       acc = 0; lastDir = 0; coolUntil = Date.now() + COOL;
       /* 上一步的纵向滑动可能还在半路：不掐掉的话，淡入之后整列会停在
          偏了半格的位置上。 */
