@@ -199,7 +199,7 @@ test('控制区：三个方向箭头 + 一枚默认隐藏的重置', { skip }, (
   const reset = side.match(/<button class="tl-more tl-more-reset"[^>]*>/)[0];
   assert.ok(/\bhidden\b/.test(reset), '重置按钮默认应隐藏');
   assert.ok(reset.includes('aria-label="恢复初始状态"'), '重置按钮要有无障碍名字');
-  assert.ok(reset.includes('title="恢复初始状态"'), '重置按钮要有悬停提示');
+  assert.match(side, /tl-more-reset[\s\S]*?class="control-tooltip"[^>]*>恢复初始状态<\/span>/, '重置按钮要有悬停提示');
   // 另外三枚不得带 hidden（向下箭头由脚本按边界控制，初始是显示的）
   assert.ok(!/\bhidden\b/.test(side.match(/<button class="tl-more tl-more-prev"[^>]*>/)[0]), '左箭头初始不该隐藏');
 });
@@ -282,11 +282,11 @@ test('向下箭头的悬停提示是「你滚」，无障碍名字仍然是功�
   const html = fs.readFileSync(IDX, 'utf8');
   const btn = html.match(/<button class="tl-more tl-more-down"[^>]*>/);
   assert.ok(btn, '找不到向下箭头');
-  assert.match(btn[0], /title="你滚"/, '悬停提示不是「你滚」');
+  assert.match(html, /tl-more-down[\s\S]*?class="control-tooltip"[^>]*>你滚<\/span>/, '悬停提示不是「你滚」');
   assert.match(btn[0], /aria-label="浏览更早的动态"/, '无障碍名字不该被替换成玩笑文案');
   // 其余控件不动
   assert.match(html.match(/<button class="tl-more tl-more-prev"[^>]*>/)[0], /aria-label="上一个类型"/);
-  assert.match(html.match(/<button class="tl-more tl-more-up"[^>]*>/)[0], /title="更新的动态"/);
+  assert.match(html, /tl-more-up[\s\S]*?class="control-tooltip"[^>]*>你滚<\/span>/);
 });
 
 test('序号整串顺时针旋转 90°，贴着线且不占正文', { skip }, () => {

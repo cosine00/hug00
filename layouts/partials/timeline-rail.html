@@ -280,7 +280,11 @@
     font-family:var(--font-sans, -apple-system, "PingFang SC", sans-serif);
   }
   /* 行距由脚本按「可见高度 − 节点占用」均分，这里只留一个兜底值 */
-  .tl-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:44px}
+  .tl-hotzone{position:absolute;left:-22px;top:0;bottom:0;width:24px}
+  .tl-rail.is-scrolling .tl-item .tl-pop{opacity:0;visibility:hidden;pointer-events:none;transition:none}
+  .tl-rail.is-scrolling .tl-node,
+  .tl-rail.is-scrolling .tl-node::before{transition:none}
+  .tl-list{overflow-anchor:none;list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:44px}
   /* 每格只装一枚 18px 的图标：用 flex 排，模板里的换行空白就不会撑出一行文字高度，
      行距才算得准（页面脚本按 18px 一格往下算）。 */
   .tl-item{position:relative; display:flex; align-items:center; justify-content:flex-start; margin:0}
@@ -321,7 +325,7 @@
     color:color-mix(in srgb, var(--tl-c) 88%, var(--muted, #707673));
     text-decoration:none; cursor:pointer;
     transform:translateX(calc(-50% - var(--tl-off)));
-    transition:color .16s ease, transform .16s ease;
+    transition:color .16s ease;
   }
   /* 一根 1px 短枝把图标和线接起来。没有这根枝，图标就只是漂在线的旁边，
      和分割线没有一点关系；有了它才读成同一个物件。枝长由进深算出（5.5px）。 */
@@ -345,7 +349,7 @@
   }
   .tl-node:hover, .tl-node:focus-visible{
     color:var(--tl-c);
-    transform:translateX(calc(-50% - var(--tl-off))) scale(1.16);
+    transform:translateX(calc(-50% - var(--tl-off)));
     outline:none;
   }
   /* 悬停时短枝跟着回到类型色，图标、枝、线在那一瞬连成一条 */
@@ -464,7 +468,7 @@
     -webkit-backdrop-filter:blur(22px) saturate(180%);
     backdrop-filter:blur(22px) saturate(180%);
   }
-  .tl-item:hover .tl-pop, .tl-item:focus-within .tl-pop{
+  .tl-item.is-hover .tl-pop, .tl-item:focus-within .tl-pop{
     opacity:1; visibility:visible; transform:translateY(0) scale(1); pointer-events:auto;
   }
   .tl-pop-c{position:relative; z-index:1}
@@ -590,7 +594,7 @@
     transform:translateX(-50%);
     background:none; border:0; border-radius:50%; z-index:2;
     color:color-mix(in srgb, var(--muted, #707673) 66%, transparent);
-    cursor:pointer; transition:color .16s ease, transform .16s ease;
+    cursor:pointer; transition:color .16s ease;
   }
   .tl-more[hidden]{display:none}
   .tl-more-up{top:-38px}
@@ -606,7 +610,7 @@
     width:13px; height:13px; display:block; fill:none; stroke:currentColor;
     stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;
   }
-  .tl-more:hover{color:var(--tl-c, var(--text, #2f3332)); transform:translateX(-50%) scale(1.12)}
+  .tl-more:hover{color:var(--tl-c, var(--text, #2f3332)); transform:translateX(-50%)}
   .tl-more:focus-visible{outline:2px solid var(--accent, #6870a8); outline-offset:2px}
   /* 箭头跟的是整条轨的强调色，不是某一类的颜色——它不属于任何一条记录 */
   .tl-rail{--tl-c:var(--accent, #6870a8)}
@@ -693,8 +697,9 @@
        data-hist="{{ relURL "timeline/a" }}" data-kbase="{{ relURL "timeline/k" }}" data-kinds="{{ $ksStr }}">
   <button class="tl-more tl-more-up" type="button" aria-label="更新的动态" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 14.5 5.5-5.5 5.5 5.5"/></svg>
-    <span class="control-tooltip" aria-hidden="true">更新的动态</span>
+    <span class="control-tooltip" aria-hidden="true">你滚</span>
   </button>
+  <div class="tl-hotzone" aria-hidden="true"></div>
   <ol class="tl-list">
     {{- $idx := 0 -}}
     {{- $fbFrom := len $timeRows -}}
@@ -740,7 +745,6 @@
     var CHUNK = parseInt(CFG.chunk, 10) || 100; // 每片几条
     var HBASE = CFG.hist;                       // /timeline/a
     var KBASE = CFG.kbase;                      // /timeline/k
-    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     /* 九种状态：全部 → 运动 → 文章 → 哔哔 → 红心 → 观影 → 阅读 → 足迹 → 发生，
        然后回到全部。顺序按的是首页上这几类的显眼程度，不是数据量，也不是分类页
@@ -785,7 +789,6 @@
     var RETRY = 4000;     // 分片取失败后的冷却时长：这段时间里滚轮照常滚动，只是不重试
     var NODE = 18;        // 每格只占一枚 18px 的图标
     var GAP_MIN = 22;     // 宁可少放几枚，也不把间距压实
-    var slot = 0;         // 一格的实际高度（图标 + 行距），动画按它走
     var railH = 0;
 
     var down = rail.querySelector('.tl-more-down');
@@ -796,36 +799,42 @@
     var tip = rail.querySelector('.tl-tip');
 
     /* ================= 布局 ================= */
+    var boundsTop = 0, boundsBottom = 0, layoutKey = '';
+    function setStyle(el, key, value) {
+      if (el.style[key] !== value) el.style[key] = value;
+    }
+    // Capacity and spacing depend on viewport size, never page scroll position.
     function layout() {
       if (!main || window.innerWidth <= 960) { rail.style.display = 'none'; railH = 0; return; }
       var r = main.getBoundingClientRect();
-      var top = Math.max(r.top, 0) + PAD;
-      var bottom = Math.min(r.bottom, window.innerHeight) - PAD;
-      var h = bottom - top;
+      boundsTop = r.top + window.scrollY;
+      boundsBottom = r.bottom + window.scrollY;
+      var h = window.innerHeight - 2 * PAD;
       if (h < 60) { rail.style.display = 'none'; railH = 0; return; }
-      rail.style.display = '';
-      rail.style.left = (r.left + 1) + 'px';
-      rail.style.top = top + 'px';
-      rail.style.height = h + 'px';
+      var n = Math.max(3, Math.min(CAP, Math.floor((h + GAP_MIN) / (NODE + GAP_MIN))));
+      var gap = Math.max(13, (h - n * NODE) / (n - 1));
+      var key = [r.left, h, n, gap].join(':');
       railH = h;
-
-      /* 矮窗口里 11 枚塞不下就少放几枚，绝不靠继续压行距硬塞。
-         注意这里是「容量」：某一类只有 3 条时也按 11 格算行距，
-         那 3 枚就贴着上面排，不会为了铺满整条线被拉开。 */
-      var n = Math.floor((h + GAP_MIN) / (NODE + GAP_MIN));
-      n = Math.max(3, Math.min(CAP, n));
-      var gap = n > 1 ? (h - n * NODE) / (n - 1) : 0;
-      if (gap < 13) gap = 13;
-      slot = NODE + gap;
-      list.style.gap = gap.toFixed(2) + 'px';
-      rail.style.setProperty('--tl-cut', Math.min(22, Math.max(9, gap / 2)) + 'px');
-
-      if (n !== visible) {
-        visible = n;
-        clampPos();
-        apply({});
+      if (key !== layoutKey) {
+        layoutKey = key;
+        setStyle(rail, 'left', (r.left + 1) + 'px');
+        setStyle(rail, 'top', PAD + 'px');
+        setStyle(rail, 'height', h + 'px');
+        setStyle(list, 'gap', gap.toFixed(2) + 'px');
+        rail.style.setProperty('--tl-cut', Math.min(22, Math.max(9, gap / 2)) + 'px');
       }
+      updateBoundary();
+      if (n !== visible) { visible = n; clampPos(); apply(); }
       syncArrows();
+    }
+    // Keep all slots fixed; hide the whole rail only when the divider leaves them.
+    // No clipping of glass cards, no repeated compression near page boundaries.
+    function updateBoundary() {
+      var y = window.scrollY;
+      var clearance = Math.min(PAD - (boundsTop - y), boundsBottom - y - (PAD + railH));
+      var opacity = Math.max(0, Math.min(1, clearance / 16));
+      setStyle(rail, 'opacity', String(opacity));
+      setStyle(rail, 'display', railH && opacity > 0 ? '' : 'none');
     }
 
     function clampPos() {
@@ -864,7 +873,7 @@
       var url = base(s) + '/' + c + '.json';
       var p = grab(url)
         .catch(function () { return grab(url); })   // 一次失败再试一次：切网络时偶发
-        .then(function (items) { cache[k] = items; delete failUntil[s]; return true; })
+        .then(function (items) { cache[k] = items; delete failUntil[s]; delete pending[k]; return true; })
         .catch(function () {
           /* 不把这条序列判死：位置和类型都留着，冷却 RETRY 之后下一次滚动/
              点击会重新来一遍。先前是直接退回「全部动态」，等于顺手把用户
@@ -909,14 +918,30 @@
       return out;
     }
 
-    var rtoken = 0, clearT = null, fadeT = null;
-
+    var rtoken = 0;
+    var rendered = { seq: seq, pos: pos, initMode: initMode, idxOn: idxOn };
     function write(htmls) {
-      list.innerHTML = htmls.join('');
-      bind();
-      paintIndex();
-      syncArrows();
-      prefetch();
+      var old = new Map();
+      Array.prototype.forEach.call(list.children, function (node) { old.set(node.dataset.tlKey, node); });
+      var wanted = htmls.map(function (html, i) {
+        var key = initMode ? 'init:' + i : seq + ':' + (pos + i);
+        var node = old.get(key);
+        if (!node) {
+          var template = document.createElement('template');
+          template.innerHTML = html;
+          node = template.content.firstElementChild;
+          node.dataset.tlKey = key;
+        }
+        old.delete(key);
+        return node;
+      });
+      old.forEach(function (node) { node.remove(); });
+      wanted.forEach(function (node, i) {
+        if (list.children[i] !== node) list.insertBefore(node, list.children[i] || null);
+      });
+      rendered = { seq: seq, pos: pos, initMode: initMode, idxOn: idxOn };
+      rail.removeAttribute('aria-busy');
+      paintIndex(); syncArrows(); prefetch();
     }
 
     /* 序号 = 这条动态在当前序列里的绝对位置（1 起），不随分片、不随窗口、也不随
@@ -928,84 +953,29 @@
       var off = initMode || !idxOn;
       Array.prototype.forEach.call(list.children, function (li, i) {
         var s = li.querySelector('.tl-idx');
-        if (s) s.textContent = off ? '' : String(base + i + 1);
+        var value = off ? '' : String(base + i + 1);
+        if (s && s.textContent !== value) s.textContent = value;
       });
     }
 
-    function commit(htmls, anim, fade) {
-      clearTimeout(fadeT);
-      if (fade && !reduce) {
-        /* 换类型不走纵向位移：两套序列之间没有「格子」的对应关系，
-           整列滑动反而像翻页。只做一次很短的淡入。 */
-        list.style.transition = 'opacity .12s ease';
-        list.style.opacity = '0';
-        fadeT = setTimeout(function () {
-          write(htmls);
-          list.style.transition = 'opacity .16s ease';
-          list.style.opacity = '1';
-          fadeT = setTimeout(function () {
-            list.style.transition = '';
-            list.style.opacity = '';
-          }, 200);
-        }, reduce ? 0 : 120);
-        return;
-      }
-      list.style.opacity = '';
-      if (anim && slot && !reduce) {
-        /* 先整体挪开一格，换完内容再滑回原位：读起来就是整列向上（或向下）
-           流过一格，比逐枚淡入淡出安静，也没有任何弹跳。 */
-        list.style.transition = 'none';
-        list.style.transform = 'translateY(' + (anim > 0 ? slot : -slot) + 'px)';
-        void list.offsetHeight;
-      }
-      write(htmls);
-      if (anim && slot && !reduce) {
-        list.style.transition = 'transform .17s cubic-bezier(.22,.72,.3,1)';
-        list.style.transform = 'translateY(0)';
-        clearTimeout(clearT);
-        clearT = setTimeout(function () {
-          list.style.transition = '';
-          list.style.transform = '';
-        }, 220);
-      }
-    }
-
-    function apply(opts) {
-      opts = opts || {};
+    // Scheme A: no column translation, opacity timers or forced synchronous layout.
+    function commit(htmls) { write(htmls); }
+    function apply() {
       var token = ++rtoken;
-      /* 先按「目标状态」把箭头和重置按钮摆好，别等数据回来才更新：
-         分片慢的时候，用户已经切到「运动」，控件却还停在首屏那一套，
-         连个能退回首屏的重置都按不到。 */
-      syncArrows();
       var htmls = pick();
-      if (htmls) { commit(htmls, opts.anim, opts.fade); return; }
-      /* 要等数据。旧内容先淡下去而不是清空：万一取不回来，屏幕上还留着上一屏，
-         总比一条空轨强。 */
-      if (opts.fade && !reduce) {
-        list.style.transition = 'opacity .12s ease';
-        list.style.opacity = '.35';
-      }
-      var len = seqLen(seq);
-      ensure(seq, pos, Math.min(pos + visible, len) - 1, function (ok) {
+      if (htmls) { commit(htmls); return; }
+      rail.setAttribute('aria-busy', 'true');
+      var targetSeq = seq, targetPos = pos;
+      ensure(targetSeq, targetPos, Math.min(targetPos + visible, seqLen(targetSeq)) - 1, function (ok) {
         if (token !== rtoken) return;
         var h = ok ? pick() : null;
-        if (h) { commit(h, 0, opts.fade); return; }
-        /* 取不回来：类型和位置都原地保留（不踢回「全部动态」），恢复不透明度，
-           给一句提示；RETRY 之后下一次滚动会自己重试。 */
-        restore();
-        showTip('加载失败 · 稍后重试');
-        syncArrows();
+        if (h) { commit(h); return; }
+        seq = rendered.seq; pos = rendered.pos;
+        initMode = rendered.initMode; idxOn = rendered.idxOn;
+        rail.removeAttribute('aria-busy');
+        clearGesture();
+        showTip('加载失败 · 稍后重试'); syncArrows();
       });
-    }
-
-    /* 把列表的不透明度还原（失败路径专用，别让 .35 留在屏幕上）。 */
-    function restore() {
-      list.style.transition = 'opacity .16s ease';
-      list.style.opacity = '1';
-      setTimeout(function () {
-        list.style.transition = '';
-        list.style.opacity = '';
-      }, 220);
     }
 
     function prefetch() {
@@ -1015,16 +985,47 @@
       loadChunk(seq, chunkOf(edge));
     }
 
+    var scrolling = false, settleTimer = null;
+    function suppressHover() {
+      scrolling = true;
+      rail.classList.add('is-scrolling');
+      list.querySelectorAll('.is-hover').forEach(function (item) { item.classList.remove('is-hover'); });
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(function () {
+        scrolling = false; rail.classList.remove('is-scrolling');
+        var focused = document.activeElement;
+        if (focused && list.contains(focused)) {
+          var item = focused.closest('.tl-item');
+          if (item) { place(item); cover(item); }
+        }
+        // DOM reuse can change the record under a stationary pointer without
+        // another pointerover event. Restore its popup once scrolling settles.
+        var hovered = list.querySelector('.tl-item:hover');
+        if (hovered) {
+          hovered.classList.add('is-hover');
+          place(hovered); cover(hovered);
+        }
+      }, 200);
+    }
     function bind() {
-      Array.prototype.forEach.call(list.children, function (item) {
-        var node = item.querySelector('.tl-node');
-        if (!node) return;
-        var pop = item.querySelector('.tl-pop');
-        node.addEventListener('mouseenter', function () { place(item); });
-        node.addEventListener('focus', function () { place(item); cover(item); });
-        node.addEventListener('mouseenter', function () { cover(item); });
-        // 浮窗里没有任何按钮，点整块卡片等同于点图标
-        if (pop) pop.addEventListener('click', function () { node.click(); });
+      function hover(e) {
+        var item = e.target.closest('.tl-item');
+        if (!item || scrolling || item.classList.contains('is-hover')) return;
+        item.classList.add('is-hover'); place(item); cover(item);
+      }
+      list.addEventListener('pointerover', hover);
+      list.addEventListener('pointermove', hover);
+      list.addEventListener('pointerout', function (e) {
+        var item = e.target.closest('.tl-item');
+        if (item && !item.contains(e.relatedTarget)) item.classList.remove('is-hover');
+      });
+      list.addEventListener('focusin', function (e) {
+        var item = e.target.closest('.tl-item');
+        if (item && !scrolling) { place(item); cover(item); }
+      });
+      list.addEventListener('click', function (e) {
+        var pop = e.target.closest('.tl-pop');
+        if (pop) pop.closest('.tl-item').querySelector('.tl-node').click();
       });
     }
 
@@ -1033,7 +1034,7 @@
        不会出现一块破图。 */
     function cover(item) {
       var pop = item.querySelector('.tl-pop');
-      if (!pop || pop.dataset.cvDone) return;
+      if (scrolling || !pop || pop.dataset.cvDone) return;
       var src = pop.getAttribute('data-cv');
       if (!src) return;
       pop.dataset.cvDone = '1';
@@ -1097,12 +1098,12 @@
         pos = 0;
         /* 不位移：这一屏和首屏几乎是同一批记录（只是展开了折叠组、亮出序号），
            整列滑一格反而像「已经翻过去了」。 */
-        apply({});
+        apply();
         return;
       }
       pos += steps;
       clampPos();
-      apply({ anim: 1 });
+      apply();
     }
 
     /* 索引 0 是有效的一屏（展开、带序号），回到这里不算回首屏；
@@ -1112,33 +1113,32 @@
       idxOn = true;
       if (seq === 'all' && pos === 0) {
         initMode = true;
-        apply({});
+        apply();
         return;
       }
       pos = Math.max(0, pos - steps);
-      apply({ anim: -1 });
+      apply();
     }
 
     /* 一键着落：不管现在在哪一类、第几条，都回到首屏那套。只改本组件状态，
        不动 URL、不滚正文；已经取回来的分片仍在 cache 里，不会重新下载。 */
     function reset() {
+      clearGesture(); suppressHover();
       seq = 'all';
       pos = 0;
       initMode = true;
       idxOn = false;
       acc = 0; lastDir = 0; coolUntil = Date.now() + COOL;
-      clearTimeout(clearT);
-      list.style.transform = '';
-      list.style.transition = '';
-      list.style.opacity = '';
+
       hideTip();
       blurList();
       /* apply 会把 rtoken +1，之前飞着的请求回来时对不上号，直接作废——
          否则它会把刚恢复的首屏又覆盖回某一类。 */
-      apply({});
+      apply();
     }
 
     function syncArrows() {
+      if (rail.hasAttribute('aria-busy')) return;
       if (down) down.hidden = !canOlder();
       if (up) up.hidden = !canNewer();
       if (resetBtn) resetBtn.hidden = initMode;
@@ -1183,18 +1183,15 @@
       var i = (ORDER.indexOf(seq) + delta + ORDER.length) % ORDER.length;
       var to = ORDER[i];
       if (to === seq) return;
+      clearGesture(); suppressHover();
       seq = to;
       pos = 0;
       initMode = (to === 'all');
       idxOn = false;
       acc = 0; lastDir = 0; coolUntil = Date.now() + COOL;
-      /* 上一步的纵向滑动可能还在半路：不掐掉的话，淡入之后整列会停在
-         偏了半格的位置上。 */
-      clearTimeout(clearT);
-      list.style.transform = '';
-      list.style.transition = '';
+
       blurList();
-      apply({ fade: true });
+      apply();
       showTip((COUNTS[to] || 0) === 0 ? KIND_NAME[to] + ' · 暂无动态' : KIND_NAME[to]);
     }
 
@@ -1210,45 +1207,41 @@
        线的右边展开的，收在这里，鼠标进了浮窗正文就绝不会被当成在滚时间线。
        左侧 −20px 够盖住图标（离线 12px、半径 6.5px），又碰不到菜单文字。
        纵向把上下留白也算进来，箭头那一块滚轮一样能推。 */
-    function zoneHit(e) {
-      if (!railH) return false;
-      var rr = rail.getBoundingClientRect();
-      return e.clientX >= rr.left - 20 && e.clientX <= rr.left + 2 &&
-             e.clientY >= rr.top - PAD && e.clientY <= rr.top + rr.height + PAD;
+    var acc = 0, lastDir = 0, lastWheel = 0, coolUntil = 0, gestureTimer = null;
+    var THRESH = 120, COOL = 180;
+    function clearGesture() {
+      acc = 0; lastDir = 0; lastWheel = 0; coolUntil = 0;
+      clearTimeout(gestureTimer);
     }
-
-    var acc = 0, lastDir = 0, coolUntil = 0;
-    var THRESH = 120;   // 攒够一格才推一步：鼠标一格滚轮约 100~120，触控板要划两下
-    var COOL = 180;     // 比动画（170ms）略长：上一步还没落位就再推一步，整列会被
-                        // 拽回去一小截，看着像抖了一下。宁可慢一点也不要抖。
-    var BACKLOG = 360;  // 攒下的量最多留三步，避免快速滚完还带着一串惯性继续跑
-
     function onWheel(e) {
-      if (!zoneHit(e)) return;
-      var d = e.deltaY;
-      if (e.deltaMode === 1) d *= 16;
-      else if (e.deltaMode === 2) d *= window.innerHeight;
+      if (e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) ||
+          !e.cancelable || e.target.closest('.tl-pop, .tl-more') || !railH) return;
+      var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
       if (!d) return;
-      var dir = d > 0 ? 1 : -1;
-      if (dir !== lastDir) { acc = 0; lastDir = dir; }
-
-      // 到头（最早 / 最新 / 这一类到头）就放行，不在边界上吃滚动
-      if (dir > 0 ? !canOlder() : !canNewer()) return;
-
+      var dir = d > 0 ? 1 : -1, now = Date.now();
+      if (dir !== lastDir && rail.hasAttribute('aria-busy')) {
+        ++rtoken;
+        seq = rendered.seq; pos = rendered.pos;
+        initMode = rendered.initMode; idxOn = rendered.idxOn;
+        rail.removeAttribute('aria-busy'); syncArrows();
+      }
+      if (dir !== lastDir || now - lastWheel > 200) clearGesture();
+      if ((failUntil[seq] || 0) > now || (dir > 0 ? !canOlder() : !canNewer())) { clearGesture(); return; }
       e.preventDefault();
-      arm();
-      acc += d;
-      if (acc > BACKLOG) acc = BACKLOG;
-      if (acc < -BACKLOG) acc = -BACKLOG;
-      var now = Date.now();
-      if (now < coolUntil) return;
-      if (Math.abs(acc) < THRESH) return;
+      if (!e.defaultPrevented) return;
+      suppressHover(); arm();
+      lastDir = dir; lastWheel = now;
+      clearTimeout(gestureTimer); gestureTimer = setTimeout(clearGesture, 200);
+      // While loading, consume this gesture without queuing further target changes.
+      if (rail.hasAttribute('aria-busy')) { acc = 0; return; }
+      acc = Math.max(-360, Math.min(360, acc + d));
+      if (now < coolUntil || Math.abs(acc) < THRESH) return;
       var steps = Math.min(3, Math.floor(Math.abs(acc) / THRESH));
-      acc -= steps * THRESH * dir;
-      coolUntil = now + COOL;
+      acc = 0; coolUntil = now + COOL;
       if (dir > 0) older(steps); else newer(steps);
     }
-    document.addEventListener('wheel', onWheel, { passive: false });
+    rail.addEventListener('wheel', onWheel, { passive: false });
+    rail.addEventListener('pointerleave', clearGesture);
 
     /* 指针靠近分割线就开始把当前序列的第一片取回来——不等到真滚起来才发现
        「还在下」。只取这一片，绝不是整份历史。 */
@@ -1256,23 +1249,18 @@
     function arm() {
       if (armed) return;
       armed = true;
-      document.removeEventListener('mousemove', onMove);
       loadChunk(seq, chunkOf(pos));
     }
-    function onMove(e) {
-      if (!railH) return;
-      var rr = rail.getBoundingClientRect();
-      if (e.clientX > rr.left - 90 && e.clientX < rr.left + 40) arm();
-    }
-    document.addEventListener('mousemove', onMove, { passive: true });
+    rail.addEventListener('pointerenter', arm);
 
     /* ================= 启动 ================= */
-    if (down) down.addEventListener('click', function () { older(5); });
-    if (up) up.addEventListener('click', function () { newer(5); });
+    if (down) down.addEventListener('click', function () { clearGesture(); suppressHover(); older(5); });
+    if (up) up.addEventListener('click', function () { clearGesture(); suppressHover(); newer(5); });
     if (prev) prev.addEventListener('click', function () { switchKind(-1); });
     if (next) next.addEventListener('click', function () { switchKind(1); });
     if (resetBtn) resetBtn.addEventListener('click', reset);
 
+    Array.prototype.forEach.call(list.children, function (node, i) { node.dataset.tlKey = 'init:' + i; });
     layout();
     bind();
     /* 空闲时先把时间序第一片取回来：箭头要能自己冒出来，不能非得等鼠标蹭到线边。
@@ -1282,7 +1270,8 @@
       if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 2500 });
       else setTimeout(warm, 1500);
     }
-    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('scroll', function () { suppressHover(); updateBoundary(); }, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(queue).observe(main);
     window.addEventListener('resize', queue);
     // 字体、栏头那张图加载完会把主栏顶推一下，位置变了要重算
     window.addEventListener('load', layout);

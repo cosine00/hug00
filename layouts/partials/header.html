@@ -11,10 +11,12 @@
     <title>{{ .Title }}{{ with .Params.subtitle }} - {{ . }} {{ end }} - {{ .Site.Title }}</title>
     <meta property="og:title" content="{{ .Title }} - {{ .Site.Title }}">
     {{ end }}
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta property="og:url" content="{{ .Permalink }}">
     <meta name="twitter:card" content="summary">
     <meta name="referrer" content="never" />
 
-    <link rel="stylesheet" href="/css/custom.css?v=20261201-4"></link>
+    <link rel="stylesheet" href="/css/custom.css?v=20261208-2"></link>
     <link id="blog-font-stylesheet" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.css">
     <script>
       (function () {
@@ -41,12 +43,14 @@
         }
       })();
     </script>
+    {{ if or (eq .Section "posts") (in (slice "bb" "bbfocus" "memo-single" "album") .Layout) .IsHome (in .Content "<img") (in .RawContent "![") }}
     <script type="text/javascript" src="{{ "js/view-image.min.js" | relURL }}?v=20261028-05"></script>
-    <script defer src="/js/poster-review.js"></script>
     <script>
     //图片灯箱
     window.ViewImage && ViewImage.init('.main img:not(.avatar):not(.tk-avatar-img):not(#tcomment img)')
     </script>
+    {{ end }}
+    {{ if or (eq .Layout "books") (eq .Layout "movies") (eq .Layout "exercise") (eq .RelPermalink "/about/") }}<script defer src="/js/poster-review.js?v=20261208-1"></script>{{ end }}
     <!-- require APlayer <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css"> <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script> -->
     <!-- require MetingJS <script src="https://cdn.jsdelivr.net/npm/meting@2/dist/Meting.min.js"></script> -->
 
@@ -56,21 +60,18 @@
       {{ $.Scratch.Set "summary" ((delimit (findRE "(<p.*?>(.|\n)*?</p>\\s*)+" .Content) "[&hellip;] ") | plainify | truncate (default 200 .Site.Params.summary_length) (default " &hellip;" .Site.Params.text.truncated)) }}
     {{ end }}
 
-    {{ if eq .RelPermalink "/" }}
-    <meta property="description" content="{{ .Site.Params.description }}">
-    {{ else }}
-      {{ with ($.Scratch.Get "summary") }}
-      <meta property="description" content="{{ . }}">
-      <meta property="og:description" content="{{ . }}">
-      {{ end }}
-    {{ end }}
+    {{ $description := default .Site.Params.description ($.Scratch.Get "summary") | plainify | htmlUnescape }}
+    <meta name="description" content="{{ $description }}">
+    <meta property="og:description" content="{{ $description }}">
 
     {{ range (findRE "<img src=\"https?://[^\"]+" .Content 1) }}
     {{ $.Scratch.Set "autoImage" true }}
+    <meta property="og:image" content="{{ replaceRE "<img src=\"" "" . | htmlUnescape }}">
     <meta name="twitter:image" content="{{ replaceRE "<img src=\"" "" . | htmlUnescape }}">
     {{ end }}
     {{ with .Site.Params.twitterImage }}
     {{ if not ($.Scratch.Get "autoImage") }}
+    <meta property="og:image" content="{{ absURL . }}">
     <meta name="twitter:image" content="{{ absURL . }}">
     {{ end }}
     {{ end }}
@@ -86,7 +87,7 @@
     <link href="{{ "bb/index.xml" | absURL }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} · 哔哔" />
     {{ end }}
     {{ partial "head_highlightjs" . }}
-    <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}?v=20261201-01" />
+    <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}?v=20261208-1" />
     <link rel="stylesheet" href="{{ "/css/fonts.css" | relURL }}" />
     <link rel="stylesheet" href="{{ "/css/palettes.css?v=20261130-1" | relURL }}" />
     <script>
@@ -108,25 +109,7 @@
       }());
     </script>
     {{ partial "head_custom.html" . }}
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        var backToTop = document.getElementById('backToTop');
-        if (!backToTop) return;
-        function updateBackToTop() {
-          var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-          if (scrollTop > 120) {
-            backToTop.classList.add('visible');
-          } else {
-            backToTop.classList.remove('visible');
-          }
-        }
-        updateBackToTop();
-        window.addEventListener('scroll', updateBackToTop, { passive: true });
-        backToTop.addEventListener('click', function () {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-    </script>
+    <script defer src="/js/site-ui.js?v=20261208-1"></script>
     <script defer src="{{ "/js/palette-switcher.js?v=20261125-1" | relURL }}"></script>
     <script defer src="{{ "/js/font-switcher.js?v=20261124-01" | relURL }}"></script>
   </head>

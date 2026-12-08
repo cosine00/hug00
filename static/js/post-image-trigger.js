@@ -62,7 +62,7 @@
     button.innerHTML = ICON +
       (images.length > 1 ? '<span class="post-image-count">+' + (images.length - 1) + '</span>' : '') +
       '<span class="post-image-preview" aria-hidden="true"><img src="" alt="" loading="lazy" decoding="async" no-view></span>';
-    button.querySelector('.post-image-preview img').src = images[0].currentSrc || images[0].src;
+    button.querySelector('.post-image-preview img').dataset.src = images[0].currentSrc || images[0].src;
     button.addEventListener('click', function () {
       var urls = articleImages.map(function (image) { return image.currentSrc || image.src; });
       var selectedUrl = images[0].currentSrc || images[0].src;

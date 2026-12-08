@@ -57,9 +57,7 @@
     {{- range $groupedPages }}
       {{- if ne .Key "0001" }}
         {{- if eq $firstYear "" }}{{ $firstYear = .Key }}{{ end }}
-        <li class="button {{ if eq $firstYear .Key }}selected{{ end }}" data-year="{{ .Key }}" onclick="filterArchiveYear('{{ .Key }}', this)">
-          {{ .Key }}
-        </li>
+        <li><button type="button" class="button {{ if eq $firstYear .Key }}selected{{ end }}" aria-pressed="{{ eq $firstYear .Key }}" data-year="{{ .Key }}" onclick="filterArchiveYear('{{ .Key }}', this)">{{ .Key }}</button></li>
       {{- end }}
     {{- end }}
   </ul>
@@ -92,8 +90,8 @@
 function filterArchiveYear(year, btn) {
   // 切换按钮的选中状态
   const buttons = document.querySelectorAll('#archive-year-nav .button');
-  buttons.forEach(el => el.classList.remove('selected'));
-  btn.classList.add('selected');
+  buttons.forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed', 'false'); });
+  btn.classList.add('selected'); btn.setAttribute('aria-pressed', 'true');
 
   // 切换对应年份的文章列表显示状态
   const yearSections = document.querySelectorAll('.archive-year');

@@ -100,39 +100,6 @@
   </style>
   
   <script type="text/javascript">
-    function search(e) {
-      document.querySelectorAll('.dfdORB').forEach(item => item.classList.add('hide'));
-      
-      // 移除原有的 selected 状态
-      document.querySelector(`.button.selected[data-search="${e.target.dataset.search}"]`)?.classList.remove('selected');
-      
-      // 添加 selected 状态
-      if(e.target.dataset.value !== undefined) {
-        e.target.classList.add('selected');
-      }
-      
-      const searchItems = document.querySelectorAll('.button.selected');
-      const attributes = Array.from(searchItems, searchItem => {
-        // 如果点的是"全部"(value为空)，就不加入过滤属性中
-        if (!searchItem.dataset.value) return ''; 
-        
-        const property = `data-${searchItem.dataset.search}`;
-        const logic = searchItem.dataset.method === 'contain' ? '*' : '^';
-        const value = searchItem.dataset.method === 'contain' ? `${searchItem.dataset.value}` : searchItem.dataset.value;
-        return `[${property}${logic}='${value}']`;
-      });
-      const selector = `.dfdORB${attributes.join('')}`;
-      document.querySelectorAll(selector).forEach(item => item.classList.remove('hide'));
-    }
-
-    window.addEventListener('click', function(e) {
-      if(e.target.classList.contains('sc-gtsrHT')) {
-        e.preventDefault();
-        search(e);
-      }
-    });
-
-    /* ====================== 胶囊双箭头的滚动与变色逻辑 ====================== */
     function updateScrollArrows(navId) {
       const nav = document.getElementById(navId);
       const leftBtn = document.getElementById(`scroll-left-${navId}-btn`);
@@ -180,61 +147,31 @@
     <div class="sc-ksluID gFnzgG">
       
       <div id="year-nav-container">
-        <div class="scroll-btn" id="scroll-left-year-nav-btn" onclick="scrollNav('year-nav', 'left')">
+        <button type="button" class="scroll-btn" id="scroll-left-year-nav-btn" onclick="scrollNav('year-nav', 'left')" aria-label="向左滚动年份">
            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
              <polyline points="11 17 6 12 11 7"></polyline>
              <polyline points="18 17 13 12 18 7"></polyline>
            </svg>
-        </div>
+        </button>
         
         <div class="year-list" id="year-nav">
-          <div class="sc-gtsrHT button selected" data-search="year" data-method="equal" data-value="">全部</div>
-          {{range $year := (seq 2026 -1 2012)}}
-          <div class="sc-gtsrHT button" data-search="year" data-method="equal" data-value="{{$year}}">{{$year}}</div>
+          <button type="button" class="sc-gtsrHT button selected" data-search="year" data-method="equal" data-value="">全部</button>
+          {{ $dataYears := slice }}
+          {{ range after 1 $movies }}{{ $dataYears = $dataYears | append (substr (index . 11) 0 4) }}{{ end }}
+          {{range $year := sort ($dataYears | uniq) "value" "desc"}}
+          <button type="button" class="sc-gtsrHT button" data-search="year" data-method="equal" data-value="{{$year}}">{{$year}}</button>
           {{end}}
         </div>
         
-        <div class="scroll-btn" id="scroll-right-year-nav-btn" onclick="scrollNav('year-nav', 'right')">
+        <button type="button" class="scroll-btn" id="scroll-right-year-nav-btn" onclick="scrollNav('year-nav', 'right')" aria-label="向右滚动年份">
            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
              <polyline points="13 17 18 12 13 7"></polyline>
              <polyline points="6 17 11 12 6 7"></polyline>
            </svg>
-        </div>
+        </button>
       </div>
       
-      <div class="sc-dIsUp fIuTG">
-        {{range $idx, $movie := $movies}}
-        {{if ne $idx 0 }}
-        <div 
-          class="sc-gKAaRy dfdORB" 
-          data-year="{{index $movie 11}}" 
-          data-star="{{index $movie 8}}"
-          data-rating="{{index $movie 8}}"
-          data-genres="{{index $movie 7}}"  
-        >
-          <a rel="link" href="{{index $movie 5}}" target="_blank">
-            <div class="sc-hKFxyN HPRth" data-review="{{index $movie 9}}">
-              <div class="lazyload-wrapper ">
-                <img class="avatar" decoding="async" src="{{index $movie 3}}" referrer-policy="no-referrer" loading="lazy" alt="{{index $movie 1}}" width="150" height="220">
-              </div>
-            </div>
-            <div class="sc-iCoGMd kMthTr">{{index $movie 1}}</div>
-            <div class="sc-fujyAs eysHZq">
-              <span class="sc-jSFjdj jcTaHb">
-                {{range $star := (seq 0 2 8)}}
-                <svg viewBox="0 0 24 24" width="24" height="24" class="sc-dlnjwi {{if gt (index $movie 6) $star}}lhtmRw{{else}}gaztka{{end}}">
-                  <path fill="none" d="M0 0h24v24H0z"></path>
-                  <path fill="currentColor" d="M12 18.26l-7.053 3.948 1.575-7.928L.587 8.792l8.027-.952L12 .5l3.386 7.34 8.027.952-5.935 5.488 1.575 7.928z"></path>
-                </svg>
-                {{end}}
-              </span>
-              <span class="sc-pNWdM iibjPt">{{index $movie 6}}</span>
-            </div>
-          </a>
-        </div>
-        {{end}}
-        {{end}}
-      </div>  
+      {{ partial "collection-list.html" (dict "kind" "movies" "items" (after 1 $movies)) }}
     </div>
   {{ else }}
     <p style="text-align:center; color:red;">未找到数据文件：assets/data/douban/movie.csv</p>

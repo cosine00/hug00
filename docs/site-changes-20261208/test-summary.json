@@ -1,0 +1,34 @@
+{
+  "node_tests": {
+    "passed": 481,
+    "failed": 0
+  },
+  "site_browser_assertions": {
+    "passed": 53,
+    "failed": 0
+  },
+  "timeline_browser_assertions": {
+    "passed": 40,
+    "failed": 0
+  },
+  "page_viewport_smoke_cases": 39,
+  "statistics_comparisons_equal": 9,
+  "history": {
+    "activities": 757,
+    "books": 71,
+    "movies": 298
+  },
+  "image_metadata": {
+    "referenced_urls": 634,
+    "known_dimensions_in_this_environment": 0,
+    "reason": "Image host blocked by execution environment; pipeline and fixture tests verified."
+  },
+  "manual_verification": [
+    "Safari",
+    "Firefox",
+    "real MacBook trackpad",
+    "real display refresh rates",
+    "online fonts and original images",
+    "real Mapbox maps and posters"
+  ]
+}

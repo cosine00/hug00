@@ -1,0 +1,65 @@
+{
+  "stats": [
+    {
+      "year": "2026",
+      "month": 0,
+      "equal": true,
+      "difference": null
+    },
+    {
+      "year": "2026",
+      "month": 5,
+      "equal": true,
+      "difference": null
+    },
+    {
+      "year": "2026",
+      "month": 11,
+      "equal": true,
+      "difference": null
+    },
+    {
+      "year": "2023",
+      "month": 0,
+      "equal": true,
+      "difference": null
+    },
+    {
+      "year": "2023",
+      "month": 5,
+      "equal": true,
+      "difference": null
+    },
+    {
+      "year": "2023",
+      "month": 11,
+      "equal": true,
+      "difference": null
+    },
+    {
+      "year": "All",
+      "month": 0,
+      "equal": true,
+      "difference": null
+    },
+    {
+      "year": "All",
+      "month": 5,
+      "equal": true,
+      "difference": null
+    },
+    {
+      "year": "All",
+      "month": 11,
+      "equal": true,
+      "difference": null
+    }
+  ],
+  "deep": {
+    "id": "10202416707",
+    "year": "2020",
+    "card": true,
+    "mapLoaded": true
+  },
+  "map": "loader tested with controlled stub; real SDK requires online verification"
+}

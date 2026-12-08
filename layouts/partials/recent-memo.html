@@ -32,7 +32,7 @@
 {{ if $useNewComments }}
 <link rel="stylesheet" href="{{ "css/comments.css" | relURL }}?v=20261125-16">
 <script src="{{ "js/comments.js" | relURL }}?v=20261125-07"></script>
-<script src="{{ "js/bb-comments.js" | relURL }}?v=20261201-01"></script>
+<script src="{{ "js/bb-comments.js" | relURL }}?v=20261208-1"></script>
 {{ else }}
 {{/* 旧 Twikoo 分支已停用：static/js/twikoo.all.min.js（545KB）已从仓库移除。
      若将来要回退 Twikoo，请同时把 params.twikoo.enable 改回 true 并恢复该文件。 */}}
@@ -41,7 +41,7 @@
 <script src="/js/bb-quote.js?v=20261110-01"></script>
 {{- /* 哔哔主页：单列时间线（已恢复成改版前的样式）。
        卡片墙那套排版逻辑随 bb-home.js 一起回退，其余改动（新评论系统等）不受影响。 */ -}}
-<script src="{{ "js/bb-home.js" | relURL }}?v=20261201-01"></script>
+<script src="{{ "js/bb-home.js" | relURL }}?v=20261208-1"></script>
 
 <style>
 #bber{margin-top:2em;width:580px;}

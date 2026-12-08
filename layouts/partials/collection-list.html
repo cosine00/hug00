@@ -1,0 +1,26 @@
+{{- $kind := .kind -}}
+{{- $rows := .items -}}
+{{- $cards := slice -}}
+{{- $byYear := dict -}}
+{{- range $rows -}}
+  {{- $html := partial (printf "%s-card.html" $kind) (dict "items" (slice .)) -}}
+  {{- $cards = $cards | append $html -}}
+  {{- $year := substr (index . 11) 0 4 -}}
+  {{- $byYear = merge $byYear (dict $year ((index $byYear $year | default slice) | append $html)) -}}
+{{- end -}}
+{{- $groups := merge $byYear (dict "all" $cards) -}}
+{{- $base := printf "collection/%s/%s" $kind (md5 ($cards | jsonify)) -}}
+{{- $counts := dict -}}
+{{- range $year, $htmls := $groups -}}
+  {{- $counts = merge $counts (dict $year (len $htmls)) -}}
+  {{- range $page := seq 0 (sub (int (math.Ceil (div (float (len $htmls)) 24.0))) 1) -}}
+    {{- $r := resources.FromString (printf "%s/%s/%d.json" $base $year $page) (dict "items" (first 24 (after (mul $page 24) $htmls)) | jsonify) -}}
+    {{- $r.Publish -}}
+  {{- end -}}
+{{- end -}}
+<div class="sc-dIsUp fIuTG" id="collection-list" data-base="{{ $base | relURL }}" data-counts="{{ $counts | jsonify }}">
+  {{- partial (printf "%s-card.html" $kind) (dict "items" (first 24 $rows)) -}}
+</div>
+<p id="collection-status" role="status"></p>
+<button id="collection-more" type="button" class="button-load"{{ if le (len $rows) 24 }} hidden{{ end }}>加载更多</button>
+<script defer src="/js/collection-list.js?v=20261208-1"></script>

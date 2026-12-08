@@ -19,6 +19,8 @@
     const statsContainer = root.querySelector('#stats-container');
     let articles = [];
     let offset = 0;
+    let modalOpener = null;
+    let closeTimer = null;
 
     function safeExternalUrl(value, fallback) {
       try {
@@ -43,10 +45,22 @@
         modal = document.createElement('div');
         modal.id = 'friend-circle-author-modal';
         modal.className = 'modal';
-        modal.innerHTML = `<div class="modal-content"><img id="modal-author-avatar" alt=""><a id="modal-author-name-link" target="_blank" rel="noopener"></a><div id="modal-articles-container"></div></div>`;
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'modal-author-name-link');
+        modal.innerHTML = `<div class="modal-content"><button class="friend-modal-close" type="button" aria-label="关闭作者动态">×</button><img id="modal-author-avatar" alt=""><a id="modal-author-name-link" target="_blank" rel="noopener"></a><div id="modal-articles-container"></div></div>`;
         document.body.appendChild(modal);
         modal.addEventListener('click', function (event) {
           if (event.target === modal) closeAuthorModal(modal);
+        });
+        modal.querySelector('.friend-modal-close').addEventListener('click', () => closeAuthorModal(modal));
+        modal.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') { event.preventDefault(); closeAuthorModal(modal); }
+          if (event.key !== 'Tab') return;
+          const controls = Array.from(modal.querySelectorAll('button,a[href]'));
+          const first = controls[0], last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
         });
       }
 
@@ -72,27 +86,40 @@
         row.append(link, date);
         articleList.appendChild(row);
       });
+      clearTimeout(closeTimer);
+      modalOpener = document.activeElement;
       modal.style.display = 'block';
-      requestAnimationFrame(() => modal.classList.add('modal-open'));
+      requestAnimationFrame(() => {
+        modal.classList.add('modal-open');
+        requestAnimationFrame(() => {
+          if (modal.classList.contains('modal-open')) modal.querySelector('.friend-modal-close').focus({ preventScroll: true });
+        });
+      });
     }
 
     function closeAuthorModal(modal) {
       modal.classList.remove('modal-open');
-      window.setTimeout(() => { modal.style.display = 'none'; }, 300);
+      closeTimer = window.setTimeout(() => { modal.style.display = 'none'; }, 300);
+      if (modalOpener && modalOpener.isConnected) modalOpener.focus({ preventScroll: true });
     }
 
     function createCard(article) {
       const card = document.createElement('article');
       card.className = 'card';
-      const title = document.createElement('div');
+      const title = document.createElement('a');
       title.className = 'card-title';
       title.textContent = article.title || '未命名文章';
-      title.addEventListener('click', () => window.open(safeExternalUrl(article.link, '#'), '_blank', 'noopener'));
-      const author = document.createElement('div');
+      title.href = safeExternalUrl(article.link, '#');
+      title.target = '_blank'; title.rel = 'noopener noreferrer';
+      const author = document.createElement('button');
+      author.type = 'button';
+      author.setAttribute('aria-haspopup', 'dialog');
       author.className = 'card-author';
       const avatar = document.createElement('img');
       avatar.className = 'no-lightbox';
       avatar.alt = '';
+      avatar.width = 24; avatar.height = 24;
+      avatar.loading = 'lazy'; avatar.decoding = 'async';
       setAvatar(avatar, article.avatar);
       author.append(avatar, document.createTextNode(article.author || '未知博客'));
       author.addEventListener('click', () => openAuthorModal(article));
@@ -127,29 +154,47 @@
 
     const cacheKey = `friend-circle-local:${dataUrl}`;
     const cacheTimeKey = `${cacheKey}:time`;
-    const cachedAt = Number(localStorage.getItem(cacheTimeKey) || 0);
-    const cached = localStorage.getItem(cacheKey);
-    if (cached && Date.now() - cachedAt < 10 * 60 * 1000) {
-      try { processData(JSON.parse(cached)); } catch (_) { localStorage.removeItem(cacheKey); }
+    let failed = false, loading = false;
+    function storage(method, key, value) {
+      try { return localStorage[method](key, value); } catch (_) { return null; }
     }
-
-    if (!articles.length) {
+    const cachedAt = Number(storage('getItem', cacheTimeKey) || 0);
+    const cached = storage('getItem', cacheKey);
+    let hasCache = false;
+    if (cached && Date.now() - cachedAt < 10 * 60 * 1000) {
+      try { processData(JSON.parse(cached)); hasCache = true; }
+      catch (_) { storage('removeItem', cacheKey); }
+    }
+    function load() {
+      if (loading) return;
+      loading = true; failed = false;
+      root.setAttribute('aria-busy', 'true');
+      loadMoreButton.disabled = true;
+      loadMoreButton.textContent = '正在加载…';
       fetch(dataUrl, { cache: 'no-cache' })
         .then(response => {
           if (!response.ok) throw new Error(`RSS JSON ${response.status}`);
           return response.json();
         })
         .then(data => {
-          localStorage.setItem(cacheKey, JSON.stringify(data));
-          localStorage.setItem(cacheTimeKey, String(Date.now()));
+          container.textContent = ''; offset = 0;
           processData(data);
+          storage('setItem', cacheKey, JSON.stringify(data));
+          storage('setItem', cacheTimeKey, String(Date.now()));
         })
         .catch(() => {
-          container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px 12px;opacity:.7;">订阅近况暂时加载失败</div>';
-          loadMoreButton.style.display = 'none';
+          failed = true;
+          container.innerHTML = '<div role="status" style="grid-column:1/-1;text-align:center;padding:36px 12px;opacity:.7;">订阅近况暂时加载失败</div>';
+          loadMoreButton.style.display = '';
+        })
+        .finally(() => {
+          loading = false; loadMoreButton.disabled = false;
+          loadMoreButton.textContent = failed ? '重试' : '显示更多';
+          root.removeAttribute('aria-busy');
         });
     }
-    loadMoreButton.addEventListener('click', renderNextPage);
+    if (!hasCache) load();
+    loadMoreButton.addEventListener('click', () => failed ? load() : renderNextPage());
   }
 
   document.addEventListener('DOMContentLoaded', initFriendCircle);

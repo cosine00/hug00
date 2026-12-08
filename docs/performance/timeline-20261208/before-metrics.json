@@ -1,0 +1,805 @@
+{
+  "label": "before",
+  "initial": {
+    "y": 0,
+    ".masthead": {
+      "x": 180,
+      "y": 30,
+      "h": 900
+    },
+    ".main": {
+      "x": 440,
+      "y": 30,
+      "h": 1395.28125
+    },
+    ".tl-rail": {
+      "x": 441,
+      "y": 86,
+      "h": 758
+    },
+    "gap": "56px",
+    "transform": "none"
+  },
+  "a": {
+    "added": 1100,
+    "removed": 1100,
+    "renders": 100,
+    "long": [],
+    "wheels": [
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      },
+      {
+        "cancelable": true,
+        "prevented": true
+      }
+    ],
+    "samples": [
+      {
+        "y": 0,
+        ".masthead": {
+          "x": 180,
+          "y": 30,
+          "h": 900
+        },
+        ".main": {
+          "x": 440,
+          "y": 30,
+          "h": 1395.28125
+        },
+        ".tl-rail": {
+          "x": 441,
+          "y": 86,
+          "h": 758
+        },
+        "gap": "56px",
+        "transform": "none"
+      },
+      {
+        "y": 0,
+        ".masthead": {
+          "x": 180,
+          "y": 30,
+          "h": 900
+        },
+        ".main": {
+          "x": 440,
+          "y": 30,
+          "h": 1395.28125
+        },
+        ".tl-rail": {
+          "x": 441,
+          "y": 86,
+          "h": 758
+        },
+        "gap": "56px",
+        "transform": "none"
+      },
+      {
+        "y": 0,
+        ".masthead": {
+          "x": 180,
+          "y": 30,
+          "h": 900
+        },
+        ".main": {
+          "x": 440,
+          "y": 30,
+          "h": 1395.28125
+        },
+        ".tl-rail": {
+          "x": 441,
+          "y": 86,
+          "h": 758
+        },
+        "gap": "56px",
+        "transform": "none"
+      },
+      {
+        "y": 20,
+        ".masthead": {
+          "x": 180,
+          "y": 10,
+          "h": 900
+        },
+        ".main": {
+          "x": 440,
+          "y": 10,
+          "h": 1395.28125
+        },
+        ".tl-rail": {
+          "x": 441,
+          "y": 66,
+          "h": 778
+        },
+        "gap": "58px",
+        "transform": "none"
+      },
+      {
+        "y": 100,
+        ".masthead": {
+          "x": 180,
+          "y": 0,
+          "h": 900
+        },
+        ".main": {
+          "x": 440,
+          "y": -70,
+          "h": 1395.28125
+        },
+        ".tl-rail": {
+          "x": 441,
+          "y": 56,
+          "h": 788
+        },
+        "gap": "59px",
+        "transform": "none"
+      },
+      {
+        "y": 300,
+        ".masthead": {
+          "x": 180,
+          "y": 0,
+          "h": 900
+        },
+        ".main": {
+          "x": 440,
+          "y": -270,
+          "h": 1395.28125
+        },
+        ".tl-rail": {
+          "x": 441,
+          "y": 56,
+          "h": 788
+        },
+        "gap": "59px",
+        "transform": "none"
+      },
+      {
+        "y": 555,
+        ".masthead": {
+          "x": 180,
+          "y": -29.71875,
+          "h": 900
+        },
+        ".main": {
+          "x": 440,
+          "y": -525,
+          "h": 1395.28125
+        },
+        ".tl-rail": {
+          "x": 441,
+          "y": 56,
+          "h": 758.28125
+        },
+        "gap": "56.03px",
+        "transform": "none"
+      },
+      {
+        "y": 555,
+        ".masthead": {
+          "x": 180,
+          "y": -29.71875,
+          "h": 900
+        },
+        ".main": {
+          "x": 440,
+          "y": -525,
+          "h": 1395.28125
+        },
+        ".tl-rail": {
+          "x": 441,
+          "y": 56,
+          "h": 758.28125
+        },
+        "gap": "56.03px",
+        "transform": "none"
+      }
+    ],
+    "frameSummary": {
+      "p50": 16.699999999999818,
+      "p95": 16.799999999999727,
+      "max": 33.599999999998545
+    }
+  },
+  "scroll": [
+    {
+      "y": 20,
+      ".masthead": {
+        "x": 180,
+        "y": 10,
+        "h": 900
+      },
+      ".main": {
+        "x": 440,
+        "y": 10,
+        "h": 1395.28125
+      },
+      ".tl-rail": {
+        "x": 441,
+        "y": 66,
+        "h": 778
+      },
+      "gap": "58px",
+      "transform": "none"
+    },
+    {
+      "y": 100,
+      ".masthead": {
+        "x": 180,
+        "y": 0,
+        "h": 900
+      },
+      ".main": {
+        "x": 440,
+        "y": -70,
+        "h": 1395.28125
+      },
+      ".tl-rail": {
+        "x": 441,
+        "y": 56,
+        "h": 788
+      },
+      "gap": "59px",
+      "transform": "none"
+    },
+    {
+      "y": 300,
+      ".masthead": {
+        "x": 180,
+        "y": 0,
+        "h": 900
+      },
+      ".main": {
+        "x": 440,
+        "y": -270,
+        "h": 1395.28125
+      },
+      ".tl-rail": {
+        "x": 441,
+        "y": 56,
+        "h": 788
+      },
+      "gap": "59px",
+      "transform": "none"
+    },
+    {
+      "y": 555,
+      ".masthead": {
+        "x": 180,
+        "y": -29.71875,
+        "h": 900
+      },
+      ".main": {
+        "x": 440,
+        "y": -525,
+        "h": 1395.28125
+      },
+      ".tl-rail": {
+        "x": 441,
+        "y": 56,
+        "h": 758.28125
+      },
+      "gap": "56.03px",
+      "transform": "none"
+    },
+    {
+      "y": 555,
+      ".masthead": {
+        "x": 180,
+        "y": -29.71875,
+        "h": 900
+      },
+      ".main": {
+        "x": 440,
+        "y": -525,
+        "h": 1395.28125
+      },
+      ".tl-rail": {
+        "x": 441,
+        "y": 56,
+        "h": 758.28125
+      },
+      "gap": "56.03px",
+      "transform": "none"
+    }
+  ],
+  "metric": {
+    "Timestamp": 23.267155000000457,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": -3,
+    "Frames": 0,
+    "JSEventListeners": 145,
+    "LayoutObjects": 1066,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 982,
+    "Resources": -13,
+    "ContextLifecycleStateObservers": -11,
+    "V8PerContextDatas": -2,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": -3,
+    "AdSubframes": 0,
+    "DetachedScriptStates": -2,
+    "ArrayBufferContents": 0,
+    "LayoutCount": 253,
+    "RecalcStyleCount": 1646,
+    "LayoutDuration": 0.40287500000000004,
+    "RecalcStyleDuration": 1.059307,
+    "DevToolsCommandDuration": 0.00024199999999999916,
+    "ScriptDuration": 0.15655,
+    "V8CompileDuration": 0,
+    "TaskDuration": 2.495682,
+    "TaskOtherDuration": 0.8767079999999999,
+    "ThreadTime": 2.427595,
+    "ProcessTime": 3.275567,
+    "JSHeapUsedSize": -455780,
+    "JSHeapTotalSize": -2097152,
+    "FirstMeaningfulPaint": 0,
+    "DomContentLoaded": 0,
+    "NavigationStart": 0
+  },
+  "durations": {
+    "Layout": {
+      "count": 253,
+      "ms": 399.6220000000002
+    },
+    "UpdateLayoutTree": {
+      "count": 1644,
+      "ms": 1058.3889999999967
+    },
+    "Paint": {
+      "count": 2302,
+      "ms": 47.44900000000042
+    },
+    "CompositeLayers": {
+      "count": 0,
+      "ms": 0
+    },
+    "EventDispatch": {
+      "count": 107,
+      "ms": 214.24699999999999
+    },
+    "WheelDispatch": {
+      "count": 100,
+      "ms": 214.064
+    }
+  },
+  "errors": [],
+  "resources": [
+    "http://127.0.0.1:1319/livereload.js?mindelay=10&v=2&port=1319&path=livereload",
+    "http://127.0.0.1:1319/css/custom.css?v=20261201-4",
+    "https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.css",
+    "http://127.0.0.1:1319/js/view-image.min.js?v=20261028-05",
+    "http://127.0.0.1:1319/js/poster-review.js",
+    "http://127.0.0.1:1319/css/fonts.css",
+    "http://127.0.0.1:1319/css/palettes.css?v=20261130-1",
+    "http://127.0.0.1:1319/css/style.css?v=20261201-01",
+    "http://127.0.0.1:1319/js/font-switcher.js?v=20261124-01",
+    "http://127.0.0.1:1319/js/palette-switcher.js?v=20261125-1",
+    "http://127.0.0.1:1319/js/marked.min.js",
+    "http://127.0.0.1:1319/js/lately.min.js",
+    "http://127.0.0.1:1319/css/comments.css?v=20261125-16",
+    "http://127.0.0.1:1319/js/comments.js?v=20261125-07",
+    "http://127.0.0.1:1319/js/emaction.js?v=20261201-02",
+    "http://127.0.0.1:1319/js/bb-quote.js?v=20261110-01",
+    "http://127.0.0.1:1319/js/bb-comments.js?v=20261201-01",
+    "http://127.0.0.1:1319/js/bb-home.js?v=20261201-01",
+    "http://127.0.0.1:1319/memos.json",
+    "http://127.0.0.1:1319/favicon.ico",
+    "http://127.0.0.1:1319/timeline/a/0.json",
+    "https://emaction-api.hux.ink/reactions?targetId=memo-1303",
+    "https://emaction-api.hux.ink/reactions?targetId=memo-1318",
+    "https://emaction-api.hux.ink/reactions?targetId=memo-1317",
+    "https://emaction-api.hux.ink/reactions?targetId=memo-1316",
+    "https://emaction-api.hux.ink/reactions?targetId=memo-1315",
+    "https://emaction-api.hux.ink/reactions?targetId=memo-1314",
+    "https://img.hux.ink/images/2026/12/w20261208084611-736054.jpg",
+    "https://img.hux.ink/images/2026/12/w20261206172227-6017a3.jpg",
+    "https://img.hux.ink/images/2026/12/w20261206082811-c0e794.jpg",
+    "http://localhost:8787/api/comments/count?threads=memo%3A1303%2Cmemo%3A1318%2Cmemo%3A1317%2Cmemo%3A1316%2Cmemo%3A1315%2Cmemo%3A1314",
+    "http://p4.music.126.net/QAh2LRdcJUsp12hNhJIKKg==/109951163509463684.jpg?param=130y130",
+    "http://p4.music.126.net/QAh2LRdcJUsp12hNhJIKKg==/109951163509463684.jpg?param=130y130",
+    "http://127.0.0.1:1319/timeline/a/1.json"
+  ]
+}

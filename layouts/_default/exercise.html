@@ -552,31 +552,60 @@
 {{ range $sortedActivities }}{{ $years = $years | append (substr .start_date_local 0 4) }}{{ end }}
 {{ $years = sort ($years | uniq) "value" "desc" }}
 
+{{- $meta := slice -}}
+{{- $cards := slice -}}
+{{- $initialRuns := slice -}}
+{{- range $i, $r := $sortedActivities -}}
+  {{- if strings.HasPrefix $r.start_date_local (index $years 0) -}}{{- $initialRuns = $initialRuns | append $r -}}{{- end -}}
+  {{- $meta = $meta | append (dict "run_id" $r.run_id "name" $r.name "type" $r.type "start_date_local" $r.start_date_local "location_country" $r.location_country "moving_time" $r.moving_time "distance" $r.distance "average_speed" $r.average_speed "average_heartrate" $r.average_heartrate "_card" $i) -}}
+  {{- $cards = $cards | append (partial "exercise-card.html" (dict "items" (slice $r) "themes" $themeMap "defaultTheme" $defaultTheme)) -}}
+{{- end -}}
+{{- $metaResource := resources.FromString "exercise/meta.json" ($meta | jsonify) | fingerprint -}}
+{{- $metaResource.Publish -}}
+{{- $tracks := dict -}}
+{{- range $year := $years -}}
+  {{- $entries := dict -}}
+  {{- range $sortedActivities -}}
+    {{- if strings.HasPrefix .start_date_local $year -}}
+      {{- $entries = merge $entries (dict (printf "%.0f" .run_id) (.summary_polyline | default "")) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $r := resources.FromString (printf "exercise/tracks/%s.json" $year) ($entries | jsonify) | fingerprint -}}
+  {{- $r.Publish -}}
+  {{- $tracks = merge $tracks (dict $year $r.RelPermalink) -}}
+{{- end -}}
+{{- $version := md5 ($cards | jsonify) -}}
+{{- $cardBase := printf "exercise/cards/%s" $version -}}
+{{- range $i := seq 0 (sub (int (math.Ceil (div (float (len $cards)) 24.0))) 1) -}}
+  {{- $r := resources.FromString (printf "%s/%d.json" $cardBase $i) (dict "items" (first 24 (after (mul $i 24) $cards)) | jsonify) -}}
+  {{- $r.Publish -}}
+{{- end -}}
+
 <div class="exercise-container">
   <div class="pagetitle">{{ .Content }}</div>
 
   <div id="year-nav-container">
-    <div class="scroll-btn" id="scroll-left-btn" onclick="scrollYearNav('left')">
+    <button type="button" class="scroll-btn" id="scroll-left-btn" onclick="scrollYearNav('left')" aria-label="向左滚动">
        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none" aria-hidden="true">
          <path d="M11 6.5 5.5 12 11 17.5 13 15.5 9.5 12 13 8.5Z"></path>
          <path d="M18 6.5 12.5 12 18 17.5 20 15.5 16.5 12 20 8.5Z"></path>
        </svg>
-    </div>
+    </button>
     
     <ul class="year-list" id="year-nav">
       {{ range $index, $year := $years }}
-        <li class="button {{ if eq $index 0 }}selected{{ end }}" data-year="{{ . }}" onclick="window.KoobaiRun.ui.setYear('{{ . }}')">{{ . }}</li>
+        <li><button type="button" disabled class="button {{ if eq $index 0 }}selected{{ end }}" data-year="{{ . }}" onclick="window.KoobaiRun.ui.setYear('{{ . }}')">{{ . }}</button></li>
       {{ end }}
       <!-- 👈 追加全部按钮 -->
-      <li class="button" data-year="All" onclick="window.KoobaiRun.ui.setYear('All')">全部</li>
+      <li><button type="button" disabled class="button" data-year="All" onclick="window.KoobaiRun.ui.setYear('All')">全部</button></li>
     </ul>
     
-    <div class="scroll-btn" id="scroll-right-btn" onclick="scrollYearNav('right')">
+    <button type="button" class="scroll-btn" id="scroll-right-btn" onclick="scrollYearNav('right')" aria-label="向右滚动">
        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none" aria-hidden="true">
          <path d="M6 6.5 11.5 12 6 17.5 4 15.5 7.5 12 4 8.5Z"></path>
          <path d="M13 6.5 18.5 12 13 17.5 11 15.5 14.5 12 11 8.5Z"></path>
        </svg>
-    </div>
+    </button>
   </div>
 
   <div class="globalSection" id="global-stats"></div>
@@ -587,114 +616,33 @@
   <div class="map-placeholder" id="map-trigger">
     <div id="map-wrapper">
       <div id="mapbox-container" style="width: 100%; height: 100%;"></div>
+      <button id="exercise-map-load" type="button" class="button-load" hidden>重试地图</button>
+      <p id="exercise-map-status" role="status"></p>
     </div>
   </div>
 
   <div class="shuju-list">
     
     <div class="controlsArea" id="month-nav-container">
-      <div class="scroll-btn" id="scroll-left-month-btn" onclick="scrollMonthNav('left')">
+      <button type="button" class="scroll-btn" id="scroll-left-month-btn" onclick="scrollMonthNav('left')" aria-label="向左滚动">
          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none" aria-hidden="true">
            <path d="M11 6.5 5.5 12 11 17.5 13 15.5 9.5 12 13 8.5Z"></path>
            <path d="M18 6.5 12.5 12 18 17.5 20 15.5 16.5 12 20 8.5Z"></path>
          </svg>
-      </div>
+      </button>
       
       <div class="filterBar" id="month-filter-bar"></div>
       
-      <div class="scroll-btn" id="scroll-right-month-btn" onclick="scrollMonthNav('right')">
+      <button type="button" class="scroll-btn" id="scroll-right-month-btn" onclick="scrollMonthNav('right')" aria-label="向右滚动">
          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none" aria-hidden="true">
            <path d="M6 6.5 11.5 12 6 17.5 4 15.5 7.5 12 4 8.5Z"></path>
            <path d="M13 6.5 18.5 12 13 17.5 11 15.5 14.5 12 11 8.5Z"></path>
          </svg>
-      </div>
+      </button>
     </div>
 
     <div class="cardList" id="run-list">
-      {{ range $sortedActivities }}
-        {{ $y := substr .start_date_local 0 4 }}
-        {{ $m := substr .start_date_local 5 2 }}
-        {{ $theme := default $defaultTheme (index $themeMap .type) }}
-        
-        <div class="runCard item-year-{{ $y }} item-month-{{ $m }}" 
-             data-run-id="{{ printf "%.0f" .run_id }}" 
-             data-run-type="{{ .type }}"
-             onclick="window.KoobaiRun.map.flyTo('{{ printf "%.0f" .run_id }}')" 
-             style="cursor: pointer; {{ if ne $y (index $years 0) }}display: none;{{ end }}">
-          
-          <div class="iconRing" data-polyline="{{ .summary_polyline }}"></div>
-          
-          <div class="cardContent">
-            <div class="leftInfo">
-              <div class="runName">{{ .name }}</div>
-
-              <div class="runDistance" style="color: {{ $theme.color }}">
-                {{ if in (slice "Stair" "RopeSkipping" "Workout") .type }}
-
-                  {{ $timeParts := split .moving_time ":" }}
-                  {{ $hours := int (float (index $timeParts 0)) }}
-                  {{ $minutes := int (float (index $timeParts 1)) }}
-                  {{ $totalMinutes := add (mul $hours 60) $minutes }}
-
-                  {{ $totalMinutes }}
-                  <span class="distUnit">min</span>                
-
-                {{ else }}
-
-                  {{ printf "%.2f" (div (math.Floor (div .distance 10.0)) 100.0) }}
-                  <span class="distUnit">km</span>
-
-                {{ end }}
-              </div>
-            </div>
-
-            <div class="rightInfo">
-              <time class="runDate">
-                {{ substr .start_date_local 5 5 }} {{ substr .start_date_local 11 5 }}
-              </time>
-            </div>
-          </div>
-
-          <div class="runTooltip">
-            <div class="ttList">
-              <div class="ttItem">
-                <div class="ttNameWrap"><span class="ttName">用时</span></div>
-                <span class="ttNum">{{ default "--" .moving_time }}</span>
-              </div>
-              
-              {{ if and .average_speed (gt .average_speed 0) }}
-                {{ $speedLabel := "配速" }}
-                {{ $speedVal := "--" }}
-                {{ $speedUnit := "min/km" }} {{ if in (slice "Ride" "VirtualRide" "EBikeRide") .type }}
-                  {{ $speedLabel = "均速" }}
-                  {{ $speedVal = printf "%.1f" (mul .average_speed 3.6) }}
-                  {{ $speedUnit = "km/h" }} {{ else }}
-                  {{ $speedLabel = "配速" }}
-                  {{ $totalSecs := cast.ToInt (math.Round (div 1000.0 .average_speed)) }}
-                  {{ $paceMin := div $totalSecs 60 }}
-                  {{ $paceSec := mod $totalSecs 60 }}
-                  {{ $speedVal = printf "%d'%02d\"" $paceMin $paceSec }}
-                {{ end }}
-                
-                <div class="ttItem">
-                  <div class="ttNameWrap">
-                    <span class="ttName">{{ $speedLabel }}</span>
-                  </div>
-                  <span class="ttNum">{{ $speedVal }} <small>{{ $speedUnit }}</small></span>
-                </div>
-              {{ end }}
-
-              {{ if .average_heartrate }}
-                <div class="ttItem">
-                  <div class="ttNameWrap"><span class="ttName">心率</span></div>
-                  <span class="ttNum">{{ .average_heartrate }} <small>BPM</small></span>
-                </div>
-              {{ end }}
-            </div>
-          </div>
-
-        </div>
-      {{ end }}
+      {{ partial "exercise-card.html" (dict "items" (first 12 $initialRuns) "themes" $themeMap "defaultTheme" $defaultTheme) }}
     </div>
     <div class="exercise-load-more-wrap" id="exercise-load-more-wrap" hidden>
       <button type="button" class="button-load" onclick="window.KoobaiRun.ui.loadMoreRuns()">继续扑腾</button>
@@ -702,8 +650,7 @@
   </div>
 </div>
 
-<script src="https://api.mapbox.com/mapbox-gl-js/v3.20.0/mapbox-gl.js"></script>
-<link href="https://api.mapbox.com/mapbox-gl-js/v3.20.0/mapbox-gl.css" rel="stylesheet">
+
 
 <script>
   // 1. 年份导航箭头更新逻辑
@@ -788,7 +735,10 @@
 });
 
   window.KoobaiRun = {
-    data: {{ $sortedActivities | jsonify | safeJS }},
+    data: [],
+    metaUrl: {{ $metaResource.RelPermalink | jsonify | safeJS }},
+    tracks: {{ $tracks | jsonify | safeJS }},
+    cardBase: {{ ($cardBase | relURL) | jsonify | safeJS }},
     config: { MAPBOX_TOKEN: "pk.eyJ1IjoiYmVuLTI5IiwiYSI6ImNrZ3Q4Ym9mMDBqMGYyeXFvODV2dWl6YzQifQ.gSKoWF-fMjhzU67TuDezJQ" },
     ui: null,
     map: null
@@ -798,74 +748,21 @@
     const wrapper = document.getElementById('map-wrapper');
     const trigger = document.getElementById('map-trigger');
 
+    let queued = false;
+    function updateFloatingMap() {
+      queued = false;
+      if (!wrapper || !trigger || !window.KoobaiRun.mapLoaded) return;
+      wrapper.classList.toggle('is-floating', trigger.getBoundingClientRect().bottom < 50);
+    }
     window.addEventListener('scroll', () => {
-      if (!wrapper || !trigger) return;
-      const triggerBottom = trigger.offsetTop + trigger.offsetHeight;
-      if (window.scrollY > triggerBottom - 50) {
-        wrapper.classList.add('is-floating');
-      } else {
-        wrapper.classList.remove('is-floating');
-      }
+      if (!queued && window.KoobaiRun.mapLoaded) { queued = true; requestAnimationFrame(updateFloatingMap); }
     }, { passive: true });
+    document.addEventListener('exercise:mapready', updateFloatingMap);
   });
 </script>
 
-<script defer src="/js/exercise-ui.js"></script>
-<script defer src="/js/exercise-map.js"></script>
-
-<script>
-  /* 从首页时间线的「运动」浮窗点进来时会带着 ?run=<run_id>。
-     这里只做三件事：切到那条记录所在的年份、把它从分页里翻出来滚到眼前、
-     再让地图飞过去。没有这个参数时整段不执行，页面对普通访问没有任何变化。 */
-  (function () {
-    var runId = (location.search.match(/[?&]run=(\d+)/) || [])[1] ||
-                ((location.hash || '').match(/^#run-(\d+)$/) || [])[1];
-    if (!runId) return;
-
-    function locate(K, card) {
-      var year = (card.className.match(/item-year-(\d{4})/) || [])[1];
-      var btn = year && document.querySelector('#year-nav .button[data-year="' + year + '"]');
-      // 年份按钮同时驱动列表过滤和地图重绘；已经停在同一年就别再点一次，
-      // 重复 renderDataByYear 会把刚做好的高亮冲掉
-      if (btn && !btn.classList.contains('selected')) btn.click();
-
-      // 列表按月分页，目标那条可能还在「继续扑腾」后面，先把它翻出来
-      for (var i = 0; i < 12 && card.style.display === 'none'; i++) {
-        if (!K.ui.loadMoreRuns) break;
-        K.ui.loadMoreRuns();
-      }
-
-      setTimeout(function () {
-        card.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        var id = card.getAttribute('data-run-id');
-        K.map.flyTo(id);
-        // 底图 style 有可能晚一步 load，load 完会清一次高亮；飞起来但没选中时只补高亮，
-        // 不再 flyTo（同一个 id 连飞两次会被当成「取消选中」）
-        [1400, 3000, 5000].forEach(function (delay) {
-          setTimeout(function () {
-            if (!card.classList.contains('is-active') && K.ui.highlightRunInUI) {
-              K.ui.highlightRunInUI(id);
-            }
-          }, delay);
-        });
-      }, 320);
-    }
-
-    var waited = 0;
-    var timer = setInterval(function () {
-      waited += 100;
-      var K = window.KoobaiRun;
-      var card = document.querySelector('.runCard[data-run-id="' + runId + '"]');
-      var canvas = document.querySelector('#mapbox-container canvas');
-      // 地图实例要等 style.load 之后才画得动，光有 flyTo 函数不算就绪
-      if (!K || !K.ui || !K.map || !canvas || !card) {
-        if (waited > 15000) clearInterval(timer);
-        return;
-      }
-      clearInterval(timer);
-      locate(K, card);
-    }, 100);
-  })();
-</script>
+<script defer src="/js/exercise-data.js?v=20261208-1"></script>
+<script defer src="/js/exercise-ui.js?v=20261208-1"></script>
+<script defer src="/js/exercise-map-loader.js?v=20261208-2"></script>
 
 {{ partial "footer-empty.html" . }}

@@ -511,19 +511,19 @@ figure img{max-width:100%;border-radius:0;display: inline-block;margin-block-sta
     width: 30px;
   }
 
-  #menu-check ~ label .close-icon {
+  #menu-check ~ #menu-label .close-icon {
     display: none;
   }
 
-  #menu-check ~ label .open-icon {
+  #menu-check ~ #menu-label .open-icon {
     display: inline-block;
   }
 
-  #menu-check:checked ~ label .close-icon {
+  #menu-check:checked ~ #menu-label .close-icon {
     display: inline-block;
   }
 
-  #menu-check:checked ~ label .open-icon {
+  #menu-check:checked ~ #menu-label .open-icon {
     display: none;
   }
 

@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+window.initExerciseMap = function () {
   'use strict';
 
   if (typeof mapboxgl === 'undefined' || !window.KoobaiRun) {
@@ -93,9 +93,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  let mapResizeObserver;
+  const lifecycle = new AbortController();
   const mapWrapper = document.getElementById('map-wrapper');
   if (mapWrapper && window.ResizeObserver) {
-    new ResizeObserver(() => { requestAnimationFrame(() => map.resize()); }).observe(mapWrapper);
+    mapResizeObserver = new ResizeObserver(() => { requestAnimationFrame(() => { if (!lifecycle.signal.aborted) map.resize(); }); });
+    mapResizeObserver.observe(mapWrapper);
   }
 
   let currentMapStyle = getMapStyleUrl();
@@ -119,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
 
   if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateMapTheme);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateMapTheme, { signal: lifecycle.signal });
   }
 
 
@@ -209,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let isFirstLoad = true;
   
   const firstYearBtn = document.querySelector('#year-nav .button');
-  let currentYear = firstYearBtn ? firstYearBtn.getAttribute('data-year') : "2026";
+  let currentYear = window.KoobaiRun.ui ? window.KoobaiRun.ui.currentYear : firstYearBtn ? firstYearBtn.getAttribute('data-year') : "2026";
 
   const resetState = () => {
     if (animationRef) cancelAnimationFrame(animationRef);
@@ -370,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () => {
     renderDataByYear(currentYear); 
   });
 
-  document.getElementById('year-nav')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.button'); 
+  document.addEventListener('exercise:year', (e) => {
+    const btn = document.querySelector('#year-nav .button.selected');
     if (btn) {
       renderDataByYear(btn.getAttribute('data-year'));
       const statsPanel = document.getElementById('map-stats-panel');
@@ -379,7 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
         statsPanel.style.display = 'none'; 
       }
     }
-  });
+  }, { signal: lifecycle.signal });
 
 
   /* ========================================================================
@@ -696,4 +699,12 @@ document.addEventListener('DOMContentLoaded', () => {
       
     }
   };
-});
+  return new Promise((resolve, reject) => {
+    if (map.loaded()) { resolve(); return; }
+    const timer = setTimeout(() => {
+      lifecycle.abort(); themeObserver.disconnect(); mapResizeObserver?.disconnect();
+      map.remove(); reject(new Error('Map timed out'));
+    }, 20000);
+    map.once('load', () => { clearTimeout(timer); resolve(); });
+  });
+};

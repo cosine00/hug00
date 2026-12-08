@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/build-timeline.mjs && hugo",
+  "buildCommand": "node scripts/build-timeline.mjs && node scripts/build-image-metadata.mjs --remote --budget-ms=20000 && hugo",
   "outputDirectory": "public",
   "rewrites": [
     {

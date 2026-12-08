@@ -123,10 +123,6 @@ const allCSS = `
 .bb-image-trigger:hover,.bb-image-trigger:focus-visible{color:var(--accent-hover,var(--accent,#42b983));opacity:1;transform:translateY(-1px);}
 .bb-image-trigger:focus-visible{outline:1px solid currentColor;outline-offset:2px;border-radius:2px;}
 .bb-image-count{position:absolute;left:.68em;top:-.52em;display:inline-flex;align-items:center;justify-content:center;min-width:1.25em;height:1.25em;padding:0 .22em;box-sizing:border-box;border:1px solid var(--surface,var(--background,#fff));border-radius:999px;background:var(--accent,#42b983);color:var(--accent-contrast,#fff);font:600 .52em/1 system-ui,sans-serif;letter-spacing:-.02em;box-shadow:0 1px 3px rgba(0,0,0,.14);pointer-events:none;}
-.bb-image-preview{position:absolute;left:0;bottom:calc(100% + 10px);z-index:30;width:min(320px,calc(100vw - 48px));padding:5px;border:1px solid var(--border,#dfe3e6);border-radius:10px;background:var(--surface,#fff);box-shadow:0 12px 32px rgba(0,0,0,.2);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(5px) scale(.985);transform-origin:left bottom;transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s;}
-.bb-image-preview img{display:block;width:100%;height:auto;max-width:none;max-height:360px;margin:0;border-radius:6px;background:var(--surface-muted,var(--surface,#fff));object-fit:contain;}
-@media (hover:hover) and (pointer:fine){.bb-image-trigger:hover .bb-image-preview,.bb-image-trigger:focus-visible .bb-image-preview{opacity:1;visibility:visible;transform:translateY(0) scale(1);transition-delay:.16s,.16s,0s;}}
-@media (hover:none),(pointer:coarse){.bb-image-preview{display:none;}}
 
 /* --- 优化标签药丸：去掉下划线并增加悬停动效 --- */
 .tag-span {
@@ -222,7 +218,7 @@ function renderMemoImageTrigger(item) {
   if (!images.length) return '';
   const first = escapeMemoAttr(images[0]);
   const count = images.length > 1 ? `<span class="bb-image-count">+${images.length - 1}</span>` : '';
-  return `<button class="attach-btn bb-image-trigger" type="button" data-id="${escapeMemoAttr(item.id)}" data-tooltip="查看图片" aria-label="查看${images.length}张图片"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9" r="1.5"></circle><path d="m4 17 4.5-4.5 3.5 3 2.5-2.5 5.5 5"></path></svg>${count}<span class="bb-image-preview" aria-hidden="true"><img class="bb-image-preview-image" src="${first}" alt="" loading="lazy" decoding="async"></span></button>`;
+  return `<button class="attach-btn bb-image-trigger" type="button" data-id="${escapeMemoAttr(item.id)}" data-tooltip="查看图片" aria-label="查看${images.length}张图片"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9" r="1.5"></circle><path d="m4 17 4.5-4.5 3.5 3 2.5-2.5 5.5 5"></path></svg>${count}<span class="bb-image-preview" aria-hidden="true"><img class="bb-image-preview-image" data-src="${first}" alt="" loading="lazy" decoding="async"></span></button>`;
 }
 
 function appendMemoImageTrigger(content, trigger) {

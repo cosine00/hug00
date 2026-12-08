@@ -1,0 +1,84 @@
+      {{ $themeMap := .themes }}{{ $defaultTheme := .defaultTheme }}{{ range .items }}
+        {{ $y := substr .start_date_local 0 4 }}
+        {{ $m := substr .start_date_local 5 2 }}
+        {{ $theme := default $defaultTheme (index $themeMap .type) }}
+        
+        <div class="runCard item-year-{{ $y }} item-month-{{ $m }}" 
+             data-run-id="{{ printf "%.0f" .run_id }}" 
+             data-run-type="{{ .type }}"
+             onclick="window.KoobaiRun.map.flyTo('{{ printf "%.0f" .run_id }}')" 
+             style="cursor:pointer">
+          
+          <div class="iconRing"></div>
+          
+          <div class="cardContent">
+            <div class="leftInfo">
+              <div class="runName">{{ .name }}</div>
+
+              <div class="runDistance" style="color: {{ $theme.color }}">
+                {{ if in (slice "Stair" "RopeSkipping" "Workout") .type }}
+
+                  {{ $timeParts := split .moving_time ":" }}
+                  {{ $hours := int (float (index $timeParts 0)) }}
+                  {{ $minutes := int (float (index $timeParts 1)) }}
+                  {{ $totalMinutes := add (mul $hours 60) $minutes }}
+
+                  {{ $totalMinutes }}
+                  <span class="distUnit">min</span>                
+
+                {{ else }}
+
+                  {{ printf "%.2f" (div (math.Floor (div .distance 10.0)) 100.0) }}
+                  <span class="distUnit">km</span>
+
+                {{ end }}
+              </div>
+            </div>
+
+            <div class="rightInfo">
+              <time class="runDate">
+                {{ substr .start_date_local 5 5 }} {{ substr .start_date_local 11 5 }}
+              </time>
+            </div>
+          </div>
+
+          <div class="runTooltip">
+            <div class="ttList">
+              <div class="ttItem">
+                <div class="ttNameWrap"><span class="ttName">用时</span></div>
+                <span class="ttNum">{{ default "--" .moving_time }}</span>
+              </div>
+              
+              {{ if and .average_speed (gt .average_speed 0) }}
+                {{ $speedLabel := "配速" }}
+                {{ $speedVal := "--" }}
+                {{ $speedUnit := "min/km" }} {{ if in (slice "Ride" "VirtualRide" "EBikeRide") .type }}
+                  {{ $speedLabel = "均速" }}
+                  {{ $speedVal = printf "%.1f" (mul .average_speed 3.6) }}
+                  {{ $speedUnit = "km/h" }} {{ else }}
+                  {{ $speedLabel = "配速" }}
+                  {{ $totalSecs := cast.ToInt (math.Round (div 1000.0 .average_speed)) }}
+                  {{ $paceMin := div $totalSecs 60 }}
+                  {{ $paceSec := mod $totalSecs 60 }}
+                  {{ $speedVal = printf "%d'%02d\"" $paceMin $paceSec }}
+                {{ end }}
+                
+                <div class="ttItem">
+                  <div class="ttNameWrap">
+                    <span class="ttName">{{ $speedLabel }}</span>
+                  </div>
+                  <span class="ttNum">{{ $speedVal }} <small>{{ $speedUnit }}</small></span>
+                </div>
+              {{ end }}
+
+              {{ if .average_heartrate }}
+                <div class="ttItem">
+                  <div class="ttNameWrap"><span class="ttName">心率</span></div>
+                  <span class="ttNum">{{ .average_heartrate }} <small>BPM</small></span>
+                </div>
+              {{ end }}
+            </div>
+          </div>
+
+        </div>
+      {{ end }}

@@ -525,7 +525,7 @@
     group.className = 'cm-actions';
     group.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-left:0;';
     group.innerHTML =
-      '<button type="button" class="cm-pill" data-memo="' + esc(id) + '">' +
+      '<button type="button" class="cm-pill" aria-label="查看或发表评论" data-memo="' + esc(id) + '">' +
         COMMENT_ICON + '<span class="cm-pill-count"></span>' +
       '</button>';
 

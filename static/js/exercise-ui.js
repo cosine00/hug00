@@ -100,6 +100,7 @@
       this.listMonth = 'All';
       this.activityFilter = 'All';
       this.runPageSize = 12;
+      this.listToken = 0; this.yearToken = 0;
       this.visibleRunCount = this.runPageSize;
       this.setSmartMonth(); 
       this.replaceIconsWithTracks();
@@ -131,11 +132,31 @@
       this.calMonthIndex = runsInYear.length > 0 ? Math.max(...runsInYear.map(r => parseInt(r.start_date_local.substring(5, 7), 10) - 1)) : new Date().getMonth();
     }
 
-    setYear(year) {
+    async setYear(year) {
+      const token = ++this.yearToken;
+      const nav = document.getElementById('year-nav');
+      nav.setAttribute('aria-busy', 'true');
+      try { await window.KoobaiRun.ensureTracks(year); }
+      catch (_) {
+        if (token === this.yearToken) {
+          nav.removeAttribute('aria-busy');
+          this.listNotice('该年份轨迹暂时无法加载，当前记录仍保留，请重新选择年份重试。');
+        }
+        return false;
+      }
+      if (token !== this.yearToken) return false;
+      nav.removeAttribute('aria-busy');
       this.currentYear = year;
-      document.querySelectorAll('#year-nav .button').forEach(btn => btn.classList.toggle('selected', btn.getAttribute('data-year') === year));
+      document.querySelectorAll('#year-nav .button').forEach(btn => {
+        const selected = btn.getAttribute('data-year') === year;
+        btn.classList.toggle('selected', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
       this.setSmartMonth();
       this.renderAll();
+      await this.listJob;
+      document.dispatchEvent(new CustomEvent('exercise:year', { detail: { year: year } }));
+      return true;
     }
 
     setCalMonth(dir) {
@@ -164,20 +185,63 @@
       });
     }
 
+    listNotice(text) {
+      let status = document.getElementById('exercise-list-status');
+      if (!status) {
+        status = document.createElement('p'); status.id = 'exercise-list-status';
+        status.setAttribute('role', 'status');
+        document.getElementById('run-list').after(status);
+      }
+      status.textContent = text;
+    }
+
     renderRunList() {
-      const cards = Array.from(document.querySelectorAll('#run-list .runCard'));
-      const matchingCards = cards.filter(card => {
-        const isYearMatch = this.currentYear === 'All' || card.classList.contains(`item-year-${this.currentYear}`);
-        const isMonthMatch = this.listMonth === 'All' || card.classList.contains(`item-month-${this.listMonth}`);
-        const isActivityMatch = this.matchesActivityFilter(card.getAttribute('data-run-type'));
-        return isYearMatch && isMonthMatch && isActivityMatch;
-      });
-
-      cards.forEach(card => { card.style.display = 'none'; });
-      matchingCards.slice(0, this.visibleRunCount).forEach(card => { card.style.display = 'flex'; });
-
-      const loadMoreWrap = document.getElementById('exercise-load-more-wrap');
-      if (loadMoreWrap) loadMoreWrap.hidden = matchingCards.length <= this.visibleRunCount;
+      const token = ++this.listToken;
+      const list = document.getElementById('run-list');
+      const matching = this.allRuns.filter(run =>
+        (this.currentYear === 'All' || run.start_date_local.startsWith(this.currentYear)) &&
+        (this.listMonth === 'All' || run.start_date_local.slice(5, 7) === this.listMonth) &&
+        this.matchesActivityFilter(run.type));
+      const wanted = matching.slice(0, this.visibleRunCount);
+      const button = document.querySelector('#exercise-load-more-wrap button');
+      if (button) button.disabled = true;
+      list.setAttribute('aria-busy', 'true');
+      this.listJob = Promise.all(wanted.map(run => window.KoobaiRun.cardHTML(run)))
+        .then(htmls => {
+          if (token !== this.listToken) return;
+          const existing = new Map(Array.from(list.children).map(card => [String(Number(card.dataset.runId)), card]));
+          const nodes = wanted.map((run, i) => {
+            const id = String(Number(run.run_id));
+            let card = existing.get(id);
+            if (!card) {
+              const template = document.createElement('template'); template.innerHTML = htmls[i];
+              card = template.content.firstElementChild;
+            }
+            existing.delete(id); card.style.display = 'flex';
+            card.setAttribute('role', 'button'); card.tabIndex = 0;
+            card.setAttribute('aria-label', run.name + ' ' + run.start_date_local.slice(0, 10));
+            return card;
+          });
+          existing.forEach(card => card.remove());
+          nodes.forEach((card, i) => { if (list.children[i] !== card) list.insertBefore(card, list.children[i] || null); });
+          this.replaceIconsWithTracks();
+          list.querySelectorAll('.card-achievement-pill,.ttAchieveRow').forEach(el => el.remove());
+          this.addPillsToCards(this.computeEngineData());
+          this.listError = false; this.listNotice(wanted.length ? '' : '没有符合条件的运动记录');
+          document.getElementById('exercise-load-more-wrap').hidden = matching.length <= this.visibleRunCount;
+          if (button) button.textContent = '加载更多';
+        })
+        .catch(() => {
+          if (token !== this.listToken) return;
+          this.listError = true; this.listNotice('记录暂时未能加载，已显示的记录仍保留。');
+          document.getElementById('exercise-load-more-wrap').hidden = false;
+          if (button) button.textContent = '重试加载';
+        })
+        .finally(() => {
+          if (token !== this.listToken) return;
+          list.removeAttribute('aria-busy'); if (button) button.disabled = false;
+        });
+      return this.listJob;
     }
 
     matchesActivityFilter(type, filter = this.activityFilter) {
@@ -216,7 +280,7 @@
     }
 
     loadMoreRuns() {
-      this.visibleRunCount += this.runPageSize;
+      if (!this.listError) this.visibleRunCount += this.runPageSize;
       this.renderRunList();
     }
 
@@ -556,7 +620,7 @@
       this.renderMonthFilterUI(engine.availableMonths);
       this.setListMonth('All');
       this.renderCalendar(engine);
-      this.addPillsToCards(engine);
+
     }
 
     addPillsToCards(engine) {
@@ -619,8 +683,8 @@
       const container = document.getElementById('month-filter-bar');
       if (!container) return;
       const arr = monthsArr || Array.from(new Set(this.allRuns.filter(r => this.currentYear === 'All' || r.start_date_local?.startsWith(this.currentYear)).map(r => r.start_date_local.slice(5, 7)))).sort().reverse();
-      const pills = arr.map(m => `<div class="filterPill ${this.listMonth === m ? 'activePill' : ''}" onclick="window.KoobaiRun.ui.setListMonth('${m}')">${m}</div>`).join('');
-      container.innerHTML = `<div class="filterPill ${this.listMonth === 'All' ? 'activePill' : ''}" onclick="window.KoobaiRun.ui.setListMonth('All')">全部</div>${pills}<div class="monthLabel">月</div>`;
+      const pills = arr.map(m => `<button type="button" class="filterPill ${this.listMonth === m ? 'activePill' : ''}" onclick="window.KoobaiRun.ui.setListMonth('${m}')">${m}</button>`).join('');
+      container.innerHTML = `<button type="button" class="filterPill ${this.listMonth === 'All' ? 'activePill' : ''}" onclick="window.KoobaiRun.ui.setListMonth('All')">全部</button>${pills}<div class="monthLabel">月</div>`;
     }
 
     renderCalendar(engine) {
@@ -864,11 +928,32 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    if (window.KoobaiRun && window.KoobaiRun.data) {
-      window.KoobaiRun.ui = new UIEngine(window.KoobaiRun.data);
-      window.KoobaiRun.ui.renderAll();
-    }
+  let initializing = false;
+  async function init() {
+    const K = window.KoobaiRun;
+    if (!K || K.ui || initializing) return;
+    initializing = true;
+    try {
+      const data = await K.ensureData();
+      const first = document.querySelector('#year-nav .button');
+      await K.ensureTracks(first ? first.dataset.year : String(new Date().getFullYear()));
+      K.ui = new UIEngine(data);
+      document.querySelectorAll('#year-nav button').forEach(button => { button.disabled = false; button.setAttribute('aria-pressed', String(button.classList.contains('selected'))); });
+      document.querySelector('#exercise-load-more-wrap button').onclick = () => K.ui.loadMoreRuns();
+      K.ui.renderAll();
+      await K.ui.listJob;
+      document.dispatchEvent(new Event('exercise:ready'));
+    } catch (_) {
+      const wrap = document.getElementById('exercise-load-more-wrap');
+      wrap.hidden = false;
+      const button = wrap.querySelector('button');
+      button.textContent = '数据暂时无法加载，点击重试';
+      button.onclick = init;
+    } finally { initializing = false; }
+  }
+  document.addEventListener('DOMContentLoaded', init);
+  document.getElementById('run-list')?.addEventListener('keydown', event => {
+    const card = event.target.closest('.runCard');
+    if (card && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); card.click(); }
   });
-
 })();
