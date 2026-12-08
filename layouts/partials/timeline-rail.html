@@ -621,6 +621,60 @@
   }
   .tl-tip.on{opacity:1}
 
+  /* ------------------------------ 箭头提示 ------------------------------ */
+  /* 原先五枚按钮靠原生 title 弹提示，浏览器那个灰底小方块太毛糙。
+     这里只换外壳：给文字套一层强调色描边、999px 圆角的浅底气泡，
+     贴在按钮外侧 8px。**字本身不动**——沿用正文的字体、10px 常规字重、
+     正常字距、1.45 行高。文案仍是原来那几句：↑「更新的动态」、↓「你滚」、
+     ↺「恢复初始状态」，左右两枚跟类型走，「切换至观影」这种由脚本刷。 */
+  .tl-more .control-tooltip{
+    position:absolute; top:50%; right:calc(100% + 8px); z-index:30;
+    display:inline-flex; align-items:center; width:max-content;
+    padding:1px 6px; box-sizing:border-box;
+    border:1px solid color-mix(in srgb, var(--accent, #6870a8) 26%, transparent);
+    border-radius:999px;
+    background:color-mix(in srgb, var(--surface, #fff) 94%, transparent);
+    color:var(--text, #2f3332);
+    box-shadow:0 3px 10px rgba(18, 34, 27, .09);
+    font-family:inherit; font-size:10px; font-weight:400;
+    line-height:1.45; letter-spacing:.01em;
+    white-space:nowrap;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translate(4px, -50%); transform-origin:right center;
+    transition:opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+  }
+  /* 左右两枚的气泡文案是脚本填的，填之前是空串，别让一个空心胶囊先闪一下 */
+  .tl-more .control-tooltip:empty{display:none}
+  .tl-more:hover .control-tooltip,
+  .tl-more:focus-visible .control-tooltip{
+    opacity:1; visibility:visible; transform:translate(0, -50%);
+    transition-delay:.08s, .08s, 0s;
+  }
+  /* 「下一个」左边紧挨着「上一个」和「下」，气泡朝左会横着盖住这两枚，
+     所以它单独朝右浮出，其余几枚一律朝左。 */
+  .tl-more-next .control-tooltip{
+    right:auto; left:calc(100% + 8px);
+    transform:translate(-4px, -50%); transform-origin:left center;
+  }
+  .tl-more-next:hover .control-tooltip,
+  .tl-more-next:focus-visible .control-tooltip{
+    transform:translate(0, -50%);
+  }
+  /* 底部三枚挤在 52px 内：‹ 朝左、› 朝右，夹在中间的 ↓ 左右都是邻座，
+     只能往上浮（上方是这条轨的空白），否则一定压在别人身上。 */
+  .tl-more-down .control-tooltip{
+    right:auto; bottom:calc(100% + 6px); left:50%; top:auto;
+    transform:translate(-50%, 4px); transform-origin:center bottom;
+  }
+  .tl-more-down:hover .control-tooltip,
+  .tl-more-down:focus-visible .control-tooltip{
+    transform:translate(-50%, 0);
+  }
+  /* 触屏没有 hover，胶囊永远不会出现，留着只是白占一层渲染 */
+  @media (hover: none), (pointer: coarse){
+    .tl-more .control-tooltip{display:none}
+  }
+
   /* 窄屏没有左右分栏，这条轨就没有立足之地，直接收掉 */
   @media screen and (max-width:960px){
     .tl-rail{display:none}
@@ -637,8 +691,9 @@
 <aside class="tl-rail" id="tlRail" aria-label="最近动态"
        data-cap="{{ $cap }}" data-rows="{{ $total }}" data-chunk="{{ $chunk }}"
        data-hist="{{ relURL "timeline/a" }}" data-kbase="{{ relURL "timeline/k" }}" data-kinds="{{ $ksStr }}">
-  <button class="tl-more tl-more-up" type="button" title="更新的动态" aria-label="更新的动态" hidden>
+  <button class="tl-more tl-more-up" type="button" aria-label="更新的动态" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 14.5 5.5-5.5 5.5 5.5"/></svg>
+    <span class="control-tooltip" aria-hidden="true">更新的动态</span>
   </button>
   <ol class="tl-list">
     {{- $idx := 0 -}}
@@ -649,21 +704,26 @@
       {{- $idx = add $idx 1 -}}
     {{- end -}}
   </ol>
-  <button class="tl-more tl-more-prev" type="button" title="切换类型" aria-label="上一个类型">
+  <button class="tl-more tl-more-prev" type="button" aria-label="上一个类型">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>
+    {{- /* 文案由脚本按当前类型算（「切换至观影」），模板里留空 */ -}}
+    <span class="control-tooltip" aria-hidden="true"></span>
   </button>
   {{- /* 悬停提示只留「你滚」这三个字（点名的文案）；完整的动作用无障碍名字表达，
          读屏时听到的仍然是「浏览更早的动态」。 */ -}}
-  <button class="tl-more tl-more-down" type="button" title="你滚" aria-label="浏览更早的动态" hidden>
+  <button class="tl-more tl-more-down" type="button" aria-label="浏览更早的动态" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
+    <span class="control-tooltip" aria-hidden="true">你滚</span>
   </button>
-  <button class="tl-more tl-more-next" type="button" title="切换类型" aria-label="下一个类型">
+  <button class="tl-more tl-more-next" type="button" aria-label="下一个类型">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"/></svg>
+    <span class="control-tooltip" aria-hidden="true"></span>
   </button>
   {{- /* 重置：退出历史 / 单类型，回到首屏那套折叠+兜底的展示。只在离开首屏后出现，
          所以它同时是「你现在不在首屏」的唯一提示。 */ -}}
-  <button class="tl-more tl-more-reset" type="button" title="恢复初始状态" aria-label="恢复初始状态" hidden>
+  <button class="tl-more tl-more-reset" type="button" aria-label="恢复初始状态" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    <span class="control-tooltip" aria-hidden="true">恢复初始状态</span>
   </button>
   <span class="tl-tip" aria-live="polite"></span>
 </aside>
@@ -1085,14 +1145,20 @@
       var i = ORDER.indexOf(seq);
       var pName = KIND_NAME[ORDER[(i + ORDER.length - 1) % ORDER.length]];
       var nName = KIND_NAME[ORDER[(i + 1) % ORDER.length]];
+      /* 左右两枚的提示是「切换至观影」这种带当前目标的文案，跟类型走，
+         所以文案写在气泡里由这里刷，不再用 title（否则浏览器会再弹一个原生框）。 */
       if (prev) {
-        prev.setAttribute('title', '切换至' + pName);
         prev.setAttribute('aria-label', '切换至' + pName);
+        setTip(prev, '切换至' + pName);
       }
       if (next) {
-        next.setAttribute('title', '切换至' + nName);
         next.setAttribute('aria-label', '切换至' + nName);
+        setTip(next, '切换至' + nName);
       }
+    }
+    function setTip(btn, text) {
+      var t = btn.querySelector('.control-tooltip');
+      if (t) t.textContent = text;
     }
 
     var tipT = null;
