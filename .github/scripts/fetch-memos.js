@@ -32,7 +32,7 @@
  *   - 401/403/5xx/超时/响应无法解析                          → 直接失败，不改写文件
  * 只有「确认不可公开或已不存在」才删；查询失败一律保留旧记录，交给全量兜底。
  *
- * R2 变量名与 .github/scripts/upload_r2.py（Notion 同步）保持一致，沿用仓库已配的 secrets；
+ * R2 变量名与 scripts/lib/r2.mjs 保持一致，沿用仓库已配的 secrets；
  * 同时兼容 R2_ACCOUNT_ID / R2_PUBLIC_URL 两种旧写法。
  */
 

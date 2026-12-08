@@ -31,7 +31,7 @@ jobs:
       FLAREMO_PAT: ${{ secrets.FLAREMO_PAT }}
       MEMO_ID: ${{ github.event.inputs.memo_id }}
       MEMO_ACTION: ${{ github.event.inputs.action }}
-      # 图床沿用 Notion 同步那套已经配好的 secret
+      # 图床用的 R2 secret，仓库里早就配好了，直接复用
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}

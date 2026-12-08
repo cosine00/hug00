@@ -367,6 +367,72 @@ const COUNTRY_CN = {
   BE: '比利时', AT: '奥地利', CZ: '捷克', UA: '乌克兰', PK: '巴基斯坦',
 };
 
+/* Cloudflare 的 cf-ipcity / cf-region 取的是 GeoNames 的英文名，跟访问者语言无关，
+   境内必须自己映射成中文。城市查不到就退到省级中文名，再查不到只显示国家，
+   避免出现「中国 Chaohu」这种中英混搭。 */
+const REGION_CN = {
+  Anhui: '安徽', Beijing: '北京', Chongqing: '重庆', Fujian: '福建',
+  Gansu: '甘肃', Guangdong: '广东', Guangxi: '广西', Guizhou: '贵州',
+  Hainan: '海南', Hebei: '河北', Heilongjiang: '黑龙江', Henan: '河南',
+  Hubei: '湖北', Hunan: '湖南', 'Inner Mongolia': '内蒙古', Jiangsu: '江苏',
+  Jiangxi: '江西', Jilin: '吉林', Liaoning: '辽宁', Ningxia: '宁夏',
+  Qinghai: '青海', Shaanxi: '陕西', Shandong: '山东', Shanghai: '上海',
+  Shanxi: '山西', Sichuan: '四川', Tianjin: '天津', Tibet: '西藏',
+  Xizang: '西藏', Xinjiang: '新疆', Yunnan: '云南', Zhejiang: '浙江',
+  // cf-region 有时回的是 ISO 3166-2:CN 代码，一并兜住
+  AH: '安徽', BJ: '北京', CQ: '重庆', FJ: '福建', GS: '甘肃', GD: '广东',
+  GX: '广西', GZ: '贵州', HI: '海南', HE: '河北', HL: '黑龙江', HA: '河南',
+  HB: '湖北', HN: '湖南', NM: '内蒙古', JS: '江苏', JX: '江西', JL: '吉林',
+  LN: '辽宁', NX: '宁夏', QH: '青海', SN: '陕西', SD: '山东', SH: '上海',
+  SX: '山西', SC: '四川', TJ: '天津', XZ: '西藏', XJ: '新疆', YN: '云南',
+  ZJ: '浙江',
+};
+
+const CITY_CN = {
+  // 直辖市与一线
+  Beijing: '北京', Shanghai: '上海', Tianjin: '天津', Chongqing: '重庆',
+  Guangzhou: '广州', Shenzhen: '深圳', Hangzhou: '杭州', Nanjing: '南京',
+  Chengdu: '成都', Wuhan: '武汉', "Xi'an": '西安', Suzhou: '苏州',
+  // 安徽
+  Hefei: '合肥', Wuhu: '芜湖', Bengbu: '蚌埠', Huainan: '淮南',
+  "Ma'anshan": '马鞍山', Huaibei: '淮北', Tongling: '铜陵', Anqing: '安庆',
+  Huangshan: '黄山', Chuzhou: '滁州', Fuyang: '阜阳', "Lu'an": '六安',
+  Bozhou: '亳州', Chizhou: '池州', Xuancheng: '宣城', Chaohu: '巢湖',
+  // 长三角与华南
+  Ningbo: '宁波', Wenzhou: '温州', Shaoxing: '绍兴', Jiaxing: '嘉兴',
+  Huzhou: '湖州', Jinhua: '金华', Taizhou: '台州', Wuxi: '无锡',
+  Changzhou: '常州', Nantong: '南通', Xuzhou: '徐州', Yangzhou: '扬州',
+  Zhenjiang: '镇江', Dongguan: '东莞', Foshan: '佛山', Zhuhai: '珠海',
+  Zhongshan: '中山', Huizhou: '惠州', Jiangmen: '江门', Shantou: '汕头',
+  Zhanjiang: '湛江', Nanning: '南宁', Guilin: '桂林', Haikou: '海口',
+  Sanya: '三亚',
+  // 华中与西南
+  Changsha: '长沙', Zhuzhou: '株洲', Nanchang: '南昌', Zhengzhou: '郑州',
+  Luoyang: '洛阳', Yichang: '宜昌', Xiangyang: '襄阳', Mianyang: '绵阳',
+  Leshan: '乐山', Guiyang: '贵阳', Zunyi: '遵义', Kunming: '昆明',
+  Dali: '大理', Lijiang: '丽江',
+  // 北方与西北
+  Qingdao: '青岛', Jinan: '济南', Yantai: '烟台', Weifang: '潍坊',
+  Shenyang: '沈阳', Dalian: '大连', Changchun: '长春', Harbin: '哈尔滨',
+  Shijiazhuang: '石家庄', Tangshan: '唐山', Baoding: '保定',
+  Taiyuan: '太原', Hohhot: '呼和浩特', Baotou: '包头', Lanzhou: '兰州',
+  Xining: '西宁', Yinchuan: '银川', Urumqi: '乌鲁木齐', Lhasa: '拉萨',
+};
+
+function lowerIndex(table) {
+  const out = Object.create(null);
+  for (const [key, value] of Object.entries(table)) out[key.toLowerCase()] = value;
+  return out;
+}
+
+const CITY_INDEX = lowerIndex(CITY_CN);
+const REGION_INDEX = lowerIndex(REGION_CN);
+
+function pick(index, value) {
+  const key = String(value || '').trim().toLowerCase();
+  return key ? index[key] || '' : '';
+}
+
 function safeDecode(value) {
   const raw = String(value || '');
   if (!raw) return '';
@@ -379,25 +445,40 @@ function safeDecode(value) {
 
 /**
  * Cloudflare 会在边缘填充 request.cf（国家、城市等）。
- * 优先用 cf-ipcity 头（按访问者语言本地化，中文访问者得到中文城市名），
- * 退化到 request.cf 的英文字段。
+ * cf-ipcity / cf-region 回的是 GeoNames 英文名（不随访问者语言变化），
+ * 所以境内城市按上面的表翻成中文；翻不出来就用省级中文名，
+ * 再不行只留国家名，绝不拼出「中国 Chaohu」这种中英混搭。
  */
 export function formatRegion(request) {
   const country = String(
     request.headers.get('cf-ipcountry') || (request.cf && request.cf.country) || ''
   ).toUpperCase();
 
-  const city =
+  const rawCity =
     safeDecode(request.headers.get('cf-ipcity')) ||
     String((request.cf && request.cf.city) || '');
-  const region =
+  const rawRegion =
     safeDecode(request.headers.get('cf-region')) ||
     String((request.cf && request.cf.region) || '');
 
   const countryName = COUNTRY_CN[country] || country;
   if (!countryName) return '';
-  if (city) return `${countryName} ${city}`;
-  if (region) return `${countryName} ${region}`;
+
+  // 港澳台的城市名与地区名重复，只显示地区名
+  if (country === 'HK' || country === 'MO' || country === 'TW') return countryName;
+
+  if (country === 'CN') {
+    // 万一上游直接给了中文（URL 解码后），原样用，别再查英文表
+    if (/[\u4e00-\u9fa5]/.test(rawCity)) return `${countryName} ${rawCity.trim()}`;
+    const cityCn = pick(CITY_INDEX, rawCity);
+    if (cityCn) return `${countryName} ${cityCn}`;
+    const regionCn = pick(REGION_INDEX, rawRegion);
+    if (regionCn) return `${countryName} ${regionCn}`;
+    return countryName;
+  }
+
+  if (rawCity) return `${countryName} ${rawCity}`;
+  if (rawRegion) return `${countryName} ${rawRegion}`;
   return countryName;
 }
 

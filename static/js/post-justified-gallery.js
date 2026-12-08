@@ -25,8 +25,6 @@
   }
 
   function imageRatio(image) {
-    var width = Number(image.getAttribute('width')), height = Number(image.getAttribute('height'));
-    if (width > 0 && height > 0) return width / height;
     return image.naturalWidth > 0 && image.naturalHeight > 0
       ? image.naturalWidth / image.naturalHeight
       : 4 / 3;
@@ -131,22 +129,19 @@
     images.forEach(function (image) { gallery.appendChild(image); });
     block.parentNode.replaceChild(gallery, block);
 
-    // Known intrinsic dimensions allow layout before image downloads finish.
-    var ready = images.every(function (image) { return Number(image.getAttribute('width')) > 0 && Number(image.getAttribute('height')) > 0; });
-    var frame = 0, lastWidth = -1;
-    function render() {
-      lastWidth = gallery.clientWidth;
+    Promise.all(images.map(waitForImage)).then(function () {
       layoutGallery(gallery);
-    }
-    function relayout() {
-      if (!ready || gallery.clientWidth === lastWidth) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(render);
-    }
-    if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(gallery);
-    else window.addEventListener('resize', relayout, { passive: true });
-    if (ready) render();
-    else Promise.all(images.map(waitForImage)).then(function () { ready = true; render(); });
+      var frame = 0;
+      var relayout = function () {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(function () { layoutGallery(gallery); });
+      };
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(relayout).observe(gallery);
+      } else {
+        window.addEventListener('resize', relayout, { passive: true });
+      }
+    });
   }
 
   function initJustifiedGalleries(root) {

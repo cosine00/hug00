@@ -44,7 +44,7 @@
       <div class="post-item">
         <span class="bullet">•</span> <!-- 添加点号 -->
         <span class="post-date">{{ $post.Date.Format ($.Site.Params.DateFormatList | default "2006-01-02") }}</span>
-        <a href="{{ $post.Permalink }}">{{ $post.Title }}</a>
+        <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
       </div>
     {{ end }}
   </div>

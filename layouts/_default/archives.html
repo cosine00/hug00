@@ -75,7 +75,7 @@
           {{- if eq .Kind "page" }}
           <div class="archive-entry">
             <li class="archive-entry-title">
-              <span class="post-date">{{ .Date.Format ($.Site.Params.DateFormatList | default "2006-01-02") }}</span>&nbsp;&nbsp;&nbsp;<a href="{{.Permalink}}">{{.Title}}</a>
+              <span class="post-date">{{ .Date.Format ($.Site.Params.DateFormatList | default "2006-01-02") }}</span>&nbsp;&nbsp;&nbsp;<a href="{{ .RelPermalink }}">{{ .Title }}</a>
              </li>        
           </div>
           {{- end }}

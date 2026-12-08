@@ -8,7 +8,7 @@
 {{ $postContent = (index (split .Content "<!--# ON_HOLD -->") 0) }}
 {{ end }}
 {{ $postContent = replaceRE `(?s)(<p(?:\s[^>]*)?>\s*)([^<\s])` `${1}<span class="post-dropcap">${2}</span><span class="post-first-line-space" aria-hidden="true"></span>` $postContent 1 }}
-{{ partial "post-images.html" $postContent | safeHTML }}
+{{ $postContent | safeHTML }}
 </div>
 {{ if or .Params.tags .Params.date }}
   <div class="post-footer-meta">
@@ -27,7 +27,7 @@
 
 
 <script defer src="{{ "/js/post-image-trigger.js" | relURL }}?v=20261208-1"></script>
-<script defer src="{{ "/js/post-justified-gallery.js" | relURL }}?v=20261208-1"></script>
+<script defer src="{{ "/js/post-justified-gallery.js" | relURL }}?v=20261208-2"></script>
 {{ partial "footer.html" . }}
 
 <script>

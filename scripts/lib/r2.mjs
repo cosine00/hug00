@@ -1,7 +1,7 @@
 /**
  * 往 Cloudflare R2 直传文件（S3 兼容接口，SigV4 签名）。
  *
- * 环境变量与 .github/scripts/fetch-memos.js、upload_r2.py 完全一致，
+ * 环境变量与 .github/scripts/fetch-memos.js 完全一致，
  * 所以仓库里已经配好的那套 secrets 可以直接复用：
  *   R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY / R2_BUCKET
  *   R2_ENDPOINT（或 R2_ACCOUNT_ID）

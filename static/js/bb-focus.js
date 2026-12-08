@@ -53,24 +53,7 @@
     requestId: 0
   };
 
-  // 同一浏览器标签页刷新时仍停留在上次选择的页签；重新抽取随机条目。
-  const selectedTabKey = 'bb-focus-selected-tab';
-
-  function rememberedTab() {
-    try {
-      return window.sessionStorage.getItem(selectedTabKey) === 'random' ? 'random' : 'recent';
-    } catch (_) {
-      return 'recent';
-    }
-  }
-
-  function rememberTab(mode) {
-    try {
-      window.sessionStorage.setItem(selectedTabKey, mode);
-    } catch (_) {
-      // 隐私模式或禁用存储时，页签切换仍可正常使用。
-    }
-  }
+  // 不记忆上次所在页签：每次进入哔哔页（含从菜单重新点进来）都从「最近」开始。
 
   // 全站只请求同一份完整 memos.json；不使用预生成的随机分组文件。
   async function ensureData() {
@@ -279,7 +262,6 @@
   async function switchMode(mode, scrollToTabs = false) {
     const requestId = ++state.requestId;
     state.mode = mode === 'random' ? 'random' : 'recent';
-    rememberTab(state.mode);
     setTabs();
     const root = document.querySelector(config.domId);
     if (root) root.innerHTML = '<div class="bb-focus-loader" role="status" aria-label="正在加载"></div>';
@@ -312,6 +294,6 @@
         switchMode(mode);
       });
     });
-    switchMode(rememberedTab());
+    switchMode('recent');
   });
 })();
