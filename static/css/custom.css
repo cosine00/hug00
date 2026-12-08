@@ -1023,7 +1023,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 body .year-list .button:focus-visible{outline:2px solid var(--accent,#6870a8)!important;outline-offset:-3px!important}
 .buttons>li{list-style:none;margin:0;padding:0}
 body .fIuTG{margin-left:0;margin-right:0;width:100%}
-#friend-circle-lite-root a.card-title{display:block;text-decoration:none;color:inherit}
+#friend-circle-lite-root a.card-title{display:block;text-decoration:none;color:inherit;border-bottom:0;padding-bottom:0}
 #friend-circle-lite-root button.card-author{font:inherit;text-align:left;border:0;padding:0;background:none;cursor:pointer;color:inherit}
 #friend-circle-author-modal .modal-content{position:relative;overflow-y:auto;overscroll-behavior:contain}
 .friend-modal-close{position:absolute;right:10px;top:8px;min-width:36px;min-height:36px;border:0;background:none;font:24px/1 sans-serif;color:inherit;cursor:pointer}
