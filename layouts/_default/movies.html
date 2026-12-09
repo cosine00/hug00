@@ -27,65 +27,7 @@
       .jcTaHb,.sc-bdnxRM{display:none}
     }
 
-    /* ====================== 彻底修复：100% 对齐哔哔页面的纯净胶囊样式 ====================== */
-    #year-nav-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: fit-content;
-      max-width: 100%;
-      margin: 0 auto 25px auto;
-      background: var(--background-card-color, #ffffff);
-      border: 1px solid var(--background-card-border-color, #e5e5e5);
-      border-radius: 9999px;
-      padding: 2px 4px; /* 与 bb.html 外层容器内边距完全一致 */
-      box-sizing: border-box;
-    }
-    
-    .year-list {
-      display: flex;
-      gap: 6px;
-      margin: 0 !important;
-      padding: 3px !important; /* 与 bb.html 列表内边距完全一致 */
-      overflow-x: auto;
-      scrollbar-width: none;
-      scroll-behavior: smooth;
-      max-width: 330px;
-      align-items: center;
-    }
-    .year-list::-webkit-scrollbar { display: none; }
-    
-    /* 核心修复：改用 div，并用 !important 斩断一切来自主题的 a/li 标签全局样式污染 */
-    .year-list .button {
-      font-size: 0.9rem;
-      padding: 8px 20px;
-      border-radius: 9999px;
-      cursor: pointer;
-      color: var(--text-info-color, #666);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      flex-shrink: 0;
-      /* 终极防御：清空所有边框、底边虚线、背景和阴影 */
-      border: none !important;
-      border-bottom: none !important; 
-      outline: none !important;
-      background-image: none !important;
-      background-color: transparent;
-      box-shadow: none !important;
-      text-decoration: none !important;
-      margin: 0 !important;
-      display: block;
-      line-height: normal !important; /* 恢复自然的饱满高度 */
-    }
-    
-    .year-list .button.selected {
-      background: #42b983 !important; 
-      color: #fff !important; 
-      font-weight: normal !important;
-    }
-    .year-list .button:hover:not(.selected) {
-      color: #42b983;
-    }
+    #year-nav-container { margin-bottom: 25px; }
 
     /* 双向箭头样式 */
     .scroll-btn {
@@ -146,7 +88,7 @@
     
     <div class="sc-ksluID gFnzgG">
       
-      <div id="year-nav-container">
+      <div id="year-nav-container" class="pill-nav pill-nav-with-arrows">
         <button type="button" class="scroll-btn" id="scroll-left-year-nav-btn" onclick="scrollNav('year-nav', 'left')" aria-label="向左滚动年份">
            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
              <polyline points="11 17 6 12 11 7"></polyline>
@@ -154,12 +96,12 @@
            </svg>
         </button>
         
-        <div class="year-list" id="year-nav">
-          <button type="button" class="sc-gtsrHT button selected" data-search="year" data-method="equal" data-value="">全部</button>
+        <div class="pill-nav-list" id="year-nav">
+          <button type="button" class="sc-gtsrHT button pill-nav-button selected" data-search="year" data-method="equal" data-value="">全部</button>
           {{ $dataYears := slice }}
           {{ range after 1 $movies }}{{ $dataYears = $dataYears | append (substr (index . 11) 0 4) }}{{ end }}
           {{range $year := sort ($dataYears | uniq) "value" "desc"}}
-          <button type="button" class="sc-gtsrHT button" data-search="year" data-method="equal" data-value="{{$year}}">{{$year}}</button>
+          <button type="button" class="sc-gtsrHT button pill-nav-button" data-search="year" data-method="equal" data-value="{{$year}}">{{$year}}</button>
           {{end}}
         </div>
         

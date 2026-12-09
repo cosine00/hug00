@@ -173,7 +173,7 @@
 {{- /* Lucide 风格的细线图标：24 网格、1.9 描边，不套外圈，靠形状区分类型 */ -}}
 {{- $icon := dict
   "memo" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.7 11.6a8.2 8.2 0 0 1-11.9 7.3L4 20.3l1.4-4.6A8.2 8.2 0 1 1 20.7 11.6z"/></svg>`
-  "post" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3.6H7.6A1.6 1.6 0 0 0 6 5.2v13.6a1.6 1.6 0 0 0 1.6 1.6h8.8a1.6 1.6 0 0 0 1.6-1.6V7.6z"/><path d="M14 3.6v4h4"/><path d="M9 12.4h6M9 16h4"/></svg>`
+  "post" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h7.75L19 8.25V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M14.25 3.5v4.75H19M8.5 12.5h7m-7 3.7H14"/></svg>`
   "move" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12.6h3.1L8.3 5.8l3.9 12.1 2.5-7.3 1.6 2h4.7"/></svg>`
   "place" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.8c4.3-4.1 6.4-7.3 6.4-10.1a6.4 6.4 0 1 0-12.8 0c0 2.8 2.1 6 6.4 10.1z"/><circle cx="12" cy="10.4" r="2.3"/></svg>`
   "book" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.9C10.4 5.4 8.4 4.9 4.4 4.9v12.3c4 0 6 .5 7.6 2 1.6-1.5 3.6-2 7.6-2V4.9c-4 0-6 .5-7.6 2z"/><path d="M12 6.9v12.3"/></svg>`
@@ -289,27 +289,22 @@
      行距才算得准（页面脚本按 18px 一格往下算）。 */
   .tl-item{position:relative; display:flex; align-items:center; justify-content:flex-start; margin:0}
 
-  /* 类型色：和灰色各掺一半，常驻但不抢眼；悬停时才回到纯色。
-     六个色值参考 1900.live 的分类色，饱和度比原色低一档，配纸面底色不刺眼。 */
-  /* 色相按 174 / 245 / 275 / 330 / 23 / 78 分六段，相邻两段都在 50° 以上，
-     明度都在 OKLCH 的 49%~60% 这一档（用 ΔE 验过，最弱的一对也有 13）。
-     青色给最高频的哔哔，靛蓝直接借主题 accent，其余四个各占光谱的一段。 */
-  .tl-item[data-kind=memo]{--tl-c:#0d9488}   /* 青绿 · 174° */
-  .tl-item[data-kind=post]{--tl-c:var(--accent, #6870a8)}  /* 靛 · 主题色，245° */
-  .tl-item[data-kind=move]{--tl-c:#5f7d0c}   /* 苔绿 · 78° */
-  .tl-item[data-kind=place]{--tl-c:#c2410c}  /* 砖橘 · 23° */
-  .tl-item[data-kind=book]{--tl-c:#a8206a}   /* 玫紫 · 330° */
-  .tl-item[data-kind=movie]{--tl-c:#7c3aed}  /* 紫 · 275° */
-  /* 红心只能借「红」：环上六个位置已经排满（23/78/174/245/275/330），
-     唯一还能放下的是 350 一带的正红，和足迹那枚砖橘差 30°——一个偏冷、一个偏橙，
-     实际同框时靠明度也能分开。
-     试过用低饱和的墨色（不占色相环），不行：图标是 1.9px 细描边，抗锯齿之后
-     墨色会被稀释成浅灰，视觉重量比六枚彩色都轻，看着像失效的图标。 */
-  .tl-item[data-kind=music]{--tl-c:#b0243a}
-  /* 发生：博友 RSS。它不是「我」的动态，颜色也要和七类分开又不抢眼。
-     取琥珀 40° 一带、明度压到和其余六枚同一档：比足迹那枚砖橘（23°）冷一点，
-     比运动那枚苔绿（78°）暖一点，1.9px 细描边铺在纸面和深色底上都还立得住。 */
-  .tl-item[data-kind=rss]{--tl-c:#a2701c}
+  /* 类型色统一取自 static/css/palettes.css 的 --activity-*，本文件不再出现色值。
+     暗夜主题在那里面把同一批变量换成一档提亮色（与白混 27%），所以这里
+     不需要任何 [data-theme] 分支，切主题自然跟着走。
+     曾经在这组赋值后面又抄了一遍旧硬编码色（青绿 #0d9488 / 苔绿 #5f7d0c /
+     砖橘 #c2410c / 玫紫 #a8206a / 紫 #7c3aed / 正红 #b0243a / 琥珀 #a2701c），
+     特异度相同、后者覆盖前者，于是时间线与热力图长期是两套配色（16:39 用户
+     截图发现「颜色明显不一致」）。那次已删掉第二组，只留这一组。 */
+  .tl-item[data-kind=memo]{--tl-c:var(--activity-memo)}
+  .tl-item[data-kind=post]{--tl-c:var(--activity-post)}
+  .tl-item[data-kind=move]{--tl-c:var(--activity-move); --tl-ink:var(--activity-move-ink)}
+  .tl-item[data-kind=place]{--tl-c:var(--activity-place)}
+  .tl-item[data-kind=book]{--tl-c:var(--activity-book)}
+  .tl-item[data-kind=movie]{--tl-c:var(--activity-movie)}
+  .tl-item[data-kind=music]{--tl-c:var(--activity-music)}
+  /* 发生：博友 RSS。它不是「我」的动态，独立一支云岩灰，比七类都退后一格。 */
+  .tl-item[data-kind=rss]{--tl-c:var(--activity-rss)}
 
   /* 图标一律挂在线的左侧、整齐排成一条，离线的距离统一是 12px。
      早先是把图标居中、再拿一块纸面同色的 17px 圆把线挖掉——线于是被切成
@@ -322,7 +317,9 @@
     --tl-off:12px;   /* 图标中心离线的距离，全行统一 */
     position:relative; display:grid; place-items:center; width:18px; height:18px;
     margin:0; padding:0; border:0; background:transparent;
-    color:color-mix(in srgb, var(--tl-c) 88%, var(--muted, #707673));
+    /* 直接用完整分类色：这一版本身就压过饱和度，再掺灰会把这些偏灰的
+       自然色（苔绿、陶土棕、暮山紫）糊成一片浅灰，13px 的细线尤其吃亏。 */
+    color:var(--tl-c);
     text-decoration:none; cursor:pointer;
     transform:translateX(calc(-50% - var(--tl-off)));
     transition:color .16s ease;
@@ -357,12 +354,13 @@
     background:color-mix(in srgb, var(--tl-c) 62%, transparent);
   }
   .tl-node:focus-visible{outline:2px solid var(--tl-c); outline-offset:3px; border-radius:3px}
-  /* 折叠节点不是一条记录而是一组，压暗一点，和真记录区分开 */
-  .tl-item.is-more .tl-node{color:color-mix(in srgb, var(--tl-c) 70%, var(--muted, #707673))}
+  /* 折叠节点不是一条记录而是一组，往灰里掺一成半，和真记录区分开；
+     再淡就分不清是哪一类了（这套本身饱和度就低）。 */
+  .tl-item.is-more .tl-node{color:color-mix(in srgb, var(--tl-c) 80%, var(--muted, #707673))}
 
   /* 兜底节点：不在时间窗里，只是替这一类占个位，再压暗一档。
      第一条兜底上面画一道小切口，说明「以下是比较早的」。 */
-  .tl-item.is-fallback .tl-node{color:color-mix(in srgb, var(--tl-c) 58%, var(--muted, #707673))}
+  .tl-item.is-fallback .tl-node{color:color-mix(in srgb, var(--tl-c) 70%, var(--muted, #707673))}
   .tl-item.is-fb-first::before{
     content:""; position:absolute; left:0; top:calc(-1 * var(--tl-cut, 22px)); width:11px; height:1px;
     background:color-mix(in srgb, var(--muted, #707673) 40%, transparent);
@@ -401,12 +399,8 @@
   /* 各类卡片共用同一个宽度（就是 .tl-pop 里的 min(300px, 34vw)）。
      早先红心只有两行、为了不空掉半张收窄到 232px，书影为放封面放宽到 340px，
      结果一列浮窗宽窄交错，扫一眼像没对齐。现在统一，封面改为从文字列里让出来。 */
-  /* 红心的边框减一档：卡片描边是类型色 62%，青色靛蓝那样用没问题，正红在浅底上
-     对比太高，整张卡会泛出粉色，和版面的黑白灰打架。 */
-  .tl-item[data-kind=music] .tl-pop,
-  .tl-item[data-kind=music] .tl-pop::before{
-    border-color:color-mix(in srgb, var(--tl-c) 38%, transparent);
-  }
+  /* 边框统一按类型色 62% 走。早先红心是正红，描边在浅底上对比太高、整张卡泛粉，
+     单独压到 38%；现在红心换成紫罗兰，这条例外就没必要了，删掉反而更整齐。 */
   /* 书、影、红心、足迹的封面不做独立图片元素，而是铺成卡片右侧的一整块背景：
      上下贴满（高度天然等于卡片高度，不用算宽高比），左边用一道线性遮罩淡出，
      所以看不到「一块图贴在卡上」的硬边，像是卡片自己透出来的一层色。
@@ -508,7 +502,10 @@
   }
   .tl-pop-k > *{flex:none; white-space:nowrap}
   .tl-pop.has-cv .tl-pop-k{margin-right:-6px}
-  .tl-pop-k b{font-weight:600; color:var(--tl-c); letter-spacing:.04em}
+  /* 类型名用 --tl-ink 而不是 --tl-c：只有运动那枚本色浅到当 11px 粗体字读不清，
+     给它单独一档更深的同色相色（palettes.css 里的 --activity-move-ink），
+     其余类目没定义 --tl-ink，照旧等于 --tl-c。 */
+  .tl-pop-k b{font-weight:600; color:var(--tl-ink, var(--tl-c)); letter-spacing:.04em}
   /* 「较早」原先靠 margin-left:auto 飘到类型行最右端，正好落在封面那块上，
      压在色块里几乎看不清。改成紧跟日期的一个小尾巴：前面一根淡竖线分隔，
      字号再小一档，读起来是「红心 12.07 20:38 │ 较早」。 */

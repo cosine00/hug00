@@ -1,27 +1,8 @@
 {{ partial "header.html" . }}
 
 <style>
-/* 复用运动页面的胶囊按钮样式 */
 .year-nav-wrapper {
-  margin: 30px 0 20px 0;
-}
-.buttons {
-  display: flex; width: fit-content; max-width: 100%; margin: 0 auto;
-  gap: 8px; list-style: none; padding: 5px;
-  background: var(--background-card-color, #ffffff);
-  border: 1px solid var(--background-card-border-color, #e5e5e5);
-  border-radius: 9999px; overflow-x: auto; scrollbar-width: none;
-}
-.buttons::-webkit-scrollbar { display: none; }
-.button {
-  font-size: 0.9rem; padding: 10px 24px; border-radius: 9999px;
-  cursor: pointer; color: var(--text-info-color, #666);
-  transition: all 0.2s ease;
-}
-/* 选中状态的颜色可以根据你的主题调整，这里默认使用了你运动页面的绿色 */
-.button.selected {
-  background: var(--exercise-text-highlight-color, #42b983); 
-  color: #fff !important;
+  margin: 30px auto 20px;
 }
 </style>
 
@@ -52,12 +33,12 @@
 {{- $groupedPages := $pages.GroupByPublishDate "2006" }}
 {{- $firstYear := "" }}
 
-<div class="year-nav-wrapper">
-  <ul class="buttons" id="archive-year-nav">
+<div class="year-nav-wrapper pill-nav">
+  <ul class="pill-nav-list" id="archive-year-nav">
     {{- range $groupedPages }}
       {{- if ne .Key "0001" }}
         {{- if eq $firstYear "" }}{{ $firstYear = .Key }}{{ end }}
-        <li><button type="button" class="button {{ if eq $firstYear .Key }}selected{{ end }}" aria-pressed="{{ eq $firstYear .Key }}" data-year="{{ .Key }}" onclick="filterArchiveYear('{{ .Key }}', this)">{{ .Key }}</button></li>
+        <li><button type="button" class="button pill-nav-button {{ if eq $firstYear .Key }}selected{{ end }}" aria-pressed="{{ eq $firstYear .Key }}" data-year="{{ .Key }}" onclick="filterArchiveYear('{{ .Key }}', this)">{{ .Key }}</button></li>
       {{- end }}
     {{- end }}
   </ul>

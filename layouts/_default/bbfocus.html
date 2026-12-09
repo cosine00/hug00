@@ -1,30 +1,7 @@
 {{ partial "header.html" . }}
 
 <style>
-  .bibi-switch {
-    display: flex;
-    width: fit-content;
-    margin: 1.5em auto 0;
-    padding: 5px;
-    gap: 8px;
-    border: 1px solid var(--border, #e5e5e5);
-    border-radius: 9999px;
-    background: var(--surface, #fff);
-    box-shadow: 0 1px 4px var(--shadow, rgba(0, 0, 0, .08));
-  }
-  .bibi-switch-button {
-    padding: 8px 28px;
-    border: 0;
-    border-radius: 9999px;
-    background: transparent;
-    color: var(--muted, #666);
-    font: inherit;
-    cursor: pointer;
-    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
-  }
-  .bibi-switch-button:hover { background: var(--accent-soft, rgba(66, 185, 131, .1)); color: var(--accent-hover, #42b983); }
-  .bibi-switch-button.selected { background: var(--accent, #42b983); color: var(--accent-contrast, #fff); }
-  .bibi-switch-button:focus-visible { outline: 2px solid var(--accent, #42b983); outline-offset: 2px; }
+  .bibi-switch { margin: 1.5em auto 0; }
   .bb-feed-link { display:flex; justify-content:flex-end; max-width:780px; margin:.65rem auto 0; padding:0 .25rem; }
   .bb-feed-link a { display:inline-flex; align-items:center; gap:5px; color:var(--muted,#777); font-size:13px; text-decoration:none; transition:color .18s ease; }
   .bb-feed-link a:hover { color:var(--accent,#42b983); }
@@ -79,9 +56,9 @@
 
 </style>
 
-<div class="bibi-switch" role="tablist" aria-label="哔哔浏览方式">
-  <button id="bibi-tab-recent" class="bibi-switch-button selected" type="button" role="tab" aria-selected="true" aria-controls="bber" data-bibi-mode="recent">最近</button>
-  <button id="bibi-tab-random" class="bibi-switch-button" type="button" role="tab" aria-selected="false" aria-controls="bber" data-bibi-mode="random">好运</button>
+<div class="bibi-switch pill-nav" role="tablist" aria-label="哔哔浏览方式">
+  <button id="bibi-tab-recent" class="pill-nav-button selected" type="button" role="tab" aria-selected="true" aria-controls="bber" data-bibi-mode="recent">最近</button>
+  <button id="bibi-tab-random" class="pill-nav-button" type="button" role="tab" aria-selected="false" aria-controls="bber" data-bibi-mode="random">好运</button>
 </div>
 
 <div class="bb-feed-link">

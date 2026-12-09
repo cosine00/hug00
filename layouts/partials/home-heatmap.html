@@ -184,7 +184,10 @@
     font-variant-numeric: tabular-nums;
   }
   .hm-k > *{flex: none; white-space: nowrap}
+  /* 类型名与时间线浮窗用同一套字色：运动那枚本色当 11px 粗体字读不清，
+     两边都换成 palettes.css 里的加深版；其余类型 --pc 就是本色，照旧。 */
   .hm-k b{font-weight: 600; color: var(--pc); letter-spacing: .04em}
+  .hm-k b[data-kind=move]{color: var(--activity-move-ink)}
   .hm-t{
     margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; font-weight: 600;
     color: var(--text-strong, #171a19);
@@ -265,27 +268,16 @@
   var KINDS = ['post', 'move', 'place', 'book', 'movie', 'memo', 'music'];
   var NAMES = { post:'文章', move:'运动', place:'足迹', book:'阅读', movie:'观影', memo:'哔哔', music:'红心' };
 
-  /* 沿用时间线那套类型色，往白里混一档。原色直接铺满太跳，一天里几个
-     饱和色挤在一个 8px 圆上会糊成一团，柔一档才接近水彩那种轻。 */
-  var BASE = {
-    post:'#6870a8', move:'#5f7d0c', place:'#c2410c', book:'#a8206a',
-    movie:'#7c3aed', memo:'#0d9488', music:'#b0243a'
-  };
-  function mixWhite(hex, w) {
-    var n = parseInt(hex.slice(1), 16);
-    var ch = function (c) { return Math.round(c * (1 - w) + 255 * w); };
-    return '#' + ((1 << 24)
-      + (ch((n >> 16) & 255) << 16)
-      + (ch((n >> 8) & 255) << 8)
-      + ch(n & 255)).toString(16).slice(1);
-  }
-  var COLOR = {};
-  for (var ck in BASE) COLOR[ck] = mixWhite(BASE[ck], 0.5);
+  /* 类型色、圆点色一律取自 palettes.css 的 --activity-* / --hm-*，
+     这里只拼变量名，不存任何色值：换主题（含暗夜那档提亮）由 CSS 自己算，
+     切主题时不需要重画，也不用监听。 */
+  function act(kind) { return 'var(--activity-' + kind + ')'; }
+  function dot(kind) { return 'var(--hm-' + kind + ')'; }
 
   /* 与时间线条目同一套细线图标，卡片里按类型上色 */
   var ICON = {
     memo:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 11.6a8.2 8.2 0 0 1-11.9 7.3L4 20.3l1.4-4.6A8.2 8.2 0 1 1 20.7 11.6z"/></svg>',
-    post:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.6H7.6A1.6 1.6 0 0 0 6 5.2v13.6a1.6 1.6 0 0 0 1.6 1.6h8.8a1.6 1.6 0 0 0 1.6-1.6V7.6z"/><path d="M14 3.6v4h4"/><path d="M9 12.4h6M9 16h4"/></svg>',
+    post:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.75L19 8.25V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M14.25 3.5v4.75H19M8.5 12.5h7m-7 3.7H14"/></svg>',
     move:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.6h3.1L8.3 5.8l3.9 12.1 2.5-7.3 1.6 2h4.7"/></svg>',
     place: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.8c4.3-4.1 6.4-7.3 6.4-10.1a6.4 6.4 0 1 0-12.8 0c0 2.8 2.1 6 6.4 10.1z"/><circle cx="12" cy="10.4" r="2.3"/></svg>',
     book:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.9C10.4 5.4 8.4 4.9 4.4 4.9v12.3c4 0 6 .5 7.6 2 1.6-1.5 3.6-2 7.6-2V4.9c-4 0-6 .5-7.6 2z"/><path d="M12 6.9v12.3"/></svg>',
@@ -338,14 +330,14 @@
         }
       }
       if (parts.length === 1) {
-        cell.style.background = COLOR[parts[0][0]];
+        cell.style.background = dot(parts[0][0]);
       } else if (parts.length > 1) {
         var acc = 0, segs = [];
         for (var p = 0; p < parts.length; p += 1) {
           var a0 = (acc / sum) * 360;
           acc += parts[p][1];
           var a1 = (acc / sum) * 360;
-          segs.push(COLOR[parts[p][0]] + ' ' + a0.toFixed(2) + 'deg ' + a1.toFixed(2) + 'deg');
+          segs.push(dot(parts[p][0]) + ' ' + a0.toFixed(2) + 'deg ' + a1.toFixed(2) + 'deg');
         }
         cell.style.background = 'conic-gradient(from 0deg, ' + segs.join(', ') + ')';
       }
@@ -353,10 +345,13 @@
   }
 
   /* ---------------- 单类型：该类型色，按当天条数分四档 ---------------- */
-  /* 只有一个色系时不会花，用原色压上去，深浅才看得出来 */
+  /* 浓度不再靠元素透明度：透明度会把圆点连同主题背景一起"看穿"，暗色底上
+     越淡越像没有。改成把类型色和主题背景按比例兑开，四档各自是一个实色；
+     三个百分比由 palettes.css 给（暗夜那套整体抬高，因为深底会吃掉浅档）。
+     变量名带类型，`--hm-lv1-move` 这类按类微调的梯度才能生效；没单独定义的
+     类型走逗号后面的兜底，仍是共享那套。 */
   function paintKind(kind) {
-    var arr = DATA[kind] || [], lv = LEVELS[kind] || [1, 2, 3, 4], c = BASE[kind] || BASE.post;
-    var op = [0, .34, .53, .74, 1];
+    var arr = DATA[kind] || [], lv = LEVELS[kind] || [1, 2, 3, 4], c = act(kind);
     for (var i = 0; i < cells.length; i += 1) {
       var cell = cells[i];
       cell.style.background = '';
@@ -365,8 +360,8 @@
       var n = arr[cell.__i] || 0;
       if (!n) continue;
       var t = n <= lv[0] ? 1 : n <= lv[1] ? 2 : n <= lv[2] ? 3 : 4;
-      cell.style.background = c;
-      cell.style.opacity = op[t];
+      cell.style.background = t === 4 ? c
+        : 'color-mix(in srgb, ' + c + ' var(--hm-lv' + t + '-' + kind + ', var(--hm-lv' + t + ')), var(--page-bg))';
     }
   }
 
@@ -389,10 +384,14 @@
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
+  /* 卡片标题：yyyy年M月d日 星期X。原来只写「10月3日」，近一年的热力图里
+     跨年那几格就看不出是哪一年，跟下方时间线的 yyyy-mm-dd 也对不上。 */
   function prettyDate(dateStr) {
     var d = new Date(Date.parse(dateStr + 'T00:00:00Z'));
-    return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 星期' + WEEK[d.getUTCDay()];
+    return d.getUTCFullYear() + '年' + (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 星期' + WEEK[d.getUTCDay()];
   }
+  /* 条目浮窗的日期也带完整年份，但用紧凑的 yyyy/mm/dd：浮窗一行里还要塞下时分，
+     写成「2026年3月27日」会把类型行挤到换行，和时间线浮窗的 .day 同口径即可。 */
   function fullDate(dateStr, time) {
     var d = new Date(Date.parse(dateStr + 'T00:00:00Z'));
     var s = d.getUTCFullYear() + '/' + pad(d.getUTCMonth() + 1) + '/' + pad(d.getUTCDate());
@@ -417,7 +416,7 @@
 
     var ic = document.createElement('i');
     ic.className = 'hm-ic';
-    ic.style.color = BASE[kind] || BASE.post;
+    ic.style.color = act(kind || 'post');
     ic.innerHTML = ICON[kind] || '';
     li.appendChild(ic);
 
@@ -462,7 +461,7 @@
     b.textContent = prettyDate(dateStr);
     var sp = document.createElement('span');
     sp.textContent = DAYS
-      ? (items.length ? ' · ' + items.length + ' 条' : ' · 无动态')
+      ? (items.length ? ' · ' + items.length + ' 条' : ' · 也无风雨也无晴')
       : ' · ' + (usable(cell) ? ((DATA[current] || DATA.all || [])[cell.__i] || 0) : 0) + ' 条';
     hd.appendChild(b);
     hd.appendChild(sp);
@@ -487,7 +486,7 @@
   function renderPop(entry, dateStr) {
     var kind = entry.k;
     pop.className = 'hm-pop' + (entry.c ? ' has-cv' : '');
-    pop.style.setProperty('--pc', BASE[kind] || BASE.post);
+    pop.style.setProperty('--pc', act(kind || 'post'));
     if (entry.c) pop.style.setProperty('--cv', 'url("' + entry.c + '")');
     else pop.style.removeProperty('--cv');
 
@@ -521,6 +520,7 @@
     head.className = 'hm-k';
     var kb = document.createElement('b');
     kb.textContent = NAMES[kind] || '动态';
+    kb.setAttribute('data-kind', kind || 'post');
     var kd = document.createElement('span');
     kd.textContent = fullDate(dateStr, entry.t);
     head.appendChild(kb);

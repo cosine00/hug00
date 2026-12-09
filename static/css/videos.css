@@ -4,44 +4,8 @@
    颜色全部取自 palettes.css 的语义变量，四套配色（paper/night/sepia/mist）自动适配。
    ========================================================================== */
 
-/* ── 页签：与哔哔页「最近 / 好运」完全同一套尺寸 ───────────────────────── */
-
 .media-tabs {
-  display: flex;
-  width: fit-content;
   margin: .4em auto 1.7em;
-  padding: 5px;
-  gap: 8px;
-  border: 1px solid var(--border, #e5e5e5);
-  border-radius: 9999px;
-  background: var(--surface, #fff);
-  box-shadow: 0 1px 4px var(--shadow, rgba(0, 0, 0, .08));
-}
-
-.media-tab {
-  padding: 8px 28px;
-  border: 0;
-  border-radius: 9999px;
-  background: transparent;
-  color: var(--muted, #666);
-  font: inherit;
-  cursor: pointer;
-  transition: background .2s ease, color .2s ease, box-shadow .2s ease;
-}
-
-.media-tab:hover {
-  background: var(--accent-soft, rgba(66, 185, 131, .1));
-  color: var(--accent-hover, #42b983);
-}
-
-.media-tab.is-active {
-  background: var(--accent, #42b983);
-  color: var(--accent-contrast, #fff);
-}
-
-.media-tab:focus-visible {
-  outline: 2px solid var(--accent, #42b983);
-  outline-offset: 2px;
 }
 
 .media-panel[hidden] {

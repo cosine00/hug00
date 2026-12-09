@@ -47,41 +47,7 @@
 .pagetitle p { margin: 0; padding: 0; } 
 .pagetitle:empty { display: none; margin: 0; } 
 
-#year-nav-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 25px auto;
-  background: var(--background-card-color, #ffffff);
-  border: 1px solid var(--background-card-border-color, #e5e5e5);
-  border-radius: 9999px;
-  padding: 2px 4px; 
-  box-sizing: border-box;
-}
-
-.year-list {
-  display: flex;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 3px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  scroll-behavior: smooth;
-  max-width: 310px; 
-}
-.year-list::-webkit-scrollbar { display: none; }
-
-.button {
-  font-size: 0.9rem; padding: 8px 20px; border-radius: 9999px;
-  cursor: pointer; color: var(--text-info-color, #666);
-  transition: all 0.2s ease; white-space: nowrap; flex-shrink: 0; 
-}
-.button.selected {
-  background: var(--exercise-text-highlight-color, #42b983); color: #fff !important;
-}
+#year-nav-container { margin-bottom: 25px; }
 
 .scroll-btn {
   cursor: pointer;
@@ -430,42 +396,8 @@
 .grid > div:nth-child(7n) .runTooltip, .barWrapper:last-child .runTooltip, .zoneCol:last-child .runTooltip { left: auto !important; right: 0 !important; transform: translateX(0) translateY(10px); }
 .grid > div:nth-child(7n):hover .runTooltip, .barWrapper:last-child:hover .runTooltip, .zoneCol:last-child:hover .runTooltip { transform: translateX(0) translateY(0); }
 
-/* ====================== 5. 底部列表卡片紧凑排版 (全新胶囊样式) ====================== */
-.controlsArea {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 15px auto;
-  background: var(--background-card-color, #ffffff);
-  border: 1px solid var(--background-card-border-color, #e5e5e5);
-  border-radius: 9999px;
-  padding: 2px 4px; 
-  box-sizing: border-box;
-}
-
-.filterBar { 
-  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center; 
-  margin: 0; padding: 3px; max-width: 310px; scroll-behavior: smooth;
-}
-.filterBar::-webkit-scrollbar { display: none; }
-
-/* 深度定制 js 生成的 filterPill 样式 */
-.filterPill { 
-  font-size: 0.8rem; padding: 6px 16px; border-radius: 9999px; 
-  cursor: pointer; color: var(--text-info-color, #666); 
-  transition: all 0.2s ease; white-space: nowrap; flex-shrink: 0; 
-  border: none; background: transparent;
-}
-.filterPill.activePill { 
-  background: var(--exercise-text-highlight-color, #42b983) !important; 
-  color: #fff !important; 
-  font-weight: normal; 
-}
-.filterPill:hover:not(.activePill) {
-  color: var(--exercise-text-highlight-color, #42b983);
-}
+/* ====================== 5. 底部列表卡片紧凑排版 ====================== */
+#month-nav-container { margin-bottom: 15px; }
 .monthLabel { display: none !important; } /* 隐藏内部原有的说明文字，保持纯净胶囊 */
 
 .cardContent { flex: 1; display: flex; justify-content: space-between; align-items: center; }
@@ -584,7 +516,7 @@
 <div class="exercise-container">
   <div class="pagetitle">{{ .Content }}</div>
 
-  <div id="year-nav-container">
+  <div id="year-nav-container" class="pill-nav pill-nav-with-arrows">
     <button type="button" class="scroll-btn" id="scroll-left-btn" onclick="scrollYearNav('left')" aria-label="向左滚动">
        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none" aria-hidden="true">
          <path d="M11 6.5 5.5 12 11 17.5 13 15.5 9.5 12 13 8.5Z"></path>
@@ -592,12 +524,12 @@
        </svg>
     </button>
     
-    <ul class="year-list" id="year-nav">
+    <ul class="pill-nav-list" id="year-nav">
       {{ range $index, $year := $years }}
-        <li><button type="button" disabled class="button {{ if eq $index 0 }}selected{{ end }}" data-year="{{ . }}" onclick="window.KoobaiRun.ui.setYear('{{ . }}')">{{ . }}</button></li>
+        <li><button type="button" disabled class="button pill-nav-button {{ if eq $index 0 }}selected{{ end }}" data-year="{{ . }}" onclick="window.KoobaiRun.ui.setYear('{{ . }}')">{{ . }}</button></li>
       {{ end }}
       <!-- 👈 追加全部按钮 -->
-      <li><button type="button" disabled class="button" data-year="All" onclick="window.KoobaiRun.ui.setYear('All')">全部</button></li>
+      <li><button type="button" disabled class="button pill-nav-button" data-year="All" onclick="window.KoobaiRun.ui.setYear('All')">全部</button></li>
     </ul>
     
     <button type="button" class="scroll-btn" id="scroll-right-btn" onclick="scrollYearNav('right')" aria-label="向右滚动">
@@ -623,7 +555,7 @@
 
   <div class="shuju-list">
     
-    <div class="controlsArea" id="month-nav-container">
+    <div class="pill-nav pill-nav-with-arrows" id="month-nav-container">
       <button type="button" class="scroll-btn" id="scroll-left-month-btn" onclick="scrollMonthNav('left')" aria-label="向左滚动">
          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none" aria-hidden="true">
            <path d="M11 6.5 5.5 12 11 17.5 13 15.5 9.5 12 13 8.5Z"></path>
@@ -631,7 +563,7 @@
          </svg>
       </button>
       
-      <div class="filterBar" id="month-filter-bar"></div>
+      <div class="pill-nav-list" id="month-filter-bar"></div>
       
       <button type="button" class="scroll-btn" id="scroll-right-month-btn" onclick="scrollMonthNav('right')" aria-label="向右滚动">
          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none" aria-hidden="true">

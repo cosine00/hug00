@@ -84,8 +84,12 @@ test('默认的交叉淡入淡出被关掉，新旧两层按 z-index 叠', () =>
 });
 
 test('改过的 CSS/JS 都推了版本号，线上不会吃缓存', () => {
-  // palettes.css 在 11-30 又改过一版（所以是 1130），palette-switcher.js 没动，还是 1125。
+  // palettes.css 在 12-09 加了活动分类色（--activity-* / --hm-*），随后把圆点
+  // 的融合比例提成变量（--hm-mix）并按面积分档（--hm-mix-*）；之后又调了暮山紫
+  // 的冷向/明度、运动浮窗文字的加深版（--activity-move-ink）和运动单类型热力图
+  // 的加浓梯度（--hm-lv*-move），并统一了页面的药丸页签样式。
+  // palette-switcher.js 没动，还是 1125。
   // 以后再改这两份资源，记得把这里的期望值一起换掉 —— 它存在的意义就是防「改了代码忘了升版本号」。
-  assert.match(HEADER, /palettes\.css\?v=20261130-1/);
+  assert.match(HEADER, /palettes\.css\?v=20261209-10/);
   assert.match(HEADER, /palette-switcher\.js\?v=20261125-1/);
 });

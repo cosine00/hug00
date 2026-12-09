@@ -42,6 +42,79 @@
   --panel-shadow-hover: 0 9px 26px color-mix(in srgb, var(--shadow) 78%, transparent), inset 0 1px 0 color-mix(in srgb, var(--surface-raised) 76%, transparent);
 }
 
+/* ---------- 活动分类色 ----------
+   时间线图标、浮窗类型色、首页热力图圆点，全部只从这里取，组件里不再出现色值。
+   `-base` 是基准色：paper / sepia / mist 三套浅色主题直接用；
+   night 在下面把同名变量换成一档「与白混 27%」的同色相色，只动明度。
+   热力图圆点再各自与当前主题背景兑一档，兑多少按这类占的面积分（浅色 54~80%、
+   暗夜 77~90%，见下面的 --hm-mix-*），比例本身也是变量，因此切主题时圆点、
+   图标、浮窗会一起跟着变，不需要脚本重画。
+
+   八枚色相在环上的分布（OKLCH °）：
+     运动 345 · 红心 8 · 足迹 48 · 阅读 84 · 哔哔 186 · 文章 260 · 观影 297 · 发生 灰
+   运动那枚原本想挪去 84~186 那段空弧（换绿），试下来不行：哔哔的烟水青占 41%
+   面积，再添一枚绿，全图三分之二都是绿调，比原来「一片青」更闷。所以运动留在
+   粉区，改用**明度**把红心推开——红心压到 L .46 的酒红，兑底后是深玫瑰，
+   运动是浅藕荷粉，两者兑底后 ΔE 12.7（原来 6.8），8px 圆上一个是「粉」一个是「红」。 */
+:root {
+  --activity-move-base:  #b67e9d;   /* 藕荷粉（水粉调） */
+  --activity-post-base:  #566f99;   /* 远山蓝 */
+  --activity-memo-base:  #4c827c;   /* 烟水青 */
+  --activity-music-base: #b0243a;   /* 酒红：原蔷薇红 #a45b68 与运动的水粉只差 6.8，压深到 L .46 拉开 */
+  --activity-movie-base: #695c88;   /* 暮山紫偏冷：色相 310→297，明度 .56→.51，暗夜里比运动低一整档 */
+  --activity-book-base:  #a8206a;   /* 玫紫 */
+  --activity-place-base: #87ad76;   /* 苔绿（H136）：用户指定的足迹色 */
+  --activity-rss-base:   #727d86;   /* 云岩灰 */
+
+  /* 只给文字的加深版：浮窗里「运动」那枚 11px 小字。图标和圆点仍用上面的
+     本色——本色在 8px 圆上是「浅粉」，在 11px 粗体字上却是浅得读不清
+     （纸白底只有 3.1），所以单独收一档到 5.0，色相不动。 */
+  --activity-move-ink: #9a5c80;
+
+  --activity-move:  var(--activity-move-base);
+  --activity-post:  var(--activity-post-base);
+  --activity-memo:  var(--activity-memo-base);
+  --activity-music: var(--activity-music-base);
+  --activity-movie: var(--activity-movie-base);
+  --activity-book:  var(--activity-book-base);
+  --activity-place: var(--activity-place-base);
+  --activity-rss:   var(--activity-rss-base);
+
+  /* 圆点与背景的兑比，按「这类在数据里占多少面积」分档：占比越大的越往底色里退，
+     占比越小的越给足颜色。理由是整片热力图读起来是「面积 × 对比」，不是单看色值——
+     哔哔 41%、运动 25%、红心 23% 三类就占了九成面积，它们若和剩下四类用同一个兑比，
+     画面就是一块青压着一堆看不清的碎点。拉平之后权重极差从 122 降到 89。
+     数字是分类色的占比，越大越浓；底下 --hm-mix 只给没单独列档的（发生）兜底。 */
+  --hm-mix: 66%;
+  --hm-mix-memo: 54%;
+  --hm-mix-move: 56%;
+  --hm-mix-music: 58%;
+  --hm-mix-post: 72%;
+  --hm-mix-movie: 74%;
+  --hm-mix-place: 80%;
+  --hm-mix-book: 80%;
+  --hm-move:  color-mix(in srgb, var(--activity-move) var(--hm-mix-move), var(--page-bg));
+  --hm-post:  color-mix(in srgb, var(--activity-post) var(--hm-mix-post), var(--page-bg));
+  --hm-memo:  color-mix(in srgb, var(--activity-memo) var(--hm-mix-memo), var(--page-bg));
+  --hm-music: color-mix(in srgb, var(--activity-music) var(--hm-mix-music), var(--page-bg));
+  --hm-movie: color-mix(in srgb, var(--activity-movie) var(--hm-mix-movie), var(--page-bg));
+  --hm-book:  color-mix(in srgb, var(--activity-book) var(--hm-mix-book), var(--page-bg));
+  --hm-place: color-mix(in srgb, var(--activity-place) var(--hm-mix-place), var(--page-bg));
+  --hm-rss:   color-mix(in srgb, var(--activity-rss) var(--hm-mix), var(--page-bg));
+
+  /* 单类型热力图的四档浓度（S/M/L，第四档就是满色）。 */
+  --hm-lv1: 34%;
+  --hm-lv2: 53%;
+  --hm-lv3: 74%;
+
+  /* 运动这枚本色最浅（L .66），同一套 34/53/74 兑下来最低档和空格的对比只有
+     1.29，整片单类型热力图看着像「没记录」。它单独用一套更浓的梯度，
+     最低档抬到 1.61，和其余几类（1.37~1.62）站回同一排。 */
+  --hm-lv1-move: 54%;
+  --hm-lv2-move: 68%;
+  --hm-lv3-move: 82%;
+}
+
 :root[data-theme="night"] {
   --page-bg: #17191d;
   --surface: #202329;
@@ -69,6 +142,50 @@
   --pill-active-text: #eef8f3;
   --heatmap-empty: #252a2f;
   --heatmap-active: #69b493;
+
+  /* 暗夜：分类色统一与白混 27%，只提明度、不动色相；细线图标在深底上才立得住。
+     八类一条规则，没有例外——曾经给运动那枚单独压到只混 12% 白（怕它明度天生
+     高一档、浮成场上最亮的一格），实测那条例外两头不落好：压完正好和红心撞色，
+     而其余七类也没被它甩开。它「一档更亮」的问题现在由下面的兑比解决
+     （运动的 78% 比其余七类都低），所以白混比例回到和其它七类同一个数。
+     观影和运动的明度差也走这条路：不设比例例外，靠基准色自己压低一档
+     （.51 对 .66），混完仍是整排里最深的那一枚。 */
+  --activity-move:  color-mix(in srgb, var(--activity-move-base) 73%, #fff);
+  --activity-post:  color-mix(in srgb, var(--activity-post-base) 73%, #fff);
+  --activity-memo:  color-mix(in srgb, var(--activity-memo-base) 73%, #fff);
+  --activity-music: color-mix(in srgb, var(--activity-music-base) 73%, #fff);
+  --activity-movie: color-mix(in srgb, var(--activity-movie-base) 73%, #fff);
+  --activity-book:  color-mix(in srgb, var(--activity-book-base) 73%, #fff);
+  --activity-place: color-mix(in srgb, var(--activity-place-base) 73%, #fff);
+  --activity-rss:   color-mix(in srgb, var(--activity-rss-base) 73%, #fff);
+
+  /* 文字加深版在深底上没有意义：提亮过的本色放在浮窗上本来就有 7.0 的对比。 */
+  --activity-move-ink: var(--activity-move);
+
+  /* 兑比同浅色主题一样按面积分档，只是整体抬高 16 个点：深底的 bg 是黑的，
+     同样的百分比会把圆点吞掉。八条 --hm-* 沿用上面的表达式自己重算。 */
+  --hm-mix: 83%;
+  --hm-mix-memo: 77%;
+  --hm-mix-move: 78%;
+  --hm-mix-music: 90%;   /* 红心压深后本色更暗，暗底上要多给些才不至于发闷 */
+  --hm-mix-post: 86%;
+  /* 观影往冷紫推之后，圆点兑底的颜色离文章那枚远山蓝只剩 3.1（原来 4.2），
+     8px 上几乎是一颗蓝点。夜里不给它多兑色，反而少兑到 80%：让它在明度上
+     沉下去一档（L .57 对 .61），和文章靠「深浅」分开，ΔE 回到 5.1。 */
+  --hm-mix-movie: 80%;
+  --hm-mix-place: 90%;
+  --hm-mix-book: 90%;
+
+  /* 暗底上 34% 会被背景吃掉，几乎认不出「有记录」；四档整体抬高，
+     但仍不碰第四档（满色），深浅梯度照样成立。
+     运动那套加浓梯度是给浅底补对比的，深底上共享的这套已经够用，
+     这里把它还原回共享值，否则 54% 的浅档反而会被抬亮。 */
+  --hm-lv1: 46%;
+  --hm-lv2: 64%;
+  --hm-lv3: 82%;
+  --hm-lv1-move: 46%;
+  --hm-lv2-move: 64%;
+  --hm-lv3-move: 82%;
 }
 
 :root[data-theme="sepia"] {
@@ -319,39 +436,65 @@ img[src$="#border"] { border-color: var(--border); box-shadow: 5px 5px 12px var(
   border-color: var(--accent) !important;
 }
 
-/* Shared year selector across BB, archives and exercise. */
-#memos-year-nav, #archive-year-nav, #year-nav-container, #month-nav-container, .controlsArea {
-  background: var(--panel-bg) !important;
-  border: 1px solid var(--panel-border) !important;
-  box-shadow: var(--panel-shadow) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(108%);
-  backdrop-filter: blur(10px) saturate(108%);
+/* 页签共用哔哔「最近 / 好运」的样式。 */
+.pill-nav {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 5px;
+  gap: 8px;
+  border: 1px solid var(--border, #e5e5e5);
+  border-radius: 9999px;
+  background: var(--surface, #fff);
+  box-shadow: 0 1px 4px var(--shadow, rgba(0, 0, 0, .08));
 }
-#memos-year-nav .button, #archive-year-nav .button, #year-nav .button {
-  background: transparent !important;
-  color: var(--muted) !important;
-  border: 1px solid transparent;
+
+.pill-nav .pill-nav-list {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  min-width: 0;
+  /* 给 2px 轮廓及偏移留出空间，并抵消内边距以维持胶囊高度。 */
+  margin: -4px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
 }
-#memos-year-nav .button:hover, #archive-year-nav .button:hover, #year-nav .button:hover {
-  background: var(--pill-hover) !important;
-  color: var(--text-strong) !important;
+
+.pill-nav-list::-webkit-scrollbar { display: none; }
+.pill-nav .pill-nav-list > li { flex: none; list-style: none; margin: 0; padding: 0; }
+.pill-nav-with-arrows .pill-nav-list { max-width: 330px; }
+
+.pill-nav :is(.pill-nav-button, .filterPill) {
+  flex: none;
+  padding: 8px 28px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--muted, #666);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease;
 }
-#memos-year-nav .button.selected, #archive-year-nav .button.selected, #year-nav .button.selected {
-  background: var(--pill-active) !important;
-  color: var(--pill-active-text) !important;
-  border-color: var(--pill-active) !important;
+
+.pill-nav :is(.pill-nav-button, .filterPill):hover {
+  background: var(--accent-soft, rgba(66, 185, 131, .1));
+  color: var(--accent-hover, #42b983);
 }
-#month-nav-container .button, .controlsArea .filterPill {
-  background: transparent !important;
-  color: var(--muted) !important;
+
+.pill-nav :is(.pill-nav-button, .filterPill):is(.selected, .is-active, .activePill) {
+  background: var(--accent, #42b983);
+  color: var(--accent-contrast, #fff);
 }
-#month-nav-container .button:hover, .controlsArea .filterPill:hover:not(.activePill) {
-  background: var(--pill-hover) !important;
-  color: var(--text-strong) !important;
-}
-#month-nav-container .button.selected, .controlsArea .filterPill.activePill {
-  background: var(--pill-active) !important;
-  color: var(--pill-active-text) !important;
+
+.pill-nav :is(.pill-nav-button, .filterPill):focus-visible {
+  outline: 2px solid var(--accent, #42b983);
+  outline-offset: 2px;
 }
 
 /* Emaction is a web component; variables cross its shadow-DOM boundary. */

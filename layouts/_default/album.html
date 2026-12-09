@@ -1,5 +1,5 @@
 {{ partial "header.html" . }}
-<link rel="stylesheet" href="{{ "css/videos.css" | relURL }}?v=20261112-15">
+<link rel="stylesheet" href="{{ "css/videos.css" | relURL }}?v=20261209-1">
 
 {{- /* 影彩的评论挂到对应哔哔的 memo:<id> 线程上，需要同一套评论前端。 */ -}}
 {{- $useComments := partial "comments/enabled.html" . -}}
@@ -20,10 +20,10 @@
 <script src="{{ "js/comments.js" | relURL }}?v=20261125-07" defer></script>
 {{- end -}}
 
-<div class="media-tabs" role="tablist" aria-label="光影内容">
-  <button id="tab-album" class="media-tab is-active" type="button" role="tab"
+<div class="media-tabs pill-nav" role="tablist" aria-label="光影内容">
+  <button id="tab-album" class="media-tab pill-nav-button is-active" type="button" role="tab"
           aria-selected="true" aria-controls="panel-album" data-target="album">时光</button>
-  <button id="tab-video" class="media-tab" type="button" role="tab"
+  <button id="tab-video" class="media-tab pill-nav-button" type="button" role="tab"
           aria-selected="false" aria-controls="panel-video" data-target="video" tabindex="-1">影彩</button>
 </div>
 
