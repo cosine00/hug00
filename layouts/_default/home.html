@@ -1,6 +1,8 @@
 {{ partial "header.html" . }}
 
 {{ $content := .Content }}
+{{ $heatmapPartial := partial "home-heatmap.html" . }}
+{{ $content := replace $content "<!-- INSERT_HEATMAP_HERE -->" $heatmapPartial }}
 {{ $latestPartial := partial "latest-posts.html" . }}
 {{ $content := replace $content "<!-- INSERT_latest-posts_HERE -->" $latestPartial }}
 {{ $memoPartial := partial "recent-memo.html" . }}

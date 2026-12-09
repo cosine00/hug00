@@ -24,6 +24,8 @@ node_modules
 
 # 重构期间的构建中间产物
 .tmp-audit/
+# 本地临时构建 / 截图目录（.tmp-hm、.tmp-now 等）
+.tmp-*/
 
 # Hugo 图片处理的缓存（assets 里的封面会被裁切成 webp/jpg）
 resources/_gen

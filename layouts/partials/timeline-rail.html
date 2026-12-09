@@ -1135,6 +1135,13 @@
       /* apply 会把 rtoken +1，之前飞着的请求回来时对不上号，直接作废——
          否则它会把刚恢复的首屏又覆盖回某一类。 */
       apply();
+      notifyKind();
+    }
+
+    /* 热力图跟着时间线换类型：走事件解耦——热力图在内容区、这条轨在右侧，
+       两边不该互相伸手改对方的 DOM。 */
+    function notifyKind() {
+      document.dispatchEvent(new CustomEvent('tl:kindchange', { detail: { kind: seq } }));
     }
 
     function syncArrows() {
@@ -1192,6 +1199,7 @@
 
       blurList();
       apply();
+      notifyKind();
       showTip((COUNTS[to] || 0) === 0 ? KIND_NAME[to] + ' · 暂无动态' : KIND_NAME[to]);
     }
 

@@ -6,6 +6,8 @@ title: Home
 
 ---
 
+<!-- INSERT_HEATMAP_HERE -->
+
 <!-- INSERT_latest-posts_HERE -->
 
 <!-- INSERT_MEMO_HERE -->

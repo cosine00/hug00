@@ -5,6 +5,9 @@
   "type": "module",
   "description": "Hugo blog + serverless comment system (Cloudflare Workers + D1)",
   "scripts": {
+    "build": "node scripts/build-timeline.mjs && node scripts/build-heatmap.mjs && hugo",
+    "heatmap": "node scripts/build-heatmap.mjs",
+    "test": "node --test tests/*.test.mjs",
     "comments:dev": "wrangler dev",
     "comments:db:local": "wrangler d1 execute blog-comment --local --file=worker/schema.sql",
     "comments:db:init": "wrangler d1 execute blog-comment --remote --file=worker/schema.sql",

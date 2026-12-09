@@ -1,6 +1,66 @@
 [
  {
   "kind": "rss",
+  "ts": 1796751360,
+  "iso": "2026-12-08T17:36:00",
+  "label": "12.09 01:36",
+  "day": "2026/12/09 01:36",
+  "title": "Tab Theme for Bear Blog",
+  "text": "Tab is a Bear Blog theme with outlined navigation, a narrow reading column, and light and dark modes. Get the …",
+  "meta": "Dayu · anotherdayu.com",
+  "url": "https://anotherdayu.com/tab-bear-blog-theme/",
+  "uid": "rss|https://anotherdayu.com/tab-bear-blog-theme"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796734800,
+  "iso": "2026-12-08T13:00:00",
+  "label": "12.08 21:00",
+  "day": "2026/12/08 21:00",
+  "title": "留给四十岁的三篇文章",
+  "text": "我曾让 Gemini 给我列问题清单，上次回答完 为什么二十八岁以后开始探索世界 ，这次我想回答的是： 如果只能从这一千篇里留 3 篇给 40 岁的自己看，你会留哪 3 篇？为什么？ 不需要选数据最好或写得最漂亮的，选最…",
+  "meta": "梁三川 · liangmouyin.com",
+  "url": "https://liangmouyin.com/blog/three-posts-for-my-40-year-old-self/",
+  "uid": "rss|https://liangmouyin.com/blog/three-posts-for-my-40-year-old-self"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796731740,
+  "iso": "2026-12-08T12:09:00",
+  "label": "12.08 20:09",
+  "day": "2026/12/08 20:09",
+  "title": "LTX 模型非常“逼真”",
+  "text": "之前我坚决拒绝观看 AI 去码的片子。那时候的 AI 去码片，女优的逼不仅模糊，而且他妈的会自己动来动去！为此我还专门在 M-Team 的论坛发帖申请不要在无码分区包含 AI 去码的片，或者提供一种能快速过滤 AI 去码…",
+  "meta": "一派胡言 · yipai.me",
+  "url": "https://yipai.me/post/2560.html",
+  "uid": "rss|https://yipai.me/post/2560.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796731440,
+  "iso": "2026-12-08T12:04:00",
+  "label": "12.08 20:04",
+  "day": "2026/12/08 20:04",
+  "title": "Build an auto-updating photo gallery from your Bear Blog posts",
+  "text": "Set up an auto-updating photo gallery on Bear Blog. Copy the full Moments template, add it to a Page, and use …",
+  "meta": "Dayu · anotherdayu.com",
+  "url": "https://anotherdayu.com/bear-blog-moments/",
+  "uid": "rss|https://anotherdayu.com/bear-blog-moments"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796726890,
+  "iso": "2026-12-08T10:48:10",
+  "label": "12.08 18:48",
+  "day": "2026/12/08 18:48",
+  "title": "是我不尊重，还是你不会尊重别人？",
+  "text": "本着看热闹不嫌事大的原则，有请各位吃瓜群众围观一下，开心一笑时间到了，看看我今天怎么被人骂的。",
+  "meta": "碎言 · www.suiyan.cc",
+  "url": "https://www.suiyan.cc/blog/20261208184810",
+  "uid": "rss|https://www.suiyan.cc/blog/20261208184810"
+ },
+ {
+  "kind": "rss",
   "ts": 1796709120,
   "iso": "2026-12-08T05:52:00",
   "label": "12.08 13:52",
@@ -106,6 +166,18 @@
   "meta": "挨踢路 · itlu.net",
   "url": "https://itlu.net/articles/2867.html",
   "uid": "rss|https://itlu.net/articles/2867.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796659200,
+  "iso": "2026-12-07T16:00:00",
+  "label": "12.08 00:00",
+  "day": "2026/12/08 00:00",
+  "title": "信息噪音",
+  "text": "有一次，一个老哥听说我有个A股账号，于是他说：“我给你推荐2支股票。”我连忙摆摆手：“不用不用。”我很反感别人给我推荐具体的投资标的。为什么呢？在我看来这就是噪音，我自己没有分析，对它没有理解，不在我的能力边界之内，这就…",
+  "meta": "土木坛子 · tumutanzi.com",
+  "url": "https://tumutanzi.com/archives/17665/",
+  "uid": "rss|https://tumutanzi.com/archives/17665"
  },
  {
   "kind": "rss",
@@ -488,8 +560,8 @@
   "title": "重逛青秀山：看菊展，看三角梅",
   "text": "2026年11月22日周日，又可以休息了，星期六天气很好，黎同学问周末可以去青秀山逛逛（说看菊展其实看三角梅更加多），又到了新一年的第十一届菊展，官方开幕首日，也就是21日，游客量强势突破十万人次。 我们分别骑着电车前往…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/qxs-chrys-2026",
-  "uid": "rss|https://bluehe.cn/archives/qxs-chrys-2026"
+  "url": "http://bluehe.cn/archives/qxs-chrys-2026",
+  "uid": "rss|http://bluehe.cn/archives/qxs-chrys-2026"
  },
  {
   "kind": "rss",
@@ -500,8 +572,8 @@
   "title": "全文/摘要输出：想听听订阅者的意见",
   "text": "前几天上面评论区跟土木坛子聊了几句。 他说他把 RSS 放在主页上，一进来就能订阅；又说必须保证全文输出，别让人读到一半还得点进站里来。 我说不行。 其实两句话把我说住了，也把一件我这两个星期一直没想清楚的事翻了出来。",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/rss-opinion",
-  "uid": "rss|https://bluehe.cn/archives/rss-opinion"
+  "url": "http://bluehe.cn/archives/rss-opinion",
+  "uid": "rss|http://bluehe.cn/archives/rss-opinion"
  },
  {
   "kind": "rss",
@@ -1880,8 +1952,8 @@
   "title": "两万次「假外链」：一次菠菜流量注入的排查记录",
   "text": "统计后台忽然冒出一堆棋牌、体育类域名，看着像外链，其实是机器在批量请求站内搜索地址，想把带关键词的页面喂给搜索引擎。这篇记录了怎么发现、怎么定性、怎么用一条 nginx 规则止住。",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/search-dangerous",
-  "uid": "rss|https://bluehe.cn/archives/search-dangerous"
+  "url": "http://bluehe.cn/archives/search-dangerous",
+  "uid": "rss|http://bluehe.cn/archives/search-dangerous"
  },
  {
   "kind": "rss",
@@ -1940,8 +2012,8 @@
   "title": "其实你的RSS订阅，可以放得显眼些",
   "text": "最近在各种聚合订阅里看到很多有趣的文章，一番游览下来，对感兴趣博主的写作风格、语言、主题样式都会点击看一会，最后想找个订阅的地方确实没找到。 虽然说常见的rss订阅地址都知道，比如feed、rss.xml、atom等，但…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/rss-show",
-  "uid": "rss|https://bluehe.cn/archives/rss-show"
+  "url": "http://bluehe.cn/archives/rss-show",
+  "uid": "rss|http://bluehe.cn/archives/rss-show"
  },
  {
   "kind": "rss",
@@ -2605,18 +2677,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795006800,
-  "iso": "2026-11-18T13:00:00",
-  "label": "11.18 21:00",
-  "day": "2026/11/18 21:00",
-  "title": "终于遇到适合我的洗面奶",
-  "text": "大约从一两年前开始，我的鼻子到嘴唇两侧的三角区就很容易长痘，要么发白，要么红肿成一块。我的解法是做事后处理，比如红肿脓包时涂过氧化苯甲酰，让它干瘪下来，刚刚破损就先用碘伏棉棒消毒，然后涂莫匹罗星，留下痘印后再点几下维 A…",
-  "meta": "梁三川 · liangmouyin.com",
-  "url": "https://liangmouyin.com/blog/salicylic-acid-cleanser/",
-  "uid": "rss|https://liangmouyin.com/blog/salicylic-acid-cleanser"
- },
- {
-  "kind": "rss",
   "ts": 1794934364,
   "iso": "2026-11-17T16:52:44",
   "label": "11.18 00:52",
@@ -2816,8 +2876,8 @@
   "title": "新南机1952：文化商业合集",
   "text": "2026年10月31日，我前往新晋的热门地，原南宁机械厂，现在是老厂区微改造出来的工业风街区，部分区域还在装修和招商，在西乡塘区是拍人物打卡的好地方。 巨型的复古美术字，南宁红砖字墙，旁边写着南疆安寧。名称由来也有一段历…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/new-nanji",
-  "uid": "rss|https://bluehe.cn/archives/new-nanji"
+  "url": "http://bluehe.cn/archives/new-nanji",
+  "uid": "rss|http://bluehe.cn/archives/new-nanji"
  },
  {
   "kind": "rss",
@@ -2876,8 +2936,8 @@
   "title": "回邮美学（二）：“会说话的界面”",
   "text": "距离上一篇过去太快了，我又从2026年中收到的邮箱中，挑出几封风格有意思的回邮样式，排名不分先后，去年点击下面的卡片跳转阅览。 2026推荐 1、游钓四方 一张没填完的明信片，一排数字加了虚线框，很符合明信片，配上右下角…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/email-reply-2026",
-  "uid": "rss|https://bluehe.cn/archives/email-reply-2026"
+  "url": "http://bluehe.cn/archives/email-reply-2026",
+  "uid": "rss|http://bluehe.cn/archives/email-reply-2026"
  },
  {
   "kind": "rss",
@@ -2900,8 +2960,8 @@
   "title": "EditorImageSync for Typecho",
   "text": "前言 由于我写游记的时候需要一个个的查看的图片，而且长图文的时候，左边是一排图片链接，右边是一张张大图，滚着滚着就不知道写到哪一张了。这个Typecho Markdown编辑器图片一一对照给两边的图片按顺序编上号，点右边…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/editorimagesync-typecho",
-  "uid": "rss|https://bluehe.cn/archives/editorimagesync-typecho"
+  "url": "http://bluehe.cn/archives/editorimagesync-typecho",
+  "uid": "rss|http://bluehe.cn/archives/editorimagesync-typecho"
  },
  {
   "kind": "rss",
@@ -3085,18 +3145,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1794326400,
-  "iso": "2026-11-10T16:00:00",
-  "label": "11.11 00:00",
-  "day": "2026/11/11 00:00",
-  "title": "往嘉信理财入金哪种方式较好？",
-  "text": "假设你有些资金在香港的银行，现要往美国的嘉信理财Charles Schwab证券账户转入资金，考虑到时效和成本，哪种方式较好？ 第一种方式，直接港元入金嘉信的香港花旗银行，因为这种方式是港元在香港内部转账，所以转账本身的…",
-  "meta": "土木坛子 · tumutanzi.com",
-  "url": "https://tumutanzi.com/archives/17655/",
-  "uid": "rss|https://tumutanzi.com/archives/17655"
- },
- {
-  "kind": "rss",
   "ts": 1794231391,
   "iso": "2026-11-09T13:36:31",
   "label": "11.09 21:36",
@@ -3272,8 +3320,8 @@
   "title": "投资学习",
   "text": "一阳改三观，周三下午这一份科技反攻的大阳线，大概率是本轮调整触底后的右侧信号，虽然我已经满仓躺平，没有子弹加仓。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/639/",
-  "uid": "rss|https://leolin86.com/archives/639"
+  "url": "https://www.leolin86.com/archives/639/",
+  "uid": "rss|https://www.leolin86.com/archives/639"
  },
  {
   "kind": "rss",
@@ -3464,8 +3512,8 @@
   "title": "玩花弄草",
   "text": "10来天没更新，一边忙着给兰花换盆并打理开花的石斛兰和三角梅，一边家里长辈上广州看医生，忙碌而充实，写博客打发时间的功夫都省下了。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/633/",
-  "uid": "rss|https://leolin86.com/archives/633"
+  "url": "https://www.leolin86.com/archives/633/",
+  "uid": "rss|https://www.leolin86.com/archives/633"
  },
  {
   "kind": "rss",
@@ -3692,8 +3740,8 @@
   "title": "厦门清水宫：高崎机场搬迁倒计时",
   "text": "2026年9月19日早，因为高崎机场搬迁倒计时，清水宫飞檐飞机同框那就是属于限定机位，所以我坐上公交车抵达殿前村口站，转步行抵达。 拍摄时间不建议选白天，光线逆光，画面观感一般，所以第二次我选择了下午抵达，这时天空背景就…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/xiamen-business-trip-end",
-  "uid": "rss|https://bluehe.cn/archives/xiamen-business-trip-end"
+  "url": "http://bluehe.cn/archives/xiamen-business-trip-end",
+  "uid": "rss|http://bluehe.cn/archives/xiamen-business-trip-end"
  },
  {
   "kind": "rss",
@@ -3716,8 +3764,8 @@
   "title": "教师节免票，厦门海上游",
   "text": "屿见·厦门海上游推出的教师专享活动，活动日期是9月10日–9月13日，凭本人教师资格证免费兑换豪华游轮船票，日间海上看金门、夜游鹭江夜游我都参加了。 这里位于和平码头的售票窗口，我询问后出示电子资格证，用身份证录入购票信…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/xiamen-business-trip-6",
-  "uid": "rss|https://bluehe.cn/archives/xiamen-business-trip-6"
+  "url": "http://bluehe.cn/archives/xiamen-business-trip-6",
+  "uid": "rss|http://bluehe.cn/archives/xiamen-business-trip-6"
  },
  {
   "kind": "rss",
@@ -3944,8 +3992,8 @@
   "title": "AI把我的想法，变成了看得见的东西",
   "text": "熟悉的网友都知道，Pigeon的作者不更新，升级到PHP 8.0之后影响更大，主题以及插件很多功能都用不了，去年我只能换了一个其他主题过渡，可以用但是不满意。到如今，没想到AI发展速度那么快，有想法没能力的我，这就是把想…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/website-optimization",
-  "uid": "rss|https://bluehe.cn/archives/website-optimization"
+  "url": "http://bluehe.cn/archives/website-optimization",
+  "uid": "rss|http://bluehe.cn/archives/website-optimization"
  },
  {
   "kind": "rss",
@@ -3970,18 +4018,6 @@
   "meta": "Mr.He · www.mrhe.net",
   "url": "https://www.mrhe.net/post/3756.html",
   "uid": "rss|https://www.mrhe.net/post/3756.html"
- },
- {
-  "kind": "rss",
-  "ts": 1792369488,
-  "iso": "2026-10-19T00:24:48",
-  "label": "10.19 08:24",
-  "day": "2026/10/19 08:24",
-  "title": "无接触交通事故备案",
-  "text": "无接触交通事故备案",
-  "meta": "碎言 · www.suiyan.cc",
-  "url": "https://www.suiyan.cc/blog/20261019082448",
-  "uid": "rss|https://www.suiyan.cc/blog/20261019082448"
  },
  {
   "kind": "rss",
@@ -4220,8 +4256,8 @@
   "title": "杂记-20261020",
   "text": "浑浑噩噩的一个月，股市输钱无情绪价值，秋老虎暴晒下的广州，也不适合痛风患者出行，算上国庆假期窝酒店，已经窝了大半个月。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/630/",
-  "uid": "rss|https://leolin86.com/archives/630"
+  "url": "https://www.leolin86.com/archives/630/",
+  "uid": "rss|https://www.leolin86.com/archives/630"
  },
  {
   "kind": "rss",
@@ -4316,8 +4352,8 @@
   "title": "杂记-20261008",
   "text": "10月7日梅西的国家队退役友谊赛，阿根廷方碑广场聚满球迷，当世能有如此影响力的运动员，也仅是梅西了，我们也算是见证了历史，大概率前无古人也后无来者。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/624/",
-  "uid": "rss|https://leolin86.com/archives/624"
+  "url": "https://www.leolin86.com/archives/624/",
+  "uid": "rss|https://www.leolin86.com/archives/624"
  },
  {
   "kind": "rss",
@@ -4400,8 +4436,8 @@
   "title": "国庆南京",
   "text": "今年国庆假期的南京之旅，除抵达当天在酒店附近逛一圈，托痛风的福，后面4日都窝在酒店没出房门半步。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/615/",
-  "uid": "rss|https://leolin86.com/archives/615"
+  "url": "https://www.leolin86.com/archives/615/",
+  "uid": "rss|https://www.leolin86.com/archives/615"
  },
  {
   "kind": "rss",
@@ -4544,8 +4580,8 @@
   "title": "帝国改革",
   "text": "黄宗羲定律指历代税费改革后，农民负担先降后升，最终比改革前更重的历史现象。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/614/",
-  "uid": "rss|https://leolin86.com/archives/614"
+  "url": "https://www.leolin86.com/archives/614/",
+  "uid": "rss|https://www.leolin86.com/archives/614"
  },
  {
   "kind": "rss",
@@ -4580,8 +4616,8 @@
   "title": "杂记-20260924",
   "text": "主卧的网络信号一直不好，这2天闲来无事，JD购买了网络测试仪和AP面板，把主卧的网络信号问题解决。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/602/",
-  "uid": "rss|https://leolin86.com/archives/602"
+  "url": "https://www.leolin86.com/archives/602/",
+  "uid": "rss|https://www.leolin86.com/archives/602"
  },
  {
   "kind": "rss",
@@ -4700,8 +4736,8 @@
   "title": "闲来杂记",
   "text": "1、《明朝那些事》作者石悦：普通人干不成什么事，能成事的都不是普通人。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/599/",
-  "uid": "rss|https://leolin86.com/archives/599"
+  "url": "https://www.leolin86.com/archives/599/",
+  "uid": "rss|https://www.leolin86.com/archives/599"
  },
  {
   "kind": "rss",
@@ -4808,8 +4844,8 @@
   "title": "潮人茶事",
   "text": "潮汕人从小就喝功夫茶，家家户户有一套功夫茶具，人来客往坐下来就开始泡茶，逢年过节更是去哪都喝一整天。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/595/",
-  "uid": "rss|https://leolin86.com/archives/595"
+  "url": "https://www.leolin86.com/archives/595/",
+  "uid": "rss|https://www.leolin86.com/archives/595"
  },
  {
   "kind": "rss",
@@ -4861,18 +4897,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1789387680,
-  "iso": "2026-09-14T12:08:00",
-  "label": "09.14 20:08",
-  "day": "2026/09/14 20:08",
-  "title": "Fitbit Air: 近期最喜欢的数码产品",
-  "text": "Apple Watch 更像需要你主动使用的智能终端，Fitbit Air 则是一个你可以忘掉它存在的传感器，受众其实非常不同。",
-  "meta": "Dayu · anotherdayu.com",
-  "url": "https://anotherdayu.com/fitbit-air/",
-  "uid": "rss|https://anotherdayu.com/fitbit-air"
- },
- {
-  "kind": "rss",
   "ts": 1789297429,
   "iso": "2026-09-13T11:03:49",
   "label": "09.13 19:03",
@@ -4921,18 +4945,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1788949920,
-  "iso": "2026-09-09T10:32:00",
-  "label": "09.09 18:32",
-  "day": "2026/09/09 18:32",
-  "title": "开源我的个人基因分析流程",
-  "text": "基础版的结果和 WeGene 官方报告差异不大，自己把数据从头到尾跑一遍，还是挺有趣的，并且能改用自己喜欢的可视化方案。",
-  "meta": "Dayu · anotherdayu.com",
-  "url": "https://anotherdayu.com/4250/",
-  "uid": "rss|https://anotherdayu.com/4250"
- },
- {
-  "kind": "rss",
   "ts": 1788784200,
   "iso": "2026-09-07T12:30:00",
   "label": "09.07 20:30",
@@ -4976,8 +4988,8 @@
   "title": "父母难当",
   "text": "同学说小学初中一直散养的儿子送进管理严格的私立高中后被老师洗脑了一周，似乎萌发想好好读书的念头，周末回家主动去买学习辅导书。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/593/",
-  "uid": "rss|https://leolin86.com/archives/593"
+  "url": "https://www.leolin86.com/archives/593/",
+  "uid": "rss|https://www.leolin86.com/archives/593"
  },
  {
   "kind": "rss",
@@ -5866,18 +5878,6 @@
   "meta": "Pelayo Arbués · www.pelayoarbues.com",
   "url": "https://pelayoarbues.com/notes/we-lost-reading",
   "uid": "rss|https://pelayoarbues.com/notes/we-lost-reading"
- },
- {
-  "kind": "rss",
-  "ts": 1785146280,
-  "iso": "2026-07-27T09:58:00",
-  "label": "07.27 17:58",
-  "day": "2026/07/27 17:58",
-  "title": "邓煜、王虹：获奖理由、人物短片与记者问答翻译",
-  "text": "本文整理自 2026 年国际数学家大会开幕式及获奖者新闻发布会的英文自动字幕，只收录邓煜和王虹的获奖理由、人物短片内容与现场问答。记者问答按新闻发布会中的出现顺序排列。本文仅保留中文译文，属于依据校订后英文字幕制作的非官…",
-  "meta": "一派胡言 · yipai.me",
-  "url": "https://yipai.me/post/2542.html",
-  "uid": "rss|https://yipai.me/post/2542.html"
  },
  {
   "kind": "rss",

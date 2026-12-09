@@ -1,0 +1,851 @@
+{{- /*
+  首页「最近一年」热力图。
+
+  数据：
+    assets/heatmap.json       按天索引的各类型条数（内联，几 KB）
+    static/heatmap-days.json  按天的条目明细（首次悬停才 fetch）
+
+  格子：固定 52×7 = 364 枚，最后一枚永远是「访问当天」。
+  所以它不是严格的一年（起点落在 364 天前，不一定是周一），
+  但每天推进一格、永远以今天收尾。
+
+  全部类型时，一天里有几种就按条数占比切成几片（conic-gradient 扇形）；
+  只筛某一种类型时，用该类型色，按当天条数分四档明暗。
+
+  联动：时间线左右箭头换类型时派发 `tl:kindchange`，这里监听并重绘。
+  「发生」不参与联动——切到发生，热力图保持原样。
+
+  悬停：先弹当天条目小卡；再悬停某一条，左边浮出与时间线同款的大卡片
+  （玻璃底、类型色描边、标题 + 正文 + 标签 / 封面）。
+*/ -}}
+
+{{- $raw := os.ReadFile "assets/heatmap.json" -}}
+{{- if $raw -}}
+
+<style>
+  .hm{
+    margin: 0 0 2.3rem;
+  }
+  .hm-wrap{
+    overflow: visible;
+  }
+  .hm-grid{
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 8px);
+    grid-auto-columns: 8px;
+    column-gap: 3px;
+    row-gap: 6px;
+    justify-content: space-between;
+  }
+  .hm-d{
+    position: relative;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+    transition: transform .2s ease, box-shadow .3s ease, opacity .3s ease;
+  }
+  .hm-d:hover,
+  .hm-d.act{
+    transform: scale(1.5);
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--surface, #fff) 92%, transparent),
+      0 2px 8px rgba(18, 34, 27, .16);
+    z-index: 2;
+  }
+
+  /* ------------------------------ 当天条目卡片 ------------------------------ */
+  .hm-card{
+    position: fixed; z-index: 60;
+    width: min(296px, calc(100vw - 18px));
+    padding: 8px 11px 9px;
+    border-radius: 13px;
+    border: 1px solid color-mix(in srgb, currentColor 11%, transparent);
+    background: color-mix(in srgb, var(--surface, #fff) 97%, transparent);
+    box-shadow: 0 10px 26px rgba(18, 34, 27, .14);
+    color: inherit; text-align: left;
+    font-size: 12px; line-height: 1.55;
+    opacity: 0; visibility: hidden; transform: translateY(3px);
+    transition: opacity .14s ease, transform .14s ease, visibility .14s;
+  }
+  .hm-card.on{opacity: 1; visibility: visible; transform: none}
+  /* 卡片一律待在网格外面（上沿之上或下沿之下），不压住任何一枚格子，
+     所以这里不再需要「从圆点通往卡片」的隐形走廊。 */
+  .hm-hd{
+    display: flex; align-items: baseline; gap: 3px;
+    font-size: 11.5px; color: var(--faint, #9ba09d);
+  }
+  .hm-hd b{font-size: 12.5px; font-weight: 600; color: inherit; letter-spacing: .01em}
+  .hm-list{
+    list-style: none; margin: 6px 0 0; padding: 0;
+    display: flex; flex-direction: column; gap: 1px;
+  }
+  .hm-row{
+    display: flex; align-items: center; gap: 6px; min-width: 0;
+    margin: 0 -4px; padding: 1px 4px; border-radius: 6px;
+  }
+  .hm-row:hover{background: color-mix(in srgb, currentColor 6%, transparent)}
+  .hm-ic{flex: none; width: 13px; height: 13px; display: block}
+  .hm-ic svg{
+    width: 13px; height: 13px; display: block;
+    fill: none; stroke: currentColor; stroke-width: 1.9;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .hm-tm{
+    flex: none; font-size: 11px; color: var(--faint, #9ba09d);
+    font-variant-numeric: tabular-nums; letter-spacing: .01em;
+  }
+  .hm-tt{
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: inherit; text-decoration: none;
+    border-bottom: 0; padding-bottom: 0;      /* 抵掉全站 a 的虚线下划线 */
+  }
+  a.hm-tt:hover{color: var(--accent, #6870a8)}
+  .hm-foot{margin-top: 5px; font-size: 11px; color: var(--faint, #9ba09d)}
+
+  /* --------------------------- 条目详情卡（同时间线） --------------------------- */
+  .hm-pop{
+    position: fixed; z-index: 61;
+    width: min(272px, calc(100vw - 24px));
+    padding: 13px 16px 14px; border-radius: 15px;
+    background: linear-gradient(158deg,
+      color-mix(in srgb, var(--surface, #fff) 90%, transparent) 0%,
+      color-mix(in srgb, var(--surface, #fff) 78%, transparent) 52%,
+      color-mix(in srgb, var(--surface, #fff) 70%, transparent) 100%);
+    color: var(--text, #2f3332);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid color-mix(in srgb, var(--pc) 62%, transparent);
+    box-shadow:
+      0 18px 40px -14px color-mix(in srgb, var(--shadow, #000) 52%, transparent),
+      0 2px 8px -3px color-mix(in srgb, var(--shadow, #000) 26%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, .38);
+    opacity: 0; visibility: hidden; transform: translateY(-3px) scale(.986);
+    transition: opacity .14s ease, transform .16s ease, visibility .14s;
+    pointer-events: none;
+  }
+  .hm-pop.on{opacity: 1; visibility: visible; transform: none}
+  /* 右侧小尖，指向右边的当天卡片 */
+  .hm-pop::before{
+    content: ""; position: absolute; right: -4.5px; top: 15px; width: 7px; height: 7px;
+    border-right: 1px solid color-mix(in srgb, var(--pc) 62%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--pc) 62%, transparent);
+    border-top-right-radius: 1.5px;
+    background: color-mix(in srgb, var(--surface, #fff) 90%, transparent);
+    transform: rotate(45deg);
+  }
+  .hm-pop-c{position: relative; z-index: 1}
+  /* 封面作为右侧背景块，左缘渐隐，不额外输出 img */
+  .hm-pop.has-cv{--cv-w: min(38%, 104px)}
+  .hm-pop.has-cv::after{
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0; z-index: 0;
+    width: var(--cv-w); border-radius: 0 14px 14px 0;
+    background-image: var(--cv); background-size: cover; background-position: center;
+    opacity: .94;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, .45) 26%, #000 66%);
+    mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, .45) 26%, #000 66%);
+  }
+  .hm-pop.has-cv .hm-pop-c{padding-right: var(--cv-w)}
+
+  /* 运动：轨迹当底纹铺满整张卡，与时间线浮窗是同一套画法
+     （xMidYMid 拉伸、无描边缩放、叠一层细网格）。 */
+  .hm-pop-bg{
+    position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden;
+    pointer-events: none; color: var(--pc); opacity: .62;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px; background-position: center;
+  }
+  .hm-pop-bg svg{position: absolute; inset: 0; width: 100%; height: 100%; display: block}
+  .hm-pop-bg path{
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .hm-pop-bg .hm-track-s{fill: currentColor; stroke: none; opacity: .9}
+  .hm-pop-bg .hm-track-e{fill: none; stroke: currentColor; stroke-width: 2}
+  /* 上下两端把轨迹压淡，标题和末尾那行数据不被线条搅乱 */
+  .hm-pop-fade{
+    position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(to bottom,
+      color-mix(in srgb, var(--surface, #fff) 62%, transparent) 0%, transparent 18%,
+      transparent 76%, color-mix(in srgb, var(--surface, #fff) 48%, transparent) 100%);
+  }
+  /* 当日体能状态：压在最底下，用一道分隔线跟这次运动本身分开 */
+  .hm-w{
+    margin: 9px 0 0; padding-top: 7px; font-size: 11.5px; line-height: 1.5;
+    color: var(--faint, #9ba09d);
+    border-top: 1px solid color-mix(in srgb, var(--muted, #707673) 30%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hm-k{
+    display: flex; align-items: baseline; gap: 6px; flex-wrap: nowrap;
+    font-size: 11px; letter-spacing: .02em; color: var(--faint, #9ba09d);
+    font-variant-numeric: tabular-nums;
+  }
+  .hm-k > *{flex: none; white-space: nowrap}
+  .hm-k b{font-weight: 600; color: var(--pc); letter-spacing: .04em}
+  .hm-t{
+    margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; font-weight: 600;
+    color: var(--text-strong, #171a19);
+  }
+  .hm-x{margin: 5px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted, #707673)}
+  .hm-x:empty{display: none}
+  .hm-memo{
+    margin: 6px 0 0; font-size: 13.5px; line-height: 1.8; letter-spacing: .4px;
+    font-weight: 400; color: var(--text, #3b3d42);
+  }
+  .hm-m{margin: 7px 0 0; font-size: 11.5px; color: var(--faint, #9ba09d); font-variant-numeric: tabular-nums}
+  .hm-m:empty{display: none}
+  .hm-pic{
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    width: 14px; height: 14px; margin: 0 0 0 5px; vertical-align: -2px; color: var(--pc);
+  }
+  .hm-pic svg{
+    width: 14px; height: 14px; display: block; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .hm-pic b{
+    position: absolute; left: 9px; top: -6px; min-width: 13px; height: 13px; padding: 0 3px;
+    box-sizing: border-box; border-radius: 999px; background: var(--pc);
+    border: 1.5px solid color-mix(in srgb, var(--surface, #fff) 78%, transparent);
+    color: var(--surface, #fff); font-size: 9px; font-weight: 600; line-height: 10px;
+    text-align: center; font-variant-numeric: tabular-nums;
+  }
+
+  @media screen and (max-width: 683px){
+    .hm{margin-bottom: 1.7rem}
+    /* 52 列要塞进手机宽度，圆点必须缩；再窄也不横向滚动 */
+    .hm-grid{
+      grid-template-rows: repeat(7, 5px);
+      grid-auto-columns: 5px;
+      column-gap: 1px;
+      row-gap: 3px;
+    }
+    .hm-d:hover,
+    .hm-d.act{transform: scale(1.6)}
+    .hm-card{width: calc(100vw - 18px)}
+  }
+  @media screen and (max-width: 360px){
+    .hm-grid{
+      grid-template-rows: repeat(7, 4px);
+      grid-auto-columns: 4px;
+      row-gap: 2px;
+    }
+  }
+</style>
+
+<div class="hm" id="tlHeatmap">
+  <div class="hm-wrap" id="hmWrap">
+    <div class="hm-grid" id="hmGrid" role="img" aria-label="最近一年的动态热力图"></div>
+  </div>
+  <div class="hm-card" id="hmTip" role="status" aria-live="polite"></div>
+  <div class="hm-pop" id="hmPop" aria-hidden="true"><div class="hm-pop-c"></div></div>
+</div>
+
+<script type="application/json" id="hmData">{{ $raw | safeJS }}</script>
+
+<script>
+(function () {
+  var root = document.getElementById('tlHeatmap');
+  var grid = document.getElementById('hmGrid');
+  var card = document.getElementById('hmTip');
+  var pop = document.getElementById('hmPop');
+  var popC = pop ? pop.firstElementChild : null;
+  var dataEl = document.getElementById('hmData');
+  var DAYS_URL = {{ "heatmap-days.json" | relURL }};
+  if (!root || !grid || !card || !dataEl || !pop) return;
+
+  var RAW = {};
+  try { RAW = JSON.parse(dataEl.textContent) || {}; } catch (_) { return; }
+  var DATA = RAW.kinds || {};
+
+  var DAY = 86400000;
+  var CELLS = 52 * 7;                 /* 固定 364 格，最后一格是今天 */
+  var KINDS = ['post', 'move', 'place', 'book', 'movie', 'memo', 'music'];
+  var NAMES = { post:'文章', move:'运动', place:'足迹', book:'阅读', movie:'观影', memo:'哔哔', music:'红心' };
+
+  /* 沿用时间线那套类型色，往白里混一档。原色直接铺满太跳，一天里几个
+     饱和色挤在一个 8px 圆上会糊成一团，柔一档才接近水彩那种轻。 */
+  var BASE = {
+    post:'#6870a8', move:'#5f7d0c', place:'#c2410c', book:'#a8206a',
+    movie:'#7c3aed', memo:'#0d9488', music:'#b0243a'
+  };
+  function mixWhite(hex, w) {
+    var n = parseInt(hex.slice(1), 16);
+    var ch = function (c) { return Math.round(c * (1 - w) + 255 * w); };
+    return '#' + ((1 << 24)
+      + (ch((n >> 16) & 255) << 16)
+      + (ch((n >> 8) & 255) << 8)
+      + ch(n & 255)).toString(16).slice(1);
+  }
+  var COLOR = {};
+  for (var ck in BASE) COLOR[ck] = mixWhite(BASE[ck], 0.5);
+
+  /* 与时间线条目同一套细线图标，卡片里按类型上色 */
+  var ICON = {
+    memo:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 11.6a8.2 8.2 0 0 1-11.9 7.3L4 20.3l1.4-4.6A8.2 8.2 0 1 1 20.7 11.6z"/></svg>',
+    post:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.6H7.6A1.6 1.6 0 0 0 6 5.2v13.6a1.6 1.6 0 0 0 1.6 1.6h8.8a1.6 1.6 0 0 0 1.6-1.6V7.6z"/><path d="M14 3.6v4h4"/><path d="M9 12.4h6M9 16h4"/></svg>',
+    move:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.6h3.1L8.3 5.8l3.9 12.1 2.5-7.3 1.6 2h4.7"/></svg>',
+    place: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.8c4.3-4.1 6.4-7.3 6.4-10.1a6.4 6.4 0 1 0-12.8 0c0 2.8 2.1 6 6.4 10.1z"/><circle cx="12" cy="10.4" r="2.3"/></svg>',
+    book:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.9C10.4 5.4 8.4 4.9 4.4 4.9v12.3c4 0 6 .5 7.6 2 1.6-1.5 3.6-2 7.6-2V4.9c-4 0-6 .5-7.6 2z"/><path d="M12 6.9v12.3"/></svg>',
+    movie: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="12.6" rx="2.1"/><path d="M10.4 9.4 15 11.5l-4.6 2.1z"/></svg>',
+    music: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.5V5.4l10.4-1.9v11.1"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.9" cy="14.6" r="2.5"/></svg>'
+  };
+  var PIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 4.5-4.5 3.5 3 2.5-2.5 5.5 5"/></svg>';
+
+  var LEVELS = RAW.levels || {};
+  var dataStart = Date.parse(RAW.start + 'T00:00:00Z');
+  var total = RAW.days || 0;
+
+  /* ---------------- 固定 364 格，最后一格是今天 ---------------- */
+  var now = new Date();
+  var todayMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var winStart = todayMs - (CELLS - 1) * DAY;
+
+  var cells = [];
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < CELLS; i += 1) {
+    var ms = winStart + i * DAY;
+    var el = document.createElement('span');
+    el.className = 'hm-d';
+    el.__d = iso(ms);
+    el.__i = Math.round((ms - dataStart) / DAY);
+    cells.push(el);
+    frag.appendChild(el);
+  }
+  grid.appendChild(frag);
+
+  function iso(ms) {
+    var d = new Date(ms);
+    var p = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+  }
+  function usable(cell) { return cell.__i >= 0 && cell.__i < total; }
+
+  /* ---------------- 全部：一天几种就切几片扇形 ---------------- */
+  function paintAll() {
+    for (var i = 0; i < cells.length; i += 1) {
+      var cell = cells[i];
+      cell.style.opacity = '';
+      cell.style.background = '';
+
+      var parts = [], sum = 0;
+      if (usable(cell)) {
+        for (var k = 0; k < KINDS.length; k += 1) {
+          var n = (DATA[KINDS[k]] || [])[cell.__i] || 0;
+          if (n) { parts.push([KINDS[k], n]); sum += n; }
+        }
+      }
+      if (parts.length === 1) {
+        cell.style.background = COLOR[parts[0][0]];
+      } else if (parts.length > 1) {
+        var acc = 0, segs = [];
+        for (var p = 0; p < parts.length; p += 1) {
+          var a0 = (acc / sum) * 360;
+          acc += parts[p][1];
+          var a1 = (acc / sum) * 360;
+          segs.push(COLOR[parts[p][0]] + ' ' + a0.toFixed(2) + 'deg ' + a1.toFixed(2) + 'deg');
+        }
+        cell.style.background = 'conic-gradient(from 0deg, ' + segs.join(', ') + ')';
+      }
+    }
+  }
+
+  /* ---------------- 单类型：该类型色，按当天条数分四档 ---------------- */
+  /* 只有一个色系时不会花，用原色压上去，深浅才看得出来 */
+  function paintKind(kind) {
+    var arr = DATA[kind] || [], lv = LEVELS[kind] || [1, 2, 3, 4], c = BASE[kind] || BASE.post;
+    var op = [0, .34, .53, .74, 1];
+    for (var i = 0; i < cells.length; i += 1) {
+      var cell = cells[i];
+      cell.style.background = '';
+      cell.style.opacity = '';
+      if (!usable(cell)) continue;
+      var n = arr[cell.__i] || 0;
+      if (!n) continue;
+      var t = n <= lv[0] ? 1 : n <= lv[1] ? 2 : n <= lv[2] ? 3 : 4;
+      cell.style.background = c;
+      cell.style.opacity = op[t];
+    }
+  }
+
+  var current = 'all';
+  function paint(kind) {
+    current = kind;
+    if (kind === 'all' || !DATA[kind]) paintAll();
+    else paintKind(kind);
+    hide();
+  }
+
+  paint('all');
+
+  /* ---------------- 悬停：当天卡片 + 条目详情 ---------------- */
+  var DAYS = null;       /* 按日期索引的条目明细，首次悬停才拉 */
+  var pending = null;
+  var activeCell = null;
+  var hideTimer = 0;
+  var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function prettyDate(dateStr) {
+    var d = new Date(Date.parse(dateStr + 'T00:00:00Z'));
+    return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 星期' + WEEK[d.getUTCDay()];
+  }
+  function fullDate(dateStr, time) {
+    var d = new Date(Date.parse(dateStr + 'T00:00:00Z'));
+    var s = d.getUTCFullYear() + '/' + pad(d.getUTCMonth() + 1) + '/' + pad(d.getUTCDate());
+    return time ? s + ' ' + time : s;
+  }
+
+  function loadDays() {
+    if (pending) return pending;
+    pending = fetch(DAYS_URL, { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { DAYS = j || {}; })
+      .catch(function () { DAYS = {}; });
+    return pending;
+  }
+
+  /* 卡片里一行：图标 + 时间 + 标题（能跳就跳） */
+  function rowOf(entry) {
+    var kind = entry.k;
+    var li = document.createElement('li');
+    li.className = 'hm-row';
+    li.__e = entry;
+
+    var ic = document.createElement('i');
+    ic.className = 'hm-ic';
+    ic.style.color = BASE[kind] || BASE.post;
+    ic.innerHTML = ICON[kind] || '';
+    li.appendChild(ic);
+
+    if (entry.t) {
+      var tm = document.createElement('span');
+      tm.className = 'hm-tm';
+      tm.textContent = entry.t;
+      li.appendChild(tm);
+    }
+
+    var label = entry.n || entry.x || NAMES[kind];
+    var tt;
+    if (entry.u) {
+      tt = document.createElement('a');
+      tt.className = 'hm-tt';
+      tt.href = entry.u;
+      if (/^https?:/i.test(entry.u)) {
+        tt.target = '_blank';
+        tt.rel = 'noopener';
+      }
+    } else {
+      tt = document.createElement('span');
+      tt.className = 'hm-tt';
+    }
+    tt.textContent = label;
+    li.appendChild(tt);
+    return li;
+  }
+
+  function renderCard(cell) {
+    var dateStr = cell.__d;
+    var all = (DAYS && DAYS[dateStr]) || [];
+    var items = current === 'all'
+      ? all
+      : all.filter(function (it) { return it.k === current; });
+
+    card.textContent = '';
+
+    var hd = document.createElement('div');
+    hd.className = 'hm-hd';
+    var b = document.createElement('b');
+    b.textContent = prettyDate(dateStr);
+    var sp = document.createElement('span');
+    sp.textContent = DAYS
+      ? (items.length ? ' · ' + items.length + ' 条' : ' · 无动态')
+      : ' · ' + (usable(cell) ? ((DATA[current] || DATA.all || [])[cell.__i] || 0) : 0) + ' 条';
+    hd.appendChild(b);
+    hd.appendChild(sp);
+    card.appendChild(hd);
+
+    if (items.length) {
+      var ul = document.createElement('ul');
+      ul.className = 'hm-list';
+      for (var i = 0; i < Math.min(items.length, 6); i += 1) ul.appendChild(rowOf(items[i]));
+      card.appendChild(ul);
+
+      if (items.length > 6) {
+        var foot = document.createElement('div');
+        foot.className = 'hm-foot';
+        foot.textContent = '还有 ' + (items.length - 6) + ' 条';
+        card.appendChild(foot);
+      }
+    }
+  }
+
+  /* ---------------- 条目详情：与时间线浮窗同款 ---------------- */
+  function renderPop(entry, dateStr) {
+    var kind = entry.k;
+    pop.className = 'hm-pop' + (entry.c ? ' has-cv' : '');
+    pop.style.setProperty('--pc', BASE[kind] || BASE.post);
+    if (entry.c) pop.style.setProperty('--cv', 'url("' + entry.c + '")');
+    else pop.style.removeProperty('--cv');
+
+    /* 轨迹层是每条现挂现拆的，换到下一条不能把上一条的山线留着 */
+    var stale = pop.querySelectorAll('.hm-pop-bg, .hm-pop-fade');
+    for (var s = 0; s < stale.length; s += 1) stale[s].parentNode.removeChild(stale[s]);
+
+    popC.textContent = '';
+
+    /* 运动的轨迹底纹：铺满整张卡，文字直接压在上面 */
+    if (kind === 'move' && entry.tr && entry.tr.d) {
+      var tr = entry.tr;
+      var clean = String(tr.d).replace(/[^ML0-9\s.]/g, '');
+      var bg = document.createElement('div');
+      bg.className = 'hm-pop-bg';
+      bg.setAttribute('aria-hidden', 'true');
+      bg.innerHTML =
+        '<svg viewBox="0 0 300 92" preserveAspectRatio="none">' +
+        '<path d="' + clean + '" vector-effect="non-scaling-stroke"/>' +
+        '<circle class="hm-track-s" cx="' + tr.s[0] + '" cy="' + tr.s[1] + '" r="2.6"/>' +
+        '<circle class="hm-track-e" cx="' + tr.e[0] + '" cy="' + tr.e[1] + '" r="3"/>' +
+        '</svg>';
+      var fade = document.createElement('div');
+      fade.className = 'hm-pop-fade';
+      fade.setAttribute('aria-hidden', 'true');
+      pop.insertBefore(fade, popC);
+      pop.insertBefore(bg, fade);
+    }
+
+    var head = document.createElement('div');
+    head.className = 'hm-k';
+    var kb = document.createElement('b');
+    kb.textContent = NAMES[kind] || '动态';
+    var kd = document.createElement('span');
+    kd.textContent = fullDate(dateStr, entry.t);
+    head.appendChild(kb);
+    head.appendChild(kd);
+    popC.appendChild(head);
+
+    if (kind === 'memo') {
+      var memo = document.createElement('p');
+      memo.className = 'hm-memo';
+      memo.textContent = entry.x || entry.n || '';
+      if (entry.p) {
+        var pic = document.createElement('span');
+        pic.className = 'hm-pic';
+        pic.setAttribute('aria-label', entry.p + ' 张图');
+        pic.innerHTML = PIC + '<b>' + entry.p + '</b>';
+        memo.appendChild(pic);
+      }
+      popC.appendChild(memo);
+    } else {
+      if (entry.n) {
+        var t = document.createElement('p');
+        t.className = 'hm-t';
+        t.textContent = entry.n;
+        popC.appendChild(t);
+      }
+      if (entry.x) {
+        var x = document.createElement('p');
+        x.className = 'hm-x';
+        x.textContent = entry.x;
+        popC.appendChild(x);
+      }
+    }
+
+    if (entry.m) {
+      var m = document.createElement('p');
+      m.className = 'hm-m';
+      m.textContent = entry.m;
+      popC.appendChild(m);
+    }
+
+    /* 当日身体状态：压在运动卡片最底下，跟这次运动本身分开 */
+    if (kind === 'move' && entry.w) {
+      var w = document.createElement('p');
+      w.className = 'hm-w';
+      w.textContent = '当日 ' + entry.w;
+      popC.appendChild(w);
+    }
+  }
+
+  /* 卡片一律贴在网格外面（上沿之上 / 下沿之下），绝不压住格子——
+     否则卡片盖住的那一片圆点永远悬停不到，扫过去像卡住。
+     选边用「最高的一张卡」来算，而不是当前这张的高度：卡片高了 190px、
+     矮了 65px，按实时高度算会让它在上下之间来回跳。 */
+  var CARD_MAX_H = 210;
+
+  function placeBox(el, r) {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = el.offsetWidth, h = el.offsetHeight;
+    var gr = grid.getBoundingClientRect();
+    var left = Math.max(9, Math.min(vw - w - 9, r.left + r.width / 2 - w / 2));
+
+    var top, below = false;
+    if (gr.top - 10 - CARD_MAX_H >= 8) {          /* 上方连最高的卡都放得下 */
+      top = gr.top - 10 - h;                      /* 底边钉住，卡长高就往上长，不动位置 */
+    } else if (gr.bottom + 10 + h <= vh - 8) {    /* 放到下沿之下 */
+      top = gr.bottom + 10;                       /* 顶边钉住，往下长 */
+      below = true;
+    } else {                                      /* 视口太矮，两边都放不下：贴着下沿并夹进视口 */
+      top = Math.max(8, Math.min(vh - h - 8, gr.bottom + 10));
+      below = true;
+    }
+
+    el.style.left = left + 'px';
+    el.style.top = top + 'px';
+    el.classList.toggle('below', below);
+  }
+
+  function showPop(row) {
+    /* 窄屏没有悬停，也放不下一张 272px 的卡，不弹 */
+    if (window.innerWidth < 720) return;
+    var cell = activeCell;
+    if (!cell || !row.__e) return;
+
+    renderPop(row.__e, cell.__d);
+
+    var cr = card.getBoundingClientRect();
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+
+    var top = row.getBoundingClientRect().top - 14;
+    top = Math.max(8, Math.min(vh - h - 8, top));
+
+    var left = cr.left - w - 12;
+    if (left < 8) {
+      left = cr.right + 12;
+      if (left + w > vw - 8) left = Math.max(8, Math.min(vw - w - 8, cr.left));
+    }
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+    pop.classList.add('on');
+  }
+
+  function hidePop() {
+    pop.classList.remove('on');
+  }
+
+  function show(cell) {
+    cancelHide();
+    clearMaybe();
+    activeCell = cell;
+    mark(cell);
+    hidePop();
+    renderCard(cell);
+    card.classList.add('on');
+    placeBox(card, cell.getBoundingClientRect());
+    /* 明细是首次悬停才拉的，回来之后补一次渲染（还停在这枚点上才补） */
+    if (!DAYS) {
+      loadDays().then(function () {
+        if (activeCell !== cell) return;
+        renderCard(cell);
+        placeBox(card, cell.getBoundingClientRect());
+      });
+    }
+  }
+
+  function hide() {
+    cancelHide();
+    clearMaybe();
+    activeCell = null;
+    card.classList.remove('on');
+    hidePop();
+    mark(null);
+  }
+
+  /* ---------------- 何时收 / 何时换格：全按坐标裁决 ----------------
+     卡片贴在网格外，所以「移入卡片」和「在网格里换位置」靠「指针落在哪」就能分开：
+       在卡片（含朝网格那 12px 的缝）上 → 保持不动，也别判换格
+       在网格里 → 按 DWELL 判换格（路过不算）
+       两边都不是 → 200ms 后收
+     不用元素进出是因为卡片/网格的边界会随视口浮动，元素事件会漏。 */
+  var DWELL = 110;        /* 平时换格：停够这么久才算数 */
+  var DWELL_EXIT = 300;   /* 正朝卡片方向、且已经贴着那一侧边缘：多半是在往卡片走 */
+  var maybe = null, maybeTimer = 0, maybeDwell = 0;
+  var acted = null;
+
+  function cancelHide() { window.clearTimeout(hideTimer); }
+  function scheduleHide() { hideTimer = window.setTimeout(hide, 200); }
+
+  function clearMaybe() {
+    if (maybeTimer) { window.clearTimeout(maybeTimer); maybeTimer = 0; }
+    maybe = null;
+    maybeDwell = 0;
+  }
+
+  /* 朝卡片那一侧、纵向为主、且已经走到最靠边的两行——这是在往卡片挪，
+     不是想换格。这时候把等待拉长，免得半路把日期换掉（日期一换，卡也换了）。 */
+  function dwellFor(dx, dy) {
+    if (!activeCell) return 0;
+    var below = card.classList.contains('below');
+    if (below ? dy <= 0 : dy >= 0) return DWELL;
+    if (Math.abs(dy) <= Math.abs(dx)) return DWELL;
+    var L = layout || measure();
+    if (!L) return DWELL;
+    var row = (moveY - L.y0) / L.py;
+    var edge = below ? row > 4.5 : row < 1.5;
+    return edge ? DWELL_EXIT : DWELL;
+  }
+
+  function wantSwitch(cell, dwell) {
+    if (cell === activeCell) { clearMaybe(); return; }
+    if (!activeCell) { show(cell); return; }   /* 第一次进入立刻响应，不等 */
+    if (cell === maybe) {
+      /* 同一格又来了：只有等得更短（改成横向移动了）才重开计时 */
+      if (dwell < maybeDwell) {
+        window.clearTimeout(maybeTimer);
+        maybeDwell = dwell;
+        maybeTimer = window.setTimeout(function () {
+          maybe = null; maybeTimer = 0; maybeDwell = 0;
+          if (cell !== activeCell) show(cell);
+        }, dwell);
+      }
+      return;
+    }
+    clearMaybe();
+    maybe = cell;
+    maybeDwell = dwell;
+    maybeTimer = window.setTimeout(function () {
+      maybe = null;
+      maybeTimer = 0;
+      if (cell !== activeCell) show(cell);
+    }, DWELL);
+  }
+
+  function mark(cell) {
+    if (acted === cell) return;
+    if (acted) acted.classList.remove('act');
+    acted = cell;
+    if (cell) cell.classList.add('act');
+  }
+
+  var moveX = 0, moveY = 0, rafId = 0;
+
+  /* 指针在不在卡片上。卡片贴在网格外，中间只隔 10px，所以把卡片朝网格那一侧
+     多算 12px（正好跨过那道缝、压进格子 2px），从格子走向卡片不会掉进空档。 */
+  function overCard(x, y) {
+    if (!activeCell) return false;
+    var b = card.getBoundingClientRect();
+    var below = card.classList.contains('below');
+    var top = below ? b.top - 12 : b.top;
+    var bottom = below ? b.bottom : b.bottom + 12;
+    return x >= b.left - 2 && x <= b.right + 2 && y >= top && y <= bottom;
+  }
+
+  /* ---------------- 何时收：全按坐标裁决 ----------------
+     原先靠「元素进出」判断，卡片悬在网格左侧/上方时就有死角：指针从卡片直接
+     移出去，网格根本收不到 pointerleave（它早就离开了），卡片的 pointerleave
+     又拿着上一次在网格里的旧坐标误判"还在网格内"，于是一直不收。
+     改成在 document 上统一看指针落在哪：
+       在卡片上 → 保持不动（也别判换格）
+       在网格里 → 按 DWELL 判换格（朝卡片方向慢挪时用更长的等待）
+       两边都不是 → 200ms 后收 */
+  var accX = 0, accY = 0;
+
+  function onAnyMove(e) {
+    if (moveX || moveY) { accX += e.clientX - moveX; accY += e.clientY - moveY; }
+    moveX = e.clientX;
+    moveY = e.clientY;
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(function () {
+      rafId = 0;
+      var dx = accX, dy = accY;
+      accX = 0; accY = 0;
+      if (overCard(moveX, moveY)) { cancelHide(); clearMaybe(); return; }
+      var cell = cellAt(moveX, moveY);
+      if (!cell) { if (activeCell) scheduleHide(); return; }
+      cancelHide();
+      wantSwitch(cell, dwellFor(dx, dy));
+    });
+  }
+
+  document.addEventListener('pointermove', onAnyMove, { passive: true });
+
+  /* 指针直接移出窗口时不会有 pointermove，补一发（不带 relatedTarget = 离开文档）。
+     触屏抬手也会派发这一发，别理它——那一下是「点完了」，不是「移走了」。 */
+  document.documentElement.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'touch') return;
+    if (!e.relatedTarget) scheduleHide();
+  });
+
+  /* 补一手 pointerover：窗口重新获得指针时不一定伴随 move。
+     只负责"从无到有"，已经在显示时交给 DWELL 判，不然每次进格子都会立刻抢切。 */
+  grid.addEventListener('pointerover', function (e) {
+    var el = e.target;
+    if (activeCell) return;
+    if (el && el.classList && el.classList.contains('hm-d')) show(el);
+  });
+  /* 触屏点一下后留 2.6 秒再看，别一抬手就没了 */
+  grid.addEventListener('pointerup', function (e) {
+    if (e.pointerType !== 'touch') return;
+    cancelHide();
+    hideTimer = window.setTimeout(hide, 2600);
+  });
+
+  /* ---------------- 命中判定：按格距铺满，不留空隙 ----------------
+     圆点只有 8px，列间距 3~6px、行间距 6px，光靠 :hover 只能覆盖约三成面积——
+     鼠标快速扫过时十有八九正停在空隙里，于是什么都不弹。这里把整块网格按
+     列距/行距铺满，任意一点都归给离它最近的格子（GitHub 那种手感）。 */
+  var layout = null;      /* { x0, y0, px, py }：首格中心 + 列/行间距 */
+
+  function measure() {
+    if (cells.length < 8) return null;
+    var a = cells[0].getBoundingClientRect();     /* 第 0 列第 0 行 */
+    var b = cells[1].getBoundingClientRect();     /* 第 0 列第 1 行 */
+    var c = cells[7].getBoundingClientRect();     /* 第 1 列第 0 行 */
+    if (!a.width || !b.height) return null;
+    var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2;
+    var px = (c.left + c.width / 2) - x0;
+    var py = (b.top + b.height / 2) - y0;
+    layout = (px > 0 && py > 0) ? { x0: x0, y0: y0, px: px, py: py } : null;
+    return layout;
+  }
+
+  function cellAt(x, y) {
+    var L = layout || measure();
+    if (!L) return null;
+    var col = Math.round((x - L.x0) / L.px);
+    var row = Math.round((y - L.y0) / L.py);
+    if (col < 0 || col > 51 || row < 0 || row > 6) return null;
+    return cells[col * 7 + row] || null;
+  }
+
+  card.addEventListener('pointerover', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.hm-row') : null;
+    if (row && row.__e) showPop(row);
+  });
+  card.addEventListener('pointerout', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.hm-row') : null;
+    if (!row) return;
+    if (e.relatedTarget && row.contains(e.relatedTarget)) return;
+    hidePop();
+  });
+  /* 指针踩上卡片 = 想留在这一天，别再判换格；离开卡片只关二级浮窗，
+     收不收由 document 上的坐标裁决接手（那里有下一次 pointermove 会把计时撤掉）。 */
+  card.addEventListener('pointerenter', function () {
+    cancelHide();
+    clearMaybe();
+  });
+  card.addEventListener('pointerleave', function () {
+    hidePop();
+    scheduleHide();
+  });
+
+  /* 视口坐标缓存，滚过 / 尺寸变了就作废，下次移动重测 */
+  function drop() { layout = null; hide(); }
+  window.addEventListener('scroll', drop, true);
+  window.addEventListener('resize', drop);
+
+  /* ---------------- 时间线联动 ---------------- */
+  document.addEventListener('tl:kindchange', function (e) {
+    var k = e && e.detail && e.detail.kind;
+    if (!k) return;
+    /* 「发生」不参与热力图联动：切过去也保持当前视图 */
+    if (k === 'rss') return;
+    if (k !== current) paint(k);
+  });
+})();
+</script>
+{{- end -}}
