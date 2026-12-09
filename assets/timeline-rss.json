@@ -1,6 +1,102 @@
 [
  {
   "kind": "rss",
+  "ts": 1796787780,
+  "iso": "2026-12-09T03:43:00",
+  "label": "12.09 11:43",
+  "day": "2026/12/09 11:43",
+  "title": "计划换到 Emlog Pro",
+  "text": "昨天发了一篇文章说，我考虑把 Typecho 换成 Emlog Pro，然后因为一个问题又被删了。后来碎言在Obaby的博客上找到了我之前的RSS输出信息。不过我觉得也没必要复制过来，直接重写好...",
+  "meta": "风墨 · vind.ink",
+  "url": "https://vind.ink/Status/Plan-to-witch-to-EmlogPro.html",
+  "uid": "rss|https://vind.ink/Status/Plan-to-witch-to-EmlogPro.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796786520,
+  "iso": "2026-12-09T03:22:00",
+  "label": "12.09 11:22",
+  "day": "2026/12/09 11:22",
+  "title": "减肥真受罪",
+  "text": "最近一直在减肥。之前一直是徒步减肥法，每天出门走个几公里，顺便拍照打卡就蛮好。然而这种方式属于出工不出力的那种，走的虽然挺远的，但是减肥的效果并不好。主要还是吃的多，刚减掉的脂肪又吃回来了。已经...",
+  "meta": "Sheep5的博客 · sheep5.net",
+  "url": "https://sheep5.net/archives/26120911.html",
+  "uid": "rss|https://sheep5.net/archives/26120911.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796785696,
+  "iso": "2026-12-09T03:08:16",
+  "label": "12.09 11:08",
+  "day": "2026/12/09 11:08",
+  "title": "碎片2026年12月9日",
+  "text": "永恒之塔2，卡住了，前面任务都是自动...",
+  "meta": "ACEVS · acevs.com",
+  "url": "https://acevs.com/5420/",
+  "uid": "rss|https://acevs.com/5420"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796785586,
+  "iso": "2026-12-09T03:06:26",
+  "label": "12.09 11:06",
+  "day": "2026/12/09 11:06",
+  "title": "疯魔",
+  "text": "成熟的标志，或许就是对外来的事情看的越来越淡薄，对自己的事情看的越来越重。 上篇文章，有博主（水拍石）评论说可 […]",
+  "meta": "obaby · h4ck.org.cn",
+  "url": "https://zhongxiaojie.cn/post/2599/",
+  "uid": "rss|https://zhongxiaojie.cn/post/2599"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796784780,
+  "iso": "2026-12-09T02:53:00",
+  "label": "12.09 10:53",
+  "day": "2026/12/09 10:53",
+  "title": "汽车年审",
+  "text": "不知不觉 小马 满六年了，不到 7.7 万公里，前三年何叶读高中，高强度来回跑了近 6 万公里，后三年几乎没怎么跑过长途，几乎处于闲置状态。 由于明年的购置税不减免，准备年底换一辆电车，但是大家都知道，股市被深套，不仅没…",
+  "meta": "Mr.He · www.mrhe.net",
+  "url": "https://www.mrhe.net/post/3795.html",
+  "uid": "rss|https://www.mrhe.net/post/3795.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796780700,
+  "iso": "2026-12-09T01:45:00",
+  "label": "12.09 09:45",
+  "day": "2026/12/09 09:45",
+  "title": "《寒冰烈焰刀》第六章 铸刀谷里说前尘",
+  "text": "一路向南，风雪渐歇，草木愈发葱郁。沈砚与苏焰同行已有七日。起初两人各自戒备，歇宿时一人守上半夜，一人守下半夜，吃饭也隔着丈远，话不过三句便要呛起来。日子久了，反倒磨出几分默契——沈砚心思细，擅长...",
+  "meta": "风墨 · vind.ink",
+  "url": "https://vind.ink/AI-Novels/Frostflame06.html",
+  "uid": "rss|https://vind.ink/AI-Novels/Frostflame06.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796774400,
+  "iso": "2026-12-09T00:00:00",
+  "label": "12.09 08:00",
+  "day": "2026/12/09 08:00",
+  "title": "按时间写博客",
+  "text": "最近读到 Alex Hsu 的文章《以時間為單位的目標》，里面提到了一个安排时间的方式：时间优先，完成第二。",
+  "meta": "I'm Marcus · immarcus.com",
+  "url": "https://www.immarcus.com/blog/write-blog-within-time-slot",
+  "uid": "rss|https://www.immarcus.com/blog/write-blog-within-time-slot"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796772643,
+  "iso": "2026-12-08T23:30:43",
+  "label": "12.09 07:30",
+  "day": "2026/12/09 07:30",
+  "title": "地震仪",
+  "text": "算了，本来还想让你们猜猜我是什么，现在直接摊牌了，我是个地震仪。 别怕，别以为我带了个‘地震’就觉得我多么可怕。我想，得了这个名字是翻译的锅。 我的英文名叫seismometer。见过thermometer吧，也就是温度…",
+  "meta": "SEISAMUSE · www.seis-jun.xyz",
+  "url": "https://www.seis-jun.xyz/blog/2026-12-09-seismometer.html",
+  "uid": "rss|https://www.seis-jun.xyz/blog/2026-12-09-seismometer.html"
+ },
+ {
+  "kind": "rss",
   "ts": 1796751360,
   "iso": "2026-12-08T17:36:00",
   "label": "12.09 01:36",
@@ -10,6 +106,30 @@
   "meta": "Dayu · anotherdayu.com",
   "url": "https://anotherdayu.com/tab-bear-blog-theme/",
   "uid": "rss|https://anotherdayu.com/tab-bear-blog-theme"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796742569,
+  "iso": "2026-12-08T15:09:29",
+  "label": "12.08 23:09",
+  "day": "2026/12/08 23:09",
+  "title": "湖南的土葬，仪式还在，内涵正在消解",
+  "text": "这几年回湖南参加了七场葬礼，看得越多越觉得，土葬原本撑着的核心价值正在逐渐落空。仪式都还在，实质已经变了。",
+  "meta": "老T博客 · lawtee.com",
+  "url": "https://lawtee.com/article/hunan-earth-burial-empty-form/",
+  "uid": "rss|https://lawtee.com/article/hunan-earth-burial-empty-form"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796742000,
+  "iso": "2026-12-08T15:00:00",
+  "label": "12.08 23:00",
+  "day": "2026/12/08 23:00",
+  "title": "写在几次意外摘表睡觉之后",
+  "text": "最近有机会没有睡觉戴表，感觉异常的好",
+  "meta": "So!azy · blog.solazy.me",
+  "url": "https://blog.solazy.me/20261208/",
+  "uid": "rss|https://blog.solazy.me/20261208"
  },
  {
   "kind": "rss",
@@ -178,6 +298,18 @@
   "meta": "土木坛子 · tumutanzi.com",
   "url": "https://tumutanzi.com/archives/17665/",
   "uid": "rss|https://tumutanzi.com/archives/17665"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796655600,
+  "iso": "2026-12-07T15:00:00",
+  "label": "12.07 23:00",
+  "day": "2026/12/07 23:00",
+  "title": "祸不单行",
+  "text": "看标题你一定认为我要输出负面情绪了……",
+  "meta": "So!azy · blog.solazy.me",
+  "url": "https://blog.solazy.me/20261207/",
+  "uid": "rss|https://blog.solazy.me/20261207"
  },
  {
   "kind": "rss",
@@ -560,8 +692,8 @@
   "title": "重逛青秀山：看菊展，看三角梅",
   "text": "2026年11月22日周日，又可以休息了，星期六天气很好，黎同学问周末可以去青秀山逛逛（说看菊展其实看三角梅更加多），又到了新一年的第十一届菊展，官方开幕首日，也就是21日，游客量强势突破十万人次。 我们分别骑着电车前往…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/qxs-chrys-2026",
-  "uid": "rss|http://bluehe.cn/archives/qxs-chrys-2026"
+  "url": "https://bluehe.cn/archives/qxs-chrys-2026",
+  "uid": "rss|https://bluehe.cn/archives/qxs-chrys-2026"
  },
  {
   "kind": "rss",
@@ -572,8 +704,8 @@
   "title": "全文/摘要输出：想听听订阅者的意见",
   "text": "前几天上面评论区跟土木坛子聊了几句。 他说他把 RSS 放在主页上，一进来就能订阅；又说必须保证全文输出，别让人读到一半还得点进站里来。 我说不行。 其实两句话把我说住了，也把一件我这两个星期一直没想清楚的事翻了出来。",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/rss-opinion",
-  "uid": "rss|http://bluehe.cn/archives/rss-opinion"
+  "url": "https://bluehe.cn/archives/rss-opinion",
+  "uid": "rss|https://bluehe.cn/archives/rss-opinion"
  },
  {
   "kind": "rss",
@@ -786,7 +918,7 @@
   "label": "12.04 13:06",
   "day": "2026/12/04 13:06",
   "title": "想给自己写一本自传",
-  "text": "更新：现在已经写完了，不得不说，有语音输入法，写东西就是快。我大体地看了一下，写得还是很不错的。整个自传前半部分是我用手机打字写的，后边因为要写的内容太长了，就用口述转文字来完成。 上面只是文章的开头，完整内容请到原文阅…",
+  "text": "更新：现在已经写完了，不得不说，有语音输入法，写东西就是快。我大体地看了一下，写得还是很不错的。整个自传前半部分是我用手机打字写的，后边因为要写的内容太长了，就用口述转文字来完成。最近看博友Vi...",
   "meta": "Sheep5的博客 · sheep5.net",
   "url": "https://sheep5.net/archives/26120413.html",
   "uid": "rss|https://sheep5.net/archives/26120413.html"
@@ -906,7 +1038,7 @@
   "label": "12.03 15:52",
   "day": "2026/12/03 15:52",
   "title": "效率更高的写作方式：为什么我建议你使用语音输入写文章？",
-  "text": "我有时候会用腾讯新出的这个叫Chatterfly的语音输入法来写文章。我的脑子比较快，平时用电脑打字的话有时候会出现手跟不上脑子的情况。我也曾尝试过使用手机打字，这样更快一些。 上面只是文章的开头，完整内容请到原文阅读…",
+  "text": "我有时候会用腾讯新出的这个叫Chatterfly的语音输入法来写文章。我的脑子比较快，平时用电脑打字的话有时候会出现手跟不上脑子的情况。我也曾尝试过使用手机打字，这样更快一些。不过有时候灵感来了...",
   "meta": "Sheep5的博客 · sheep5.net",
   "url": "https://sheep5.net/archives/26120315-1.html",
   "uid": "rss|https://sheep5.net/archives/26120315-1.html"
@@ -918,7 +1050,7 @@
   "label": "12.03 15:44",
   "day": "2026/12/03 15:44",
   "title": "Google Adsense第三次被拒，我想明白了",
-  "text": "这篇文章早就应该写了，被拒邮件还一直躺在我的Gmail里。一拖再拖，今天决定动笔。 众所周知，我的博客网站已经申请过两次Google Adsense了。不过均被拒绝，理由都一样：内容质量差。 上面只是文章的开头，完整内容…",
+  "text": "这篇文章早就应该写了，被拒邮件还一直躺在我的Gmail里。一拖再拖，今天决定动笔。 众所周知，我的博客网站已经申请过两次Google Adsense了。不过均被拒绝，理由都一样：内容质量差。这似...",
   "meta": "Sheep5的博客 · sheep5.net",
   "url": "https://sheep5.net/archives/26120315.html",
   "uid": "rss|https://sheep5.net/archives/26120315.html"
@@ -930,7 +1062,7 @@
   "label": "12.03 10:29",
   "day": "2026/12/03 10:29",
   "title": "写博客应该保持哪些心态？",
-  "text": "今天开始使用Gemini这个AI工具。写博客这么久，有一些内心的疑惑和矛盾一直憋在心里。想了一下，还是选择问了Gemini。个人感觉还是有道理的。现在把答案分享一下。 上面只是文章的开头，完整内容请到原文阅读： http…",
+  "text": "今天开始使用Gemini这个AI工具。写博客这么久，有一些内心的疑惑和矛盾一直憋在心里。想了一下，还是选择问了Gemini。个人感觉还是有道理的。现在把答案分享一下。问题一：个人博客流量焦虑，但...",
   "meta": "Sheep5的博客 · sheep5.net",
   "url": "https://sheep5.net/archives/26120310.html",
   "uid": "rss|https://sheep5.net/archives/26120310.html"
@@ -1057,18 +1189,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1796206740,
-  "iso": "2026-12-02T10:19:00",
-  "label": "12.02 18:19",
-  "day": "2026/12/02 18:19",
-  "title": "博客主题更新-20261202",
-  "text": "对播客主题进行了一些调整，其实不是今天才开始的，前些天就已经在动了。导航栏：原本导航栏是没有二级菜单的，最近几天有进行调整，现在几个导航项都有二级菜单了：把IMRSS的“话题讨论”和我的Pexe...",
-  "meta": "风墨 · vind.ink",
-  "url": "https://vind.ink/Status/1152.html",
-  "uid": "rss|https://vind.ink/Status/1152.html"
- },
- {
-  "kind": "rss",
   "ts": 1796199060,
   "iso": "2026-12-02T08:11:00",
   "label": "12.02 16:11",
@@ -1098,7 +1218,7 @@
   "label": "12.02 11:57",
   "day": "2026/12/02 11:57",
   "title": "记录今日运动打卡",
-  "text": "中午好，家人们！我在青岛问候你们！😁😁😁今天吃饭早，不到中午12点就现在家里吃完午饭了。一想到要出门锻炼就有点激动，就提前出门了。这次换了个方向，不去三里河了。沿着香港路到温州路再到上海路那边转了转。 上面只是文章…",
+  "text": "中午好，家人们！我在青岛问候你们！😁😁😁今天吃饭早，不到中午12点就现在家里吃完午饭了。一想到要出门锻炼就有点激动，就提前出门了。这次换了个方向，不去三里河了。沿着香港路到温州路再到上海路那边转...",
   "meta": "Sheep5的博客 · sheep5.net",
   "url": "https://sheep5.net/archives/26120211.html",
   "uid": "rss|https://sheep5.net/archives/26120211.html"
@@ -1114,18 +1234,6 @@
   "meta": "Mr.He · www.mrhe.net",
   "url": "https://www.mrhe.net/post/3792.html",
   "uid": "rss|https://www.mrhe.net/post/3792.html"
- },
- {
-  "kind": "rss",
-  "ts": 1796179500,
-  "iso": "2026-12-02T02:45:00",
-  "label": "12.02 10:45",
-  "day": "2026/12/02 10:45",
-  "title": "提前写个 2026 总结，以及 2027 的一点打算",
-  "text": "才 12 月初，按理说年终总结还没到时候。可仔细想想，剩下这一个月也不会有什么天翻地覆的变动，日子该怎么过还是怎么过，现在写和月底写，内容大抵差不了多少。索性提前动笔，省得跨年那几天凑热闹，敷衍...",
-  "meta": "风墨 · vind.ink",
-  "url": "https://vind.ink/Blogervoice/2026-2027.html",
-  "uid": "rss|https://vind.ink/Blogervoice/2026-2027.html"
  },
  {
   "kind": "rss",
@@ -1266,7 +1374,7 @@
   "label": "12.01 14:17",
   "day": "2026/12/01 14:17",
   "title": "今天又是棒棒哒！",
-  "text": "多图预警⚠️用流量的朋友请谨慎阅读，小心流量如流水～怎么形容这次的心情，因为真的很美妙，很有成就感！😄😄😄熟悉我的朋友可能知道我最近一直在减肥。 上面只是文章的开头，完整内容请到原文阅读： https://shee…",
+  "text": "多图预警⚠️用流量的朋友请谨慎阅读，小心流量如流水～怎么形容这次的心情，因为真的很美妙，很有成就感！😄😄😄熟悉我的朋友可能知道我最近一直在减肥。其实减肥这件事可以追溯到几个月前，因为车祸的缘故我...",
   "meta": "Sheep5的博客 · sheep5.net",
   "url": "https://sheep5.net/archives/26120114.html",
   "uid": "rss|https://sheep5.net/archives/26120114.html"
@@ -1374,7 +1482,7 @@
   "label": "11.30 14:17",
   "day": "2026/11/30 14:17",
   "title": "很荣幸成为博客汇的管理员",
-  "text": "今天出门散步时收到了一条消息，是博客汇主理人“倦意”发来的。问我有没有兴趣当博客汇的管理员。我有点懵。甚至有点震惊，我只是一个普通的博主，像博客汇这样的聚合平台和我应该只是用户和平台的关系。 上面只是文章的开头，完整内容…",
+  "text": "今天出门散步时收到了一条消息，是博客汇主理人“倦意”发来的。问我有没有兴趣当博客汇的管理员。我有点懵。甚至有点震惊，我只是一个普通的博主，像博客汇这样的聚合平台和我应该只是用户和平台的关系。没想...",
   "meta": "Sheep5的博客 · sheep5.net",
   "url": "https://sheep5.net/archives/26113014.html",
   "uid": "rss|https://sheep5.net/archives/26113014.html"
@@ -1386,7 +1494,7 @@
   "label": "11.30 13:25",
   "day": "2026/11/30 13:25",
   "title": "今日的散步日志",
-  "text": "胶州今天的天气格外的好，前几天还是冷得不行。今天仿佛一下子回到了春天。🌞中午吃了一盘饺子，在家里有点坐不住了，就下楼散步去了。太阳晒在身上很舒服，对我来说也很补钙。还是老样子，向东出发。 上面只是文章的开头，完整内容请…",
+  "text": "胶州今天的天气格外的好，前几天还是冷得不行。今天仿佛一下子回到了春天。🌞中午吃了一盘饺子，在家里有点坐不住了，就下楼散步去了。太阳晒在身上很舒服，对我来说也很补钙。还是老样子，向东出发。先是发现...",
   "meta": "Sheep5的博客 · sheep5.net",
   "url": "https://sheep5.net/archives/26113013.html",
   "uid": "rss|https://sheep5.net/archives/26113013.html"
@@ -1410,7 +1518,7 @@
   "label": "11.30 10:41",
   "day": "2026/11/30 10:41",
   "title": "开了块新地方：KWC的声音花园",
-  "text": "老站还在，只是那边越来越像个「站」：要考虑风格统一，要考虑搜索，要考虑哪篇该放首页、哪段话会不会太长。想随手记一句的时候，这些都会变成阻力。 上面只是文章的开头，完整内容请到原文阅读： https://sheep5.ne…",
+  "text": "老站还在，只是那边越来越像个「站」：要考虑风格统一，要考虑搜索，要考虑哪篇该放首页、哪段话会不会太长。想随手记一句的时候，这些都会变成阻力。所以另开了一块地方，叫 KWC的声音花园，域名 kwc...",
   "meta": "Sheep5的博客 · sheep5.net",
   "url": "https://sheep5.net/archives/kwc-garden.html",
   "uid": "rss|https://sheep5.net/archives/kwc-garden.html"
@@ -1513,18 +1621,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795958321,
-  "iso": "2026-11-29T13:18:41",
-  "label": "11.29 21:18",
-  "day": "2026/11/29 21:18",
-  "title": "帮朋友咸鱼买烤箱",
-  "text": "朋友看我买了键盘感觉不错，我没和他说...",
-  "meta": "ACEVS · acevs.com",
-  "url": "https://acevs.com/5397/",
-  "uid": "rss|https://acevs.com/5397"
- },
- {
-  "kind": "rss",
   "ts": 1795957200,
   "iso": "2026-11-29T13:00:00",
   "label": "11.29 21:00",
@@ -1621,18 +1717,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795918200,
-  "iso": "2026-11-29T02:10:00",
-  "label": "11.29 10:10",
-  "day": "2026/11/29 10:10",
-  "title": "给博客增加了友链，友圈功能",
-  "text": "好久没有用WorkBuddy了，有点生疏了。😅但是积分还是每日签到的，从几乎没有到现在又领到了800多积分。又开始搞起来了。这次给博客增加的是友链和友圈功能。我展开说说这两个功能。 上面只是文章的开头，完整内容请到原文…",
-  "meta": "Sheep5的博客 · sheep5.net",
-  "url": "https://sheep5.net/archives/26112910.html",
-  "uid": "rss|https://sheep5.net/archives/26112910.html"
- },
- {
-  "kind": "rss",
   "ts": 1795916219,
   "iso": "2026-11-29T01:36:59",
   "label": "11.29 09:36",
@@ -1678,18 +1762,6 @@
   "meta": "竹炉山房 · synyan.cn/t",
   "url": "https://synyan.cn/t/64429",
   "uid": "rss|https://synyan.cn/t/64429"
- },
- {
-  "kind": "rss",
-  "ts": 1795878000,
-  "iso": "2026-11-28T15:00:00",
-  "label": "11.28 23:00",
-  "day": "2026/11/28 23:00",
-  "title": "周末流水账 1128",
-  "text": "今天来宁海住酒店",
-  "meta": "So!azy · blog.solazy.me",
-  "url": "https://blog.solazy.me/20261128/",
-  "uid": "rss|https://blog.solazy.me/20261128"
  },
  {
   "kind": "rss",
@@ -1873,18 +1945,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795748400,
-  "iso": "2026-11-27T03:00:00",
-  "label": "11.27 11:00",
-  "day": "2026/11/27 11:00",
-  "title": "生活中那些 backup 给我的安全感",
-  "text": "今天突然发现，我的生活中充满了自己安排好的 Plan B 和 backup，有时安全感满满的一天",
-  "meta": "So!azy · blog.solazy.me",
-  "url": "https://blog.solazy.me/20261127/",
-  "uid": "rss|https://blog.solazy.me/20261127"
- },
- {
-  "kind": "rss",
   "ts": 1795737600,
   "iso": "2026-11-27T00:00:00",
   "label": "11.27 08:00",
@@ -1894,18 +1954,6 @@
   "meta": "I'm Marcus · immarcus.com",
   "url": "https://www.immarcus.com/blog/two-kinds-of-joy",
   "uid": "rss|https://www.immarcus.com/blog/two-kinds-of-joy"
- },
- {
-  "kind": "rss",
-  "ts": 1795736703,
-  "iso": "2026-11-26T23:45:03",
-  "label": "11.27 07:45",
-  "day": "2026/11/27 07:45",
-  "title": "我楼上的邻居",
-  "text": "你好。我是一个作家。哦，不对。作家应该算是一个职业，有收入。目前我只有写，还没有收入。 因为我是“作家”，因此我整天都是在家里待着。当然，在家坐太久不太行，身体像酱饼，软软的。所以平时除了睡觉、写作和懵之外，我还要下楼走…",
-  "meta": "SEISAMUSE · www.seis-jun.xyz",
-  "url": "https://www.seis-jun.xyz/blog/2026-11-27-my-neighbour-upstairs.html",
-  "uid": "rss|https://www.seis-jun.xyz/blog/2026-11-27-my-neighbour-upstairs.html"
  },
  {
   "kind": "rss",
@@ -1952,8 +2000,8 @@
   "title": "两万次「假外链」：一次菠菜流量注入的排查记录",
   "text": "统计后台忽然冒出一堆棋牌、体育类域名，看着像外链，其实是机器在批量请求站内搜索地址，想把带关键词的页面喂给搜索引擎。这篇记录了怎么发现、怎么定性、怎么用一条 nginx 规则止住。",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/search-dangerous",
-  "uid": "rss|http://bluehe.cn/archives/search-dangerous"
+  "url": "https://bluehe.cn/archives/search-dangerous",
+  "uid": "rss|https://bluehe.cn/archives/search-dangerous"
  },
  {
   "kind": "rss",
@@ -2012,8 +2060,8 @@
   "title": "其实你的RSS订阅，可以放得显眼些",
   "text": "最近在各种聚合订阅里看到很多有趣的文章，一番游览下来，对感兴趣博主的写作风格、语言、主题样式都会点击看一会，最后想找个订阅的地方确实没找到。 虽然说常见的rss订阅地址都知道，比如feed、rss.xml、atom等，但…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/rss-show",
-  "uid": "rss|http://bluehe.cn/archives/rss-show"
+  "url": "https://bluehe.cn/archives/rss-show",
+  "uid": "rss|https://bluehe.cn/archives/rss-show"
  },
  {
   "kind": "rss",
@@ -2521,18 +2569,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795162658,
-  "iso": "2026-11-20T08:17:38",
-  "label": "11.20 16:17",
-  "day": "2026/11/20 16:17",
-  "title": "白夜",
-  "text": "人生有时候被赋予了太多的意义或者价值期许，容易患得患失，欲求不满。有时候到处看看，一篇花团锦簇的样子，那么的和 […]",
-  "meta": "obaby · h4ck.org.cn",
-  "url": "https://zhongxiaojie.cn/post/2453/",
-  "uid": "rss|https://zhongxiaojie.cn/post/2453"
- },
- {
-  "kind": "rss",
   "ts": 1795141868,
   "iso": "2026-11-20T02:31:08",
   "label": "11.20 10:31",
@@ -2638,18 +2674,6 @@
   "meta": "碎言 · www.suiyan.cc",
   "url": "https://www.suiyan.cc/blog/20261119200645",
   "uid": "rss|https://www.suiyan.cc/blog/20261119200645"
- },
- {
-  "kind": "rss",
-  "ts": 1795046400,
-  "iso": "2026-11-19T00:00:00",
-  "label": "11.19 08:00",
-  "day": "2026/11/19 08:00",
-  "title": "关于博客的碎碎念",
-  "text": "在我博客的第一篇宣言式文章里，我这么写道：",
-  "meta": "I'm Marcus · immarcus.com",
-  "url": "https://www.immarcus.com/blog/babbling-about-blog",
-  "uid": "rss|https://www.immarcus.com/blog/babbling-about-blog"
  },
  {
   "kind": "rss",
@@ -2857,18 +2881,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1794736800,
-  "iso": "2026-11-15T10:00:00",
-  "label": "11.15 18:00",
-  "day": "2026/11/15 18:00",
-  "title": "34567版的秋假，明显不如湖南56712版",
-  "text": "秋假有 34567 和 56712 两种排法，经过详细对比，我发现 56712 这种才是更优选择。",
-  "meta": "老T博客 · lawtee.com",
-  "url": "https://lawtee.com/article/autumn-holiday-schedule/",
-  "uid": "rss|https://lawtee.com/article/autumn-holiday-schedule"
- },
- {
-  "kind": "rss",
   "ts": 1794734580,
   "iso": "2026-11-15T09:23:00",
   "label": "11.15 17:23",
@@ -2876,8 +2888,8 @@
   "title": "新南机1952：文化商业合集",
   "text": "2026年10月31日，我前往新晋的热门地，原南宁机械厂，现在是老厂区微改造出来的工业风街区，部分区域还在装修和招商，在西乡塘区是拍人物打卡的好地方。 巨型的复古美术字，南宁红砖字墙，旁边写着南疆安寧。名称由来也有一段历…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/new-nanji",
-  "uid": "rss|http://bluehe.cn/archives/new-nanji"
+  "url": "https://bluehe.cn/archives/new-nanji",
+  "uid": "rss|https://bluehe.cn/archives/new-nanji"
  },
  {
   "kind": "rss",
@@ -2936,8 +2948,8 @@
   "title": "回邮美学（二）：“会说话的界面”",
   "text": "距离上一篇过去太快了，我又从2026年中收到的邮箱中，挑出几封风格有意思的回邮样式，排名不分先后，去年点击下面的卡片跳转阅览。 2026推荐 1、游钓四方 一张没填完的明信片，一排数字加了虚线框，很符合明信片，配上右下角…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/email-reply-2026",
-  "uid": "rss|http://bluehe.cn/archives/email-reply-2026"
+  "url": "https://bluehe.cn/archives/email-reply-2026",
+  "uid": "rss|https://bluehe.cn/archives/email-reply-2026"
  },
  {
   "kind": "rss",
@@ -2960,8 +2972,8 @@
   "title": "EditorImageSync for Typecho",
   "text": "前言 由于我写游记的时候需要一个个的查看的图片，而且长图文的时候，左边是一排图片链接，右边是一张张大图，滚着滚着就不知道写到哪一张了。这个Typecho Markdown编辑器图片一一对照给两边的图片按顺序编上号，点右边…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/editorimagesync-typecho",
-  "uid": "rss|http://bluehe.cn/archives/editorimagesync-typecho"
+  "url": "https://bluehe.cn/archives/editorimagesync-typecho",
+  "uid": "rss|https://bluehe.cn/archives/editorimagesync-typecho"
  },
  {
   "kind": "rss",
@@ -3740,8 +3752,8 @@
   "title": "厦门清水宫：高崎机场搬迁倒计时",
   "text": "2026年9月19日早，因为高崎机场搬迁倒计时，清水宫飞檐飞机同框那就是属于限定机位，所以我坐上公交车抵达殿前村口站，转步行抵达。 拍摄时间不建议选白天，光线逆光，画面观感一般，所以第二次我选择了下午抵达，这时天空背景就…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/xiamen-business-trip-end",
-  "uid": "rss|http://bluehe.cn/archives/xiamen-business-trip-end"
+  "url": "https://bluehe.cn/archives/xiamen-business-trip-end",
+  "uid": "rss|https://bluehe.cn/archives/xiamen-business-trip-end"
  },
  {
   "kind": "rss",
@@ -3764,8 +3776,8 @@
   "title": "教师节免票，厦门海上游",
   "text": "屿见·厦门海上游推出的教师专享活动，活动日期是9月10日–9月13日，凭本人教师资格证免费兑换豪华游轮船票，日间海上看金门、夜游鹭江夜游我都参加了。 这里位于和平码头的售票窗口，我询问后出示电子资格证，用身份证录入购票信…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/xiamen-business-trip-6",
-  "uid": "rss|http://bluehe.cn/archives/xiamen-business-trip-6"
+  "url": "https://bluehe.cn/archives/xiamen-business-trip-6",
+  "uid": "rss|https://bluehe.cn/archives/xiamen-business-trip-6"
  },
  {
   "kind": "rss",
@@ -3992,8 +4004,8 @@
   "title": "AI把我的想法，变成了看得见的东西",
   "text": "熟悉的网友都知道，Pigeon的作者不更新，升级到PHP 8.0之后影响更大，主题以及插件很多功能都用不了，去年我只能换了一个其他主题过渡，可以用但是不满意。到如今，没想到AI发展速度那么快，有想法没能力的我，这就是把想…",
   "meta": "云心怀鹤 · bluehe.cn",
-  "url": "http://bluehe.cn/archives/website-optimization",
-  "uid": "rss|http://bluehe.cn/archives/website-optimization"
+  "url": "https://bluehe.cn/archives/website-optimization",
+  "uid": "rss|https://bluehe.cn/archives/website-optimization"
  },
  {
   "kind": "rss",
@@ -4474,18 +4486,6 @@
   "meta": "Dayu · anotherdayu.com",
   "url": "https://anotherdayu.com/9891/",
   "uid": "rss|https://anotherdayu.com/9891"
- },
- {
-  "kind": "rss",
-  "ts": 1791117480,
-  "iso": "2026-10-04T12:38:00",
-  "label": "10.04 20:38",
-  "day": "2026/10/04 20:38",
-  "title": "Mac Mini M6",
-  "text": "前段时间趁着 M4 高价把它给出了，赚了近 2K,心里很高兴，但是高兴劲没过多久，处理相机照片时，家里的 PC 很不给力，降噪需要十几分钟，4K 160HZ 的显示器也没有用武之地，非常后悔。最近刷到百亿补贴的 M6 降…",
-  "meta": "Mr.He · www.mrhe.net",
-  "url": "https://www.mrhe.net/post/3716.html",
-  "uid": "rss|https://www.mrhe.net/post/3716.html"
  },
  {
   "kind": "rss",
