@@ -1,12 +1,276 @@
 [
  {
   "kind": "rss",
+  "ts": 1796907600,
+  "iso": "2026-12-10T13:00:00",
+  "label": "12.10 21:00",
+  "day": "2026/12/10 21:00",
+  "title": "我居然读过《平凡的世界》",
+  "text": "人在阅读时难免会有全部记住的执念，否则就无法证明自己读过。阅读算是吸收信息效率较低的一件事，文字被批量印在纸张上，你再用双眼逐行扫描映入大脑，过程如痴如醉，但是一合上书，那些文字顿时纷纷扬扬掉个干净，最后就留下模糊的印象…",
+  "meta": "梁三川 · liangmouyin.com",
+  "url": "https://liangmouyin.com/blog/forgot-reading-ordinary-world/",
+  "uid": "rss|https://liangmouyin.com/blog/forgot-reading-ordinary-world"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796906800,
+  "iso": "2026-12-10T12:46:40",
+  "label": "12.10 20:46",
+  "day": "2026/12/10 20:46",
+  "title": "推荐图片压缩转换工具（26.12.10更新）",
+  "text": "给诸位博主、需要整理图片的小伙伴们推荐一下博友 Obaby 开发的图片批量压缩转换软件： PicPress 轻压 ，纯免费，无广告，愿意赞助钟妹妹的自然也可以~ 2026.2.10 更新：发现最新已经1.0.8 版本，请…",
+  "meta": "风墨 · vind.ink",
+  "url": "https://vind.ink/IT-digital/Obabys-PicPress.html",
+  "uid": "rss|https://vind.ink/IT-digital/Obabys-PicPress.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796906556,
+  "iso": "2026-12-10T12:42:36",
+  "label": "12.10 20:42",
+  "day": "2026/12/10 20:42",
+  "title": "2026年11月运动月报",
+  "text": "这个月初事情比较多，忘了查看华为手表的 11 月运动月报，直到今晚才看。所以这篇也就发布晚了。",
+  "meta": "风墨 · vind.ink",
+  "url": "https://vind.ink/Blogervoice/202611sports.html",
+  "uid": "rss|https://vind.ink/Blogervoice/202611sports.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796905002,
+  "iso": "2026-12-10T12:16:42",
+  "label": "12.10 20:16",
+  "day": "2026/12/10 20:16",
+  "title": "每夫吐槽（123）",
+  "text": "老婆大人问我怎么看赵本山的“慌啥子嘛”。 我说，确实忘本。 她：何解？ 我：他一个辽北农民，唱啥子“啥子”啊？他唱也应该唱“慌鸡毛”啊！ 某日市场买菜，路过鱼摊，一位50多岁的大姐跟摊主爆发了激烈争吵。 摊主：“我怎么给…",
+  "meta": "破袜子 · pewae.com",
+  "url": "https://pewae.com/2026/12/random_kuso_123.html",
+  "uid": "rss|https://pewae.com/2026/12/random_kuso_123.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796902100,
+  "iso": "2026-12-10T11:28:20",
+  "label": "12.10 19:28",
+  "day": "2026/12/10 19:28",
+  "title": "Hello，Emlog Pro",
+  "text": "昨天写了 《计划换到 Emlog Pro》 ，原以为转换需要较长时间来整理和折腾，但是好在有AI，转换效率提升了可以说十倍都不止。 原以为 Emlog Pro 官方提供的RSS转换方式就可以，结果发现 Typecho 只…",
+  "meta": "风墨 · vind.ink",
+  "url": "https://vind.ink/Status/710.html",
+  "uid": "rss|https://vind.ink/Status/710.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796899455,
+  "iso": "2026-12-10T10:44:15",
+  "label": "12.10 18:44",
+  "day": "2026/12/10 18:44",
+  "title": "大AI时代，「博客」年度总结怎么写？",
+  "text": "从「博客」的第一性原理出发，盘点数据、优化提示词，用AI写出一篇有信息、有温度的年度总结。",
+  "meta": "碎言 · www.suiyan.cc",
+  "url": "https://www.suiyan.cc/blog/20261210184415",
+  "uid": "rss|https://www.suiyan.cc/blog/20261210184415"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796898000,
+  "iso": "2026-12-10T10:20:00",
+  "label": "12.10 18:20",
+  "day": "2026/12/10 18:20",
+  "title": "《写给远方的你》",
+  "text": "欢迎朋友你的到来。茫茫人海，相遇是缘。 我简单介绍一下这里。 这个网站，是源于一个 80 后对文学的半生执念。以文字的方式，洗涤我们疲惫的灵魂。Distill my life，即“提纯生命&rd...",
+  "meta": "魏文超's Blog · www.weiwenchao.com",
+  "url": "https://www.weiwenchao.com/3085.html",
+  "uid": "rss|https://www.weiwenchao.com/3085.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796877420,
+  "iso": "2026-12-10T04:37:00",
+  "label": "12.10 12:37",
+  "day": "2026/12/10 12:37",
+  "title": "我的2026年年终总结",
+  "text": "今天是2026年12月10日，也算是到年底了。第一次写年终总结有点激动，但还是告诉自己要放平心态。主要是今年发生的事情实在是太多了。要一件一件写估计要累死我，所以还是打算按照重要事件和时间顺序来...",
+  "meta": "Sheep5的博客 · sheep5.net",
+  "url": "https://sheep5.net/archives/26121012.html",
+  "uid": "rss|https://sheep5.net/archives/26121012.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796872710,
+  "iso": "2026-12-10T03:18:30",
+  "label": "12.10 11:18",
+  "day": "2026/12/10 11:18",
+  "title": "碎片2026-12-10",
+  "text": "天气冷了，我把羽绒服拿出来了，先晾晾...",
+  "meta": "ACEVS · acevs.com",
+  "url": "https://acevs.com/5422/",
+  "uid": "rss|https://acevs.com/5422"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796871540,
+  "iso": "2026-12-10T02:59:00",
+  "label": "12.10 10:59",
+  "day": "2026/12/10 10:59",
+  "title": "开通豆包个人智能体“小豆”有感",
+  "text": "昨天无意中翻手机，发现有一条通知，我没有细看就点进去了。看到是豆包的个人智能体小豆的开通引导。😄想了一下应该是之前加入的等待队列轮到我了，以前一直认为加入等待队列=遥遥无期要等到公开测试阶段了。...",
+  "meta": "Sheep5的博客 · sheep5.net",
+  "url": "https://sheep5.net/archives/26121010.html",
+  "uid": "rss|https://sheep5.net/archives/26121010.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796870505,
+  "iso": "2026-12-10T02:41:45",
+  "label": "12.10 10:41",
+  "day": "2026/12/10 10:41",
+  "title": "风吹幡动",
+  "text": "时有风吹幡动，一僧曰风动，一僧曰幡动，慧能进曰：仁者心动。",
+  "meta": "竹炉山房 · synyan.cn/t",
+  "url": "https://synyan.cn/t/64590",
+  "uid": "rss|https://synyan.cn/t/64590"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796867315,
+  "iso": "2026-12-10T01:48:35",
+  "label": "12.10 09:48",
+  "day": "2026/12/10 09:48",
+  "title": "《寒冰烈焰刀》第八章 双劲相磨刀意生",
+  "text": "一路西行半月，终于踏入冰火谷地界。 刚入山口，天地便像被劈成了两半。左侧是万载冰川，冰峰刺破云霄，崖壁上倒挂着数丈长的冰锥，寒气顺着山谷卷过来，吐气成霜，连岩石都冻得裂开细纹；右侧却是活火山群，赤红的熔岩顺着沟壑缓缓流淌…",
+  "meta": "风墨 · vind.ink",
+  "url": "https://vind.ink/AI-Novels/Frostflame08.html",
+  "uid": "rss|https://vind.ink/AI-Novels/Frostflame08.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796867235,
+  "iso": "2026-12-10T01:47:15",
+  "label": "12.10 09:47",
+  "day": "2026/12/10 09:47",
+  "title": "《寒冰烈焰刀》第七章 污名千里共亡命",
+  "text": "铸刀谷的火光燃了整整一夜。 次日清晨，火瀑早已被寒劲浇灭，谷内遍地狼藉，铸刀炉冷却成一团黑铁，墨老人的尸身静静伏在炉边，手中还紧握着那柄淬火铸锤。魏玄负手站在谷中央，墨色官袍纤尘不染，指尖摩挲着拇指的羊脂玉扳指，脸上看不…",
+  "meta": "风墨 · vind.ink",
+  "url": "https://vind.ink/AI-Novels/Frostflame07.html",
+  "uid": "rss|https://vind.ink/AI-Novels/Frostflame07.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796860800,
+  "iso": "2026-12-10T00:00:00",
+  "label": "12.10 08:00",
+  "day": "2026/12/10 08:00",
+  "title": "蚂蚁与木竿的面试题（一）",
+  "text": "今天来介绍一道号称经常会在理工类岗位面试中出现的小谜题：",
+  "meta": "I'm Marcus · immarcus.com",
+  "url": "https://www.immarcus.com/blog/ants-on-a-stick-interview-puzzle-1",
+  "uid": "rss|https://www.immarcus.com/blog/ants-on-a-stick-interview-puzzle-1"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796859643,
+  "iso": "2026-12-09T23:40:43",
+  "label": "12.10 07:40",
+  "day": "2026/12/10 07:40",
+  "title": "Pmal Teerts",
+  "text": "这次就要劳烦你猜猜我是谁了。 我很高，是的，还算比较高。当然也有比我高的，但一般比我高的都没我苗条。好了，关于我的外貌我就只讲那么多了，要不然你一下子猜到不就没意思了。 我晚上才上班，是的，上夜班。每天都能看到来来往往的…",
+  "meta": "SEISAMUSE · www.seis-jun.xyz",
+  "url": "https://www.seis-jun.xyz/blog/2026-12-10-Pmal-Teerts.html",
+  "uid": "rss|https://www.seis-jun.xyz/blog/2026-12-10-Pmal-Teerts.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796832000,
+  "iso": "2026-12-09T16:00:00",
+  "label": "12.10 00:00",
+  "day": "2026/12/10 00:00",
+  "title": "过去师生关系是道德关系，如今是法律关系",
+  "text": "注意到山东民办高校烟台科技学院教师跟学生起冲突、互相掌掴这个新闻事件，最令人争议的是，冲突发生之后学校把这位老师开除了，这下炸锅了。虽然说老师首先扇了学生这个行为不对，但是把老师开除而没有开除学生，这个处理方案网友们不买…",
+  "meta": "土木坛子 · tumutanzi.com",
+  "url": "https://tumutanzi.com/archives/17667/",
+  "uid": "rss|https://tumutanzi.com/archives/17667"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796828400,
+  "iso": "2026-12-09T15:00:00",
+  "label": "12.09 23:00",
+  "day": "2026/12/09 23:00",
+  "title": "博客 About Me 页更新",
+  "text": "今天难得更新了一下博客的固定页面",
+  "meta": "So!azy · blog.solazy.me",
+  "url": "https://blog.solazy.me/20261209/",
+  "uid": "rss|https://blog.solazy.me/20261209"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796821200,
+  "iso": "2026-12-09T13:00:00",
+  "label": "12.09 21:00",
+  "day": "2026/12/09 21:00",
+  "title": "你读到的，只是我最大的一块拼图",
+  "text": "最近在按兴致回答 Gemini 基于我过往博客列的一份问题清单，今天是第三个： “梁三川”这个公开人格，和现实生活里真实的你，中间隔着多大一条缝？ 写了这么久公开文字，你觉得读者眼里的你，漏掉了你身上哪一块最真实的东西？…",
+  "meta": "梁三川 · liangmouyin.com",
+  "url": "https://liangmouyin.com/blog/gap-between-persona-and-self/",
+  "uid": "rss|https://liangmouyin.com/blog/gap-between-persona-and-self"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796819864,
+  "iso": "2026-12-09T12:37:44",
+  "label": "12.09 20:37",
+  "day": "2026/12/09 20:37",
+  "title": "使用iPad+Procreate绘制微信表情包详细教程",
+  "text": "使用iPad+Procreate绘制微信表情包详细教程",
+  "meta": "碎言 · www.suiyan.cc",
+  "url": "https://www.suiyan.cc/blog/20261209203744",
+  "uid": "rss|https://www.suiyan.cc/blog/20261209203744"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796813003,
+  "iso": "2026-12-09T10:43:23",
+  "label": "12.09 18:43",
+  "day": "2026/12/09 18:43",
+  "title": "博客阅读随感 20261209",
+  "text": "博客阅读随感 20261209",
+  "meta": "碎言 · www.suiyan.cc",
+  "url": "https://www.suiyan.cc/blog/20261209184323",
+  "uid": "rss|https://www.suiyan.cc/blog/20261209184323"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796812059,
+  "iso": "2026-12-09T10:27:39",
+  "label": "12.09 18:27",
+  "day": "2026/12/09 18:27",
+  "title": "请用力蹬",
+  "text": "前两天在一位博友的评论区吐槽，天天在 WorkBuddy 白嫖领积分，实际上就是在做空 AI 产业链。我等韭菜 7 月份以来亏得不要不要的，在座的各位都有一定责任。 这两天又琢磨了一下，好像不对，我应该感谢在座的各位白嫖…",
+  "meta": "落落vici · hux.ink",
+  "url": "https://hux.ink/posts/lao-deng/",
+  "uid": "rss|https://hux.ink/posts/lao-deng"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796810100,
+  "iso": "2026-12-09T09:55:00",
+  "label": "12.09 17:55",
+  "day": "2026/12/09 17:55",
+  "title": "PicPress·轻压 本地图片压缩工具推荐",
+  "text": "好多年前，被人安利了一个在线的图片压缩网站（https://tinypng.com/）支持图片在线压缩，我偶尔会用一下，但不得不说，那个年代它真的很好用，重点是打开速度还不错，免费，无广告。上传...",
+  "meta": "挨踢路 · itlu.net",
+  "url": "https://itlu.net/articles/2869.html",
+  "uid": "rss|https://itlu.net/articles/2869.html"
+ },
+ {
+  "kind": "rss",
   "ts": 1796787780,
   "iso": "2026-12-09T03:43:00",
   "label": "12.09 11:43",
   "day": "2026/12/09 11:43",
   "title": "计划换到 Emlog Pro",
-  "text": "昨天发了一篇文章说，我考虑把 Typecho 换成 Emlog Pro，然后因为一个问题又被删了。后来碎言在Obaby的博客上找到了我之前的RSS输出信息。不过我觉得也没必要复制过来，直接重写好...",
+  "text": "昨天发了一篇文章说，我考虑把 Typecho 换成 Emlog Pro，然后因为一个问题又被删了。后来碎言在Obaby的博客上找到了我之前的RSS输出信息。不过我觉得也没必要复制过来，直接重写好了。 想换程序的念头，其实…",
   "meta": "风墨 · vind.ink",
   "url": "https://vind.ink/Status/Plan-to-witch-to-EmlogPro.html",
   "uid": "rss|https://vind.ink/Status/Plan-to-witch-to-EmlogPro.html"
@@ -66,10 +330,22 @@
   "label": "12.09 09:45",
   "day": "2026/12/09 09:45",
   "title": "《寒冰烈焰刀》第六章 铸刀谷里说前尘",
-  "text": "一路向南，风雪渐歇，草木愈发葱郁。沈砚与苏焰同行已有七日。起初两人各自戒备，歇宿时一人守上半夜，一人守下半夜，吃饭也隔着丈远，话不过三句便要呛起来。日子久了，反倒磨出几分默契——沈砚心思细，擅长...",
+  "text": "一路向南，风雪渐歇，草木愈发葱郁。 沈砚与苏焰同行已有七日。起初两人各自戒备，歇宿时一人守上半夜，一人守下半夜，吃饭也隔着丈远，话不过三句便要呛起来。日子久了，反倒磨出几分默契——沈砚心思细，擅长辨路寻踪、布置警戒；苏焰…",
   "meta": "风墨 · vind.ink",
   "url": "https://vind.ink/AI-Novels/Frostflame06.html",
   "uid": "rss|https://vind.ink/AI-Novels/Frostflame06.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796774400,
+  "iso": "2026-12-09T00:00:00",
+  "label": "12.09 08:00",
+  "day": "2026/12/09 08:00",
+  "title": "终极名单第二季",
+  "text": "2026-11-28 The Terminal List Season 2 以下内容涉及剧透 时隔四年没想到这个系列还能出第二季。第一季结束以后，故事中的名单也就完成了，想必第二季一定是新的名单吧？结…",
+  "meta": "陈仓颉 · jefftay.com",
+  "url": "https://jefftay.com/movies/the-terminal-list-season-2",
+  "uid": "rss|https://jefftay.com/movies/the-terminal-list-season-2"
  },
  {
   "kind": "rss",
@@ -106,6 +382,18 @@
   "meta": "Dayu · anotherdayu.com",
   "url": "https://anotherdayu.com/tab-bear-blog-theme/",
   "uid": "rss|https://anotherdayu.com/tab-bear-blog-theme"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796745600,
+  "iso": "2026-12-08T16:00:00",
+  "label": "12.09 00:00",
+  "day": "2026/12/09 00:00",
+  "title": "Cloudflare Pages的免费构建次数够用",
+  "text": "自从上个月初网站 迁移到Hugo架构 以来，就要用到Git命令将网站更新发布到Github上，然后再自动同步到Cloudflare Pages上面触发Hugo建构命令生成静态网站。每发布一次就消耗一次——这和原来的Wor…",
+  "meta": "土木坛子 · tumutanzi.com",
+  "url": "https://tumutanzi.com/archives/17666/",
+  "uid": "rss|https://tumutanzi.com/archives/17666"
  },
  {
   "kind": "rss",
@@ -169,27 +457,15 @@
  },
  {
   "kind": "rss",
-  "ts": 1796726890,
-  "iso": "2026-12-08T10:48:10",
-  "label": "12.08 18:48",
-  "day": "2026/12/08 18:48",
-  "title": "是我不尊重，还是你不会尊重别人？",
-  "text": "本着看热闹不嫌事大的原则，有请各位吃瓜群众围观一下，开心一笑时间到了，看看我今天怎么被人骂的。",
-  "meta": "碎言 · www.suiyan.cc",
-  "url": "https://www.suiyan.cc/blog/20261208184810",
-  "uid": "rss|https://www.suiyan.cc/blog/20261208184810"
- },
- {
-  "kind": "rss",
   "ts": 1796709120,
   "iso": "2026-12-08T05:52:00",
   "label": "12.08 13:52",
   "day": "2026/12/08 13:52",
   "title": "出错了的文章",
-  "text": "抛开之前就保存好的《寒冰烈焰刀》，我今天写了2篇文章，一篇是博客程序要不要换到 Emlog Pro，一篇是笔记本电脑坏了。笔记本电脑坏了这篇文章和要不要换博客程序，我是同时开的页面，差不多也是同...",
+  "text": "抛开之前就保存好的《寒冰烈焰刀》，我今天写了2篇文章，一篇是博客程序要不要换到 Emlog Pro，一篇是笔记本电脑坏了。 笔记本电脑坏了这篇文章和要不要换博客程序，我是同时开的页面，差不多也是同时写的。但是我其实先写完…",
   "meta": "风墨 · vind.ink",
-  "url": "https://vind.ink/Status/1183.html",
-  "uid": "rss|https://vind.ink/Status/1183.html"
+  "url": "https://vind.ink/Status/700.html",
+  "uid": "rss|https://vind.ink/Status/700.html"
  },
  {
   "kind": "rss",
@@ -234,7 +510,7 @@
   "label": "12.08 10:01",
   "day": "2026/12/08 10:01",
   "title": "《寒冰烈焰刀》第五章 歧路相逢心渐疑",
-  "text": "离开寒冰门的第三日，苏焰还在往北疆与南疆的交界赶路。腿上的伤已好了大半，经脉里残留的寒劲却时不时窜出来，引得内息一阵紊乱。她靠在枯树下调息，指尖无意识摩挲着右手的火焰银指环——那是父亲生前给她的...",
+  "text": "离开寒冰门的第三日，苏焰还在往北疆与南疆的交界赶路。 腿上的伤已好了大半，经脉里残留的寒劲却时不时窜出来，引得内息一阵紊乱。她靠在枯树下调息，指尖无意识摩挲着右手的火焰银指环——那是父亲生前给她的及笄礼物，指环内侧刻着极…",
   "meta": "风墨 · vind.ink",
   "url": "https://vind.ink/AI-Novels/Frostflame05.html",
   "uid": "rss|https://vind.ink/AI-Novels/Frostflame05.html"
@@ -294,7 +570,7 @@
   "label": "12.08 00:00",
   "day": "2026/12/08 00:00",
   "title": "信息噪音",
-  "text": "有一次，一个老哥听说我有个A股账号，于是他说：“我给你推荐2支股票。”我连忙摆摆手：“不用不用。”我很反感别人给我推荐具体的投资标的。为什么呢？在我看来这就是噪音，我自己没有分析，对它没有理解，不在我的能力边界之内，这就…",
+  "text": "有一次，一个老哥听说我有个A股账号，于是他说： “我给你推荐2支股票。” 我连忙摆摆手： “不用不用。” 我很反感别人给我推荐具体的投资标的。为什么呢？在我看来这就是噪音，我自己没有分析，对它没有理解，不在我的 能力边界…",
   "meta": "土木坛子 · tumutanzi.com",
   "url": "https://tumutanzi.com/archives/17665/",
   "uid": "rss|https://tumutanzi.com/archives/17665"
@@ -349,18 +625,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1796631300,
-  "iso": "2026-12-07T08:15:00",
-  "label": "12.07 16:15",
-  "day": "2026/12/07 16:15",
-  "title": "推荐图片压缩转换工具（26.12.07更新）",
-  "text": "给诸位博主、需要整理图片的小伙伴们推荐一下博友 Obaby 开发的图片批量压缩转换软件：PicPress 轻压，纯免费，无广告，愿意赞助钟妹妹的自然也可以~2026.12.07 更新：Obaby...",
-  "meta": "风墨 · vind.ink",
-  "url": "https://vind.ink/IT-digital/Obabys-PicPress.html",
-  "uid": "rss|https://vind.ink/IT-digital/Obabys-PicPress.html"
- },
- {
-  "kind": "rss",
   "ts": 1796625810,
   "iso": "2026-12-07T06:43:30",
   "label": "12.07 14:43",
@@ -385,12 +649,24 @@
  },
  {
   "kind": "rss",
+  "ts": 1796609220,
+  "iso": "2026-12-07T02:07:00",
+  "label": "12.07 10:07",
+  "day": "2026/12/07 10:07",
+  "title": "296、大雪",
+  "text": "null 露重成雪，风紧成寒，天地在素白与沉静之间，缓缓写下冬日最深的一笔。 太阳行至黄经255°，大雪——仲冬之始，亦是万物深藏的正篇。 鹖鴠不鸣，虎始交，荔挺出。寒号鸟收起最后的啼声，长夜自此无声；古人以为阴极而阳生…",
+  "meta": "1900'blog · 1900.live",
+  "url": "https://1900.live/296-da-xue/",
+  "uid": "rss|https://1900.live/296-da-xue"
+ },
+ {
+  "kind": "rss",
   "ts": 1796604060,
   "iso": "2026-12-07T00:41:00",
   "label": "12.07 08:41",
   "day": "2026/12/07 08:41",
   "title": "《寒冰烈焰刀》第四章 火脉破封知身世",
-  "text": "待客堂内，冰砖砌成的墙面泛着冷光。魏玄端坐在檀木椅上，指尖摩挲着拇指的羊脂玉扳指，茶盏在他手边冒着袅袅白气，神色温和得像个专程来叙旧的老友。“玄清掌门，”他抿了一口热茶，语气慢条斯理，“烈焰谷少...",
+  "text": "待客堂内，冰砖砌成的墙面泛着冷光。魏玄端坐在檀木椅上，指尖摩挲着拇指的羊脂玉扳指，茶盏在他手边冒着袅袅白气，神色温和得像个专程来叙旧的老友。 “玄清掌门，”他抿了一口热茶，语气慢条斯理，“烈焰谷少主率众闯山、刀兵相向，此…",
   "meta": "风墨 · vind.ink",
   "url": "https://vind.ink/AI-Novels/Frostflame04.html",
   "uid": "rss|https://vind.ink/AI-Novels/Frostflame04.html"
@@ -538,18 +814,6 @@
   "meta": "SEISAMUSE · www.seis-jun.xyz",
   "url": "https://www.seis-jun.xyz/blog/2026-12-06-better-call-saul-s03e04.html",
   "uid": "rss|https://www.seis-jun.xyz/blog/2026-12-06-better-call-saul-s03e04.html"
- },
- {
-  "kind": "rss",
-  "ts": 1796527260,
-  "iso": "2026-12-06T03:21:00",
-  "label": "12.06 11:21",
-  "day": "2026/12/06 11:21",
-  "title": "《寒冰烈焰刀》第三章 古洞神兵现真容",
-  "text": "下坠的失重感攫住胸腔，寒风灌得人喘不过气。沈砚只觉周身天旋地转，后背重重砸在一片松软的积雪上，紧接着“咔嚓”几声脆响，身下的藤蔓被压断数根，卸去了大半冲力。他眼前一黑，险些昏死过去，浑身骨头像散...",
-  "meta": "风墨 · vind.ink",
-  "url": "https://vind.ink/AI-Novels/Frostflame03.html",
-  "uid": "rss|https://vind.ink/AI-Novels/Frostflame03.html"
  },
  {
   "kind": "rss",
@@ -757,18 +1021,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1796435400,
-  "iso": "2026-12-05T01:50:00",
-  "label": "12.05 09:50",
-  "day": "2026/12/05 09:50",
-  "title": "《寒冰烈焰刀》第二章 烈焰踏雪闯山门",
-  "text": "翌日天刚蒙蒙亮，沈砚坐在油灯旁，指尖仍按着那半块玄黑刀鞘。一夜未眠，他眼底带着浅淡的青黑，经脉里残留的灼热感早已褪去，只余下心头翻涌的疑云。他试过用寒劲反复试探，也回想昨夜那股窜入体内的火气，可...",
-  "meta": "风墨 · vind.ink",
-  "url": "https://vind.ink/AI-Novels/Frostflame02.html",
-  "uid": "rss|https://vind.ink/AI-Novels/Frostflame02.html"
- },
- {
-  "kind": "rss",
   "ts": 1796428800,
   "iso": "2026-12-05T00:00:00",
   "label": "12.05 08:00",
@@ -937,18 +1189,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1796347920,
-  "iso": "2026-12-04T01:32:00",
-  "label": "12.04 09:32",
-  "day": "2026/12/04 09:32",
-  "title": "《寒冰烈焰刀》第一章 寒潭试炼藏异兆",
-  "text": "北风卷着碎雪，刮过寒冰门连绵的冰檐，发出细碎的呜咽声。时值隆冬，北地千里冰封，演武场上覆着半尺厚的坚冰，映着天光寒冽刺骨。一年一度的弟子试炼，正到了最紧的关头。三丈高的冰壁光可鉴人，是试炼的第一...",
-  "meta": "风墨 · vind.ink",
-  "url": "https://vind.ink/AI-Novels/Frostflame01.html",
-  "uid": "rss|https://vind.ink/AI-Novels/Frostflame01.html"
- },
- {
-  "kind": "rss",
   "ts": 1796342400,
   "iso": "2026-12-04T00:00:00",
   "label": "12.04 08:00",
@@ -1006,18 +1246,6 @@
   "meta": "梁三川 · liangmouyin.com",
   "url": "https://liangmouyin.com/blog/act-before-seeing-the-benefits/",
   "uid": "rss|https://liangmouyin.com/blog/act-before-seeing-the-benefits"
- },
- {
-  "kind": "rss",
-  "ts": 1796293800,
-  "iso": "2026-12-03T10:30:00",
-  "label": "12.03 18:30",
-  "day": "2026/12/03 18:30",
-  "title": "写小说",
-  "text": "我前两天有想用 AI 重新做一个《奇迹Mu》，但是发现所需积分和耗时都将是巨大的，最终放弃了。昨晚参加教会小组聚会，当中聊到我们中学时候都自己写过武侠、游戏类小说。这勾起了我的另一个回忆：当年奇...",
-  "meta": "风墨 · vind.ink",
-  "url": "https://vind.ink/AI-Novels/1154.html",
-  "uid": "rss|https://vind.ink/AI-Novels/1154.html"
  },
  {
   "kind": "rss",
@@ -1256,8 +1484,8 @@
   "title": "白天不懂夜的黑色星期五",
   "text": "北京时间12月1日下午4点过后，漫长的12天黑五网一大促终于结束。不过对于运营而言，还要度过近两个小时的汇报工作，才算得上正式解脱。下班后瞬间卸下心中大石，回家好好歇息，终于点开许久未玩的《影之刃零》。精神和肉体同步放松…",
   "meta": "陈仓颉 · jefftay.com",
-  "url": "https://jefftay.com/inescapable-system",
-  "uid": "rss|https://jefftay.com/inescapable-system"
+  "url": "https://jefftay.com/blog-posts/inescapable-system",
+  "uid": "rss|https://jefftay.com/blog-posts/inescapable-system"
  },
  {
   "kind": "rss",
@@ -1489,18 +1717,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1796016300,
-  "iso": "2026-11-30T05:25:00",
-  "label": "11.30 13:25",
-  "day": "2026/11/30 13:25",
-  "title": "今日的散步日志",
-  "text": "胶州今天的天气格外的好，前几天还是冷得不行。今天仿佛一下子回到了春天。🌞中午吃了一盘饺子，在家里有点坐不住了，就下楼散步去了。太阳晒在身上很舒服，对我来说也很补钙。还是老样子，向东出发。先是发现...",
-  "meta": "Sheep5的博客 · sheep5.net",
-  "url": "https://sheep5.net/archives/26113013.html",
-  "uid": "rss|https://sheep5.net/archives/26113013.html"
- },
- {
-  "kind": "rss",
   "ts": 1796010086,
   "iso": "2026-11-30T03:41:26",
   "label": "11.30 11:41",
@@ -1510,30 +1726,6 @@
   "meta": "竹炉山房 · synyan.cn/t",
   "url": "https://synyan.cn/t/64439",
   "uid": "rss|https://synyan.cn/t/64439"
- },
- {
-  "kind": "rss",
-  "ts": 1796006514,
-  "iso": "2026-11-30T02:41:54",
-  "label": "11.30 10:41",
-  "day": "2026/11/30 10:41",
-  "title": "开了块新地方：KWC的声音花园",
-  "text": "老站还在，只是那边越来越像个「站」：要考虑风格统一，要考虑搜索，要考虑哪篇该放首页、哪段话会不会太长。想随手记一句的时候，这些都会变成阻力。所以另开了一块地方，叫 KWC的声音花园，域名 kwc...",
-  "meta": "Sheep5的博客 · sheep5.net",
-  "url": "https://sheep5.net/archives/kwc-garden.html",
-  "uid": "rss|https://sheep5.net/archives/kwc-garden.html"
- },
- {
-  "kind": "rss",
-  "ts": 1796006279,
-  "iso": "2026-11-30T02:37:59",
-  "label": "11.30 10:37",
-  "day": "2026/11/30 10:37",
-  "title": "碎片2026年11月30日",
-  "text": "有时候偶尔做个公交车，容易头晕，急刹...",
-  "meta": "ACEVS · acevs.com",
-  "url": "https://acevs.com/5399/",
-  "uid": "rss|https://acevs.com/5399"
  },
  {
   "kind": "rss",
@@ -1606,18 +1798,6 @@
   "meta": "查令十字街84号 · www.javis.me",
   "url": "https://www.javis.me/italy03/",
   "uid": "rss|https://www.javis.me/italy03"
- },
- {
-  "kind": "rss",
-  "ts": 1795964400,
-  "iso": "2026-11-29T15:00:00",
-  "label": "11.29 23:00",
-  "day": "2026/11/29 23:00",
-  "title": "周末流水账 1129",
-  "text": "又是虚度的一个周日",
-  "meta": "So!azy · blog.solazy.me",
-  "url": "https://blog.solazy.me/20261129/",
-  "uid": "rss|https://blog.solazy.me/20261129"
  },
  {
   "kind": "rss",
@@ -1870,18 +2050,6 @@
   "meta": "竹炉山房 · synyan.cn/t",
   "url": "https://synyan.cn/t/64421",
   "uid": "rss|https://synyan.cn/t/64421"
- },
- {
-  "kind": "rss",
-  "ts": 1795785178,
-  "iso": "2026-11-27T13:12:58",
-  "label": "11.27 21:12",
-  "day": "2026/11/27 21:12",
-  "title": "风骚律师s02e08",
-  "text": "我得给 Mike 大爷的儿媳妇道歉。上一集还觉得她露出狐狸马脚了，以为 Mike 大爷就是来监视儿媳妇不轨的。我格局小了啊。原来是 Mike 大爷专心找钱，帮儿媳妇买大 house 呢。 但是，这找的哪门子的钱啊？来监视…",
-  "meta": "SEISAMUSE · www.seis-jun.xyz",
-  "url": "https://www.seis-jun.xyz/blog/2026-11-27-better-call-saul-s02e08.html",
-  "uid": "rss|https://www.seis-jun.xyz/blog/2026-11-27-better-call-saul-s02e08.html"
  },
  {
   "kind": "rss",
@@ -2401,8 +2569,8 @@
  },
  {
   "kind": "rss",
-  "ts": 1795390682,
-  "iso": "2026-11-22T23:38:02",
+  "ts": 1795390680,
+  "iso": "2026-11-22T23:38:00",
   "label": "11.23 07:38",
   "day": "2026/11/23 07:38",
   "title": "松声｜廿六年·十一月·祥龙谷",
@@ -2449,18 +2617,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795324920,
-  "iso": "2026-11-22T05:22:00",
-  "label": "11.22 13:22",
-  "day": "2026/11/22 13:22",
-  "title": "《AI 的温度》",
-  "text": "今天是周日。整个科研中心从周五晚上开始，没有物业的领导出没，保安队长刘队也不见了踪影，估计是离开这基地，去北京城区找朋友散心了。清静且没了领导的科研基地让我格外自在，6:38起床后，我手脚麻利地煮了1...",
-  "meta": "魏文超's Blog · www.weiwenchao.com",
-  "url": "https://www.weiwenchao.com/3021.html",
-  "uid": "rss|https://www.weiwenchao.com/3021.html"
- },
- {
-  "kind": "rss",
   "ts": 1795313940,
   "iso": "2026-11-22T02:19:00",
   "label": "11.22 10:19",
@@ -2482,18 +2638,6 @@
   "meta": "I'm Marcus · immarcus.com",
   "url": "https://www.immarcus.com/blog/weekly-20261122",
   "uid": "rss|https://www.immarcus.com/blog/weekly-20261122"
- },
- {
-  "kind": "rss",
-  "ts": 1795271797,
-  "iso": "2026-11-21T14:36:37",
-  "label": "11.21 22:36",
-  "day": "2026/11/21 22:36",
-  "title": "HUAWEI MatePad Air 12-inch PaperMatte Edition",
-  "text": "今日在市中心崇安寺华为准直营店购入华为MatePad Air 12吋柔光屏版8Gb+256Gb晴空蓝（HUAW...",
-  "meta": "竹炉山房 · synyan.cn/t",
-  "url": "https://synyan.cn/t/64373",
-  "uid": "rss|https://synyan.cn/t/64373"
  },
  {
   "kind": "rss",
@@ -2557,18 +2701,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795179600,
-  "iso": "2026-11-20T13:00:00",
-  "label": "11.20 21:00",
-  "day": "2026/11/20 21:00",
-  "title": "我又睡回床上了",
-  "text": "天气一旦转冷，我又从地板回到床上。 契机并非只有天气，另一原因是我这几天腰疼，挺直身子时好像抽了一样，但触发条件又比较模糊，时好时坏。我觉得不能再睡地板，加之气温下降，该怂还是得怂，于是和人工智能商讨对策。 令我没想到的…",
-  "meta": "梁三川 · liangmouyin.com",
-  "url": "https://liangmouyin.com/blog/back-to-the-bed/",
-  "uid": "rss|https://liangmouyin.com/blog/back-to-the-bed"
- },
- {
-  "kind": "rss",
   "ts": 1795141868,
   "iso": "2026-11-20T02:31:08",
   "label": "11.20 10:31",
@@ -2590,18 +2722,6 @@
   "meta": "挨踢路 · itlu.net",
   "url": "https://itlu.net/articles/2865.html",
   "uid": "rss|https://itlu.net/articles/2865.html"
- },
- {
-  "kind": "rss",
-  "ts": 1795132800,
-  "iso": "2026-11-20T00:00:00",
-  "label": "11.20 08:00",
-  "day": "2026/11/20 08:00",
-  "title": "反人类",
-  "text": "今天在万众瞩目的聚光灯下，蚂蚁金服人类学（Anthropic，NASDAQ 代码 ANT）成功 IPO，开盘即巅峰到了每股 \\$114，公司估值一举冲到了二千亿美元……即便这个公司现在还是亏损的。",
-  "meta": "I'm Marcus · immarcus.com",
-  "url": "https://www.immarcus.com/blog/misanthropic",
-  "uid": "rss|https://www.immarcus.com/blog/misanthropic"
  },
  {
   "kind": "rss",
@@ -2653,18 +2773,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795093200,
-  "iso": "2026-11-19T13:00:00",
-  "label": "11.19 21:00",
-  "day": "2026/11/19 21:00",
-  "title": "眼馋 GTA6 的时刻",
-  "text": "上次是《影之刃零》，这次是 GTA6，我的视频软件首页推荐已经被这两款游戏所占满。 不出意料，媒体、博主和路人都对睽违已久的 GTA6 给出极高的评价， IGN 中国甚至给出满分 10 分 ，称赞其细腻真实，各方面都极为…",
-  "meta": "梁三川 · liangmouyin.com",
-  "url": "https://liangmouyin.com/blog/waiting-for-gta6/",
-  "uid": "rss|https://liangmouyin.com/blog/waiting-for-gta6"
- },
- {
-  "kind": "rss",
   "ts": 1795090005,
   "iso": "2026-11-19T12:06:45",
   "label": "11.19 20:06",
@@ -2710,18 +2818,6 @@
   "meta": "频率 · pinlyu.com",
   "url": "https://pinlyu.com/life/travel-in-huizhou/",
   "uid": "rss|https://pinlyu.com/life/travel-in-huizhou"
- },
- {
-  "kind": "rss",
-  "ts": 1794931200,
-  "iso": "2026-11-17T16:00:00",
-  "label": "11.18 00:00",
-  "day": "2026/11/18 00:00",
-  "title": "投资美国股票市场的遗产税问题",
-  "text": "最近几年，由于各种原因，中国内地投资客热衷美国股票市场，比如可以暂时规避CRS的资本利得税问题。但是有一个事情很多人没有注意到，美国联邦遗产税。",
-  "meta": "土木坛子 · tumutanzi.com",
-  "url": "https://tumutanzi.com/archives/17657/",
-  "uid": "rss|https://tumutanzi.com/archives/17657"
  },
  {
   "kind": "rss",
@@ -2842,18 +2938,6 @@
   "meta": "响石潭 · www.xiangshitan.com",
   "url": "https://www.xiangshitan.com/post/3532.html",
   "uid": "rss|https://www.xiangshitan.com/post/3532.html"
- },
- {
-  "kind": "rss",
-  "ts": 1794758400,
-  "iso": "2026-11-15T16:00:00",
-  "label": "11.16 00:00",
-  "day": "2026/11/16 00:00",
-  "title": "多尝试不同的东西",
-  "text": "人都有习惯，有路径依赖，尤其是有了一定年纪的人，比如我这种中年人，走常走的路，吃常吃的饭，见常见的人，哪怕软件都只用常用的软件，待在自己的舒适区，可能是为了节省大脑的思考时间，可以直接利用长年积累的经验吧。",
-  "meta": "土木坛子 · tumutanzi.com",
-  "url": "https://tumutanzi.com/archives/17656/",
-  "uid": "rss|https://tumutanzi.com/archives/17656"
  },
  {
   "kind": "rss",
@@ -3332,8 +3416,8 @@
   "title": "投资学习",
   "text": "一阳改三观，周三下午这一份科技反攻的大阳线，大概率是本轮调整触底后的右侧信号，虽然我已经满仓躺平，没有子弹加仓。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/639/",
-  "uid": "rss|https://www.leolin86.com/archives/639"
+  "url": "https://leolin86.com/archives/639/",
+  "uid": "rss|https://leolin86.com/archives/639"
  },
  {
   "kind": "rss",
@@ -3524,8 +3608,8 @@
   "title": "玩花弄草",
   "text": "10来天没更新，一边忙着给兰花换盆并打理开花的石斛兰和三角梅，一边家里长辈上广州看医生，忙碌而充实，写博客打发时间的功夫都省下了。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/633/",
-  "uid": "rss|https://www.leolin86.com/archives/633"
+  "url": "https://leolin86.com/archives/633/",
+  "uid": "rss|https://leolin86.com/archives/633"
  },
  {
   "kind": "rss",
@@ -3598,18 +3682,6 @@
   "meta": "三十里海河 · ihaihe.cn",
   "url": "https://ihaihe.cn/3730.htm",
   "uid": "rss|https://ihaihe.cn/3730.htm"
- },
- {
-  "kind": "rss",
-  "ts": 1793145806,
-  "iso": "2026-10-28T00:03:26",
-  "label": "10.28 08:03",
-  "day": "2026/10/28 08:03",
-  "title": "BabyLog记录了我14年对孩子所有的回忆也见证了我自学编程的学习路线",
-  "text": "BabyLog记录了我14年对孩子所有的回忆也见证了我自学编程的学习路线",
-  "meta": "碎言 · www.suiyan.cc",
-  "url": "https://www.suiyan.cc/blog/20261028080326",
-  "uid": "rss|https://www.suiyan.cc/blog/20261028080326"
  },
  {
   "kind": "rss",
@@ -3973,18 +4045,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1792589029,
-  "iso": "2026-10-21T13:23:49",
-  "label": "10.21 21:23",
-  "day": "2026/10/21 21:23",
-  "title": "博客的评论（回应）真的很重要吗？",
-  "text": "博客的评论（回应）真的很重要吗？",
-  "meta": "碎言 · www.suiyan.cc",
-  "url": "https://www.suiyan.cc/blog/20261021212349",
-  "uid": "rss|https://www.suiyan.cc/blog/20261021212349"
- },
- {
-  "kind": "rss",
   "ts": 1792561860,
   "iso": "2026-10-21T05:51:00",
   "label": "10.21 13:51",
@@ -4213,18 +4273,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1792027479,
-  "iso": "2026-10-15T01:24:39",
-  "label": "10.15 09:24",
-  "day": "2026/10/15 09:24",
-  "title": "工作的节奏",
-  "text": "昨天下班比平时晚了一点。 我回到家时，爸妈已经吃完晚饭，见我还没回来，就带着孩子在小区楼下玩。后来我到了，把孩子领上楼准备写作业。 我爸见到我，问了一句：“今天怎么这么晚？” 我说，加了一会儿班，晚下班了半个小时。 他接…",
-  "meta": "落落vici · hux.ink",
-  "url": "https://hux.ink/posts/the-rhythm-of-work/",
-  "uid": "rss|https://hux.ink/posts/the-rhythm-of-work"
- },
- {
-  "kind": "rss",
   "ts": 1791982150,
   "iso": "2026-10-14T12:49:10",
   "label": "10.14 20:49",
@@ -4268,8 +4316,8 @@
   "title": "杂记-20261020",
   "text": "浑浑噩噩的一个月，股市输钱无情绪价值，秋老虎暴晒下的广州，也不适合痛风患者出行，算上国庆假期窝酒店，已经窝了大半个月。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/630/",
-  "uid": "rss|https://www.leolin86.com/archives/630"
+  "url": "https://leolin86.com/archives/630/",
+  "uid": "rss|https://leolin86.com/archives/630"
  },
  {
   "kind": "rss",
@@ -4364,8 +4412,8 @@
   "title": "杂记-20261008",
   "text": "10月7日梅西的国家队退役友谊赛，阿根廷方碑广场聚满球迷，当世能有如此影响力的运动员，也仅是梅西了，我们也算是见证了历史，大概率前无古人也后无来者。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/624/",
-  "uid": "rss|https://www.leolin86.com/archives/624"
+  "url": "https://leolin86.com/archives/624/",
+  "uid": "rss|https://leolin86.com/archives/624"
  },
  {
   "kind": "rss",
@@ -4448,8 +4496,8 @@
   "title": "国庆南京",
   "text": "今年国庆假期的南京之旅，除抵达当天在酒店附近逛一圈，托痛风的福，后面4日都窝在酒店没出房门半步。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/615/",
-  "uid": "rss|https://www.leolin86.com/archives/615"
+  "url": "https://leolin86.com/archives/615/",
+  "uid": "rss|https://leolin86.com/archives/615"
  },
  {
   "kind": "rss",
@@ -4580,8 +4628,8 @@
   "title": "帝国改革",
   "text": "黄宗羲定律指历代税费改革后，农民负担先降后升，最终比改革前更重的历史现象。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/614/",
-  "uid": "rss|https://www.leolin86.com/archives/614"
+  "url": "https://leolin86.com/archives/614/",
+  "uid": "rss|https://leolin86.com/archives/614"
  },
  {
   "kind": "rss",
@@ -4616,8 +4664,8 @@
   "title": "杂记-20260924",
   "text": "主卧的网络信号一直不好，这2天闲来无事，JD购买了网络测试仪和AP面板，把主卧的网络信号问题解决。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/602/",
-  "uid": "rss|https://www.leolin86.com/archives/602"
+  "url": "https://leolin86.com/archives/602/",
+  "uid": "rss|https://leolin86.com/archives/602"
  },
  {
   "kind": "rss",
@@ -4736,8 +4784,8 @@
   "title": "闲来杂记",
   "text": "1、《明朝那些事》作者石悦：普通人干不成什么事，能成事的都不是普通人。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/599/",
-  "uid": "rss|https://www.leolin86.com/archives/599"
+  "url": "https://leolin86.com/archives/599/",
+  "uid": "rss|https://leolin86.com/archives/599"
  },
  {
   "kind": "rss",
@@ -4844,8 +4892,8 @@
   "title": "潮人茶事",
   "text": "潮汕人从小就喝功夫茶，家家户户有一套功夫茶具，人来客往坐下来就开始泡茶，逢年过节更是去哪都喝一整天。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/595/",
-  "uid": "rss|https://www.leolin86.com/archives/595"
+  "url": "https://leolin86.com/archives/595/",
+  "uid": "rss|https://leolin86.com/archives/595"
  },
  {
   "kind": "rss",
@@ -4988,8 +5036,8 @@
   "title": "父母难当",
   "text": "同学说小学初中一直散养的儿子送进管理严格的私立高中后被老师洗脑了一周，似乎萌发想好好读书的念头，周末回家主动去买学习辅导书。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://www.leolin86.com/archives/593/",
-  "uid": "rss|https://www.leolin86.com/archives/593"
+  "url": "https://leolin86.com/archives/593/",
+  "uid": "rss|https://leolin86.com/archives/593"
  },
  {
   "kind": "rss",
@@ -5002,18 +5050,6 @@
   "meta": "陈仓颉 · jefftay.com",
   "url": "https://jefftay.com/movies/once-upon-a-time-in-the-middle-east",
   "uid": "rss|https://jefftay.com/movies/once-upon-a-time-in-the-middle-east"
- },
- {
-  "kind": "rss",
-  "ts": 1788619200,
-  "iso": "2026-09-05T14:40:00",
-  "label": "09.05 22:40",
-  "day": "2026/09/05 22:40",
-  "title": "又拍云联盟下架，没有羊毛可薅",
-  "text": "博客在使用又拍云的服务已经很久，从最早期的相册，到后来的又拍云，然后又使用推出联盟活动，尽管我也在又拍云上充钱，但看了下真的不多，使用这个服务这么多年，可以说是免费的。直到前几天，才发现又拍联盟...",
-  "meta": "挨踢路 · itlu.net",
-  "url": "https://itlu.net/articles/2859.html",
-  "uid": "rss|https://itlu.net/articles/2859.html"
  },
  {
   "kind": "rss",
@@ -5122,18 +5158,6 @@
   "meta": "槿呈Goidea · justgoidea.com",
   "url": "https://justgoidea.com/qiu-ye-qing-ying/",
   "uid": "rss|https://justgoidea.com/qiu-ye-qing-ying"
- },
- {
-  "kind": "rss",
-  "ts": 1788160258,
-  "iso": "2026-08-31T07:10:58",
-  "label": "08.31 15:10",
-  "day": "2026/08/31 15:10",
-  "title": "每夫吐槽（119）",
-  "text": "单位聚餐。 坐定后，饭店按照惯例鼓励扫码发评论，送饮料。 小云忽然冲服务员蹦出来一句：“我VIP7，可以发单独发笔记，你去跟经理商量商量。” 这几个词单独出现都认识，组合到一起可就超出我认知范围了。 前台和经理商量了一阵…",
-  "meta": "破袜子 · pewae.com",
-  "url": "https://pewae.com/2026/08/random_kuso_119.html",
-  "uid": "rss|https://pewae.com/2026/08/random_kuso_119.html"
  },
  {
   "kind": "rss",
@@ -5302,18 +5326,6 @@
   "meta": "1900'blog · 1900.live",
   "url": "https://1900.live/290-chu-shu/",
   "uid": "rss|https://1900.live/290-chu-shu"
- },
- {
-  "kind": "rss",
-  "ts": 1787443200,
-  "iso": "2026-08-23T00:00:00",
-  "label": "08.23 08:00",
-  "day": "2026/08/23 08:00",
-  "title": "空枪",
-  "text": "2026-08-19 V 我不知道导演和编剧在想什么，眼睁睁看着一部往8分方向走的电影一路跌到6分甚至4分的，浪费了这么一票豪华阵容：梁家辉、卫诗雅、惠英红、袁富华，还有中生代优秀演员朱一龙、檀健次，还看到了林雪、叶童…",
-  "meta": "陈仓颉 · jefftay.com",
-  "url": "https://jefftay.com/movies/v-2026",
-  "uid": "rss|https://jefftay.com/movies/v-2026"
  },
  {
   "kind": "rss",
@@ -6910,18 +6922,6 @@
   "meta": "Moreality's Blog · blog.roccoshi.top",
   "url": "https://moreality.net/posts/31742/",
   "uid": "rss|https://moreality.net/posts/31742"
- },
- {
-  "kind": "rss",
-  "ts": 1776046566,
-  "iso": "2026-04-13T02:16:06",
-  "label": "04.13 10:16",
-  "day": "2026/04/13 10:16",
-  "title": "爷爷",
-  "text": "Photo by moke yong hui / Unsplash 清明我妈回老家祭祖了，他回来的这段时间就由我来照顾爷爷了。 爷爷前几年临近过年时意外中风，好在发现送医及时，影响不大，出院后行动、说话什么都没问题，基本…",
-  "meta": "1900'blog · 1900.live",
-  "url": "https://1900.live/ye-ye/",
-  "uid": "rss|https://1900.live/ye-ye"
  },
  {
   "kind": "rss",
