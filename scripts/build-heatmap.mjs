@@ -21,6 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { postURL } from './lib/hugo-path.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -155,11 +156,13 @@ for (const item of timeline) {
 }
 
 // 2) 文章：直接读 front matter，不依赖 Hugo 构建产物
+//    URL 必须走 lib/hugo-path.mjs，不能拿 slug 原样拼：slug 里的大写 / 空格 /
+//    符号都会被 Hugo 改写，手拼出来的是线上不存在的地址（Vercel 大小写敏感 → 404）。
 const postsDir = path.join(ROOT, 'content/posts');
 const unquote = (s) => String(s || '').trim().replace(/^["']|["']$/g, '');
 
 for (const name of fs.readdirSync(postsDir)) {
-  if (!name.endsWith('.md')) continue;
+  if (!name.endsWith('.md') || name.startsWith('_')) continue;
   const raw = fs.readFileSync(path.join(postsDir, name), 'utf8');
   const cut = raw.indexOf('\n---', 3);
   const head = cut < 0 ? raw.slice(0, 2000) : raw.slice(0, cut + 4);
@@ -168,7 +171,7 @@ for (const name of fs.readdirSync(postsDir)) {
   const dateM = head.match(/^date:\s*["']?(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?/m);
   if (!dateM) continue;
 
-  const slug = unquote((head.match(/^slug:\s*(.+)$/m) || [])[1]) || name.replace(/\.md$/, '');
+  const slug = unquote((head.match(/^slug:\s*(.+)$/m) || [])[1]);
   const title = unquote((head.match(/^title:\s*(.+)$/m) || [])[1]);
 
   // tags 是 YAML 列表，取成「·」分隔的一行
@@ -192,7 +195,7 @@ for (const name of fs.readdirSync(postsDir)) {
   push('post', dateM[1], {
     t: dateM[2] || '',
     n: clip(title, 60),
-    u: `/posts/${slug}/`,
+    u: postURL(name, slug),
     x: clip(body, 120),
     m: tags.slice(0, 3).join(' · '),
   });
