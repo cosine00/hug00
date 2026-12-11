@@ -1,6 +1,78 @@
 [
  {
   "kind": "rss",
+  "ts": 1796961958,
+  "iso": "2026-12-11T04:05:58",
+  "label": "12.11 12:05",
+  "day": "2026/12/11 12:05",
+  "title": "流水账新生产线",
+  "text": "最近一个半月记了 15 篇流水账，差不多三天一篇，颇有点年末冲指标的味道。 倒不是年底的生活突然变得丰富多彩了，日子还是那些日子，只不过现在想记录点什么，比以前省事多了。 我发现很多人跟我一样，倒不是不愿意更新博客，而是…",
+  "meta": "落落vici · hux.ink",
+  "url": "https://hux.ink/posts/new-pipeline/",
+  "uid": "rss|https://hux.ink/posts/new-pipeline"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796960301,
+  "iso": "2026-12-11T03:38:21",
+  "label": "12.11 11:38",
+  "day": "2026/12/11 11:38",
+  "title": "《寒冰烈焰刀》第九章 刑场一刀惊天下",
+  "text": "京城西市，往日里车水马龙的闹市，今日被清理得空旷肃杀。 黄土垫道，净水泼街，三丈高的监斩台坐落在刑场正北，台面铺着墨色石板，正中立着两具寒铁枷锁，玄清掌门与苏宏老谷主被缚其中，衣衫沾着尘土，鬓角染着风霜，却依旧脊背挺直…",
+  "meta": "风墨 · vind.ink",
+  "url": "https://vind.ink/AI-Novels/Frostflame09.html",
+  "uid": "rss|https://vind.ink/AI-Novels/Frostflame09.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796960280,
+  "iso": "2026-12-11T03:38:00",
+  "label": "12.11 11:38",
+  "day": "2026/12/11 11:38",
+  "title": "使用 Obsidian 的这半年，我得到了什么？",
+  "text": "今天是2026年12月11日。算了一下，我用Obsidian这款笔记软件记东西，已经快半年了。翻了下笔记库，近400篇，20万字。而半年前，我还是个打字都不利索、在车库里抱着电脑一个字一个字练的...",
+  "meta": "Sheep5的博客 · sheep5.net",
+  "url": "https://sheep5.net/archives/26121111.html",
+  "uid": "rss|https://sheep5.net/archives/26121111.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796958142,
+  "iso": "2026-12-11T03:02:22",
+  "label": "12.11 11:02",
+  "day": "2026/12/11 11:02",
+  "title": "指纹打卡机寻找密码",
+  "text": "朋友公司倒闭了几年了，前段时间，去他...",
+  "meta": "ACEVS · acevs.com",
+  "url": "https://acevs.com/5424/",
+  "uid": "rss|https://acevs.com/5424"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796947200,
+  "iso": "2026-12-11T00:00:00",
+  "label": "12.11 08:00",
+  "day": "2026/12/11 08:00",
+  "title": "棋魂之钟",
+  "text": "Slop 这种东西在 AI 之前早就已经有了。",
+  "meta": "I'm Marcus · immarcus.com",
+  "url": "https://www.immarcus.com/blog/hikaru-no-go-no-tokei",
+  "uid": "rss|https://www.immarcus.com/blog/hikaru-no-go-no-tokei"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796946043,
+  "iso": "2026-12-10T23:40:43",
+  "label": "12.11 07:40",
+  "day": "2026/12/11 07:40",
+  "title": "-- .. -.-. .-. --- .-- .- ...- .",
+  "text": "我性子很急，任务没完成时我会跟猫生气了一样跟你“唔”，管你爱不爱听我的“唔”。任务完成我会叫，管你爱不爱听我的叫，反正成果就在那里，你爱拿不拿。你让我做，我就“唔”着做，“唔”你一脸。仔细一想，我好像也不那么急，也就自顾…",
+  "meta": "SEISAMUSE · www.seis-jun.xyz",
+  "url": "https://www.seis-jun.xyz/blog/2026-12-11---..-.-..-.---.--.-...-..html",
+  "uid": "rss|https://www.seis-jun.xyz/blog/2026-12-11---..-.-..-.---.--.-...-..html"
+ },
+ {
+  "kind": "rss",
   "ts": 1796907600,
   "iso": "2026-12-10T13:00:00",
   "label": "12.10 21:00",
@@ -186,7 +258,7 @@
   "label": "12.10 00:00",
   "day": "2026/12/10 00:00",
   "title": "过去师生关系是道德关系，如今是法律关系",
-  "text": "注意到山东民办高校烟台科技学院教师跟学生起冲突、互相掌掴这个新闻事件，最令人争议的是，冲突发生之后学校把这位老师开除了，这下炸锅了。虽然说老师首先扇了学生这个行为不对，但是把老师开除而没有开除学生，这个处理方案网友们不买…",
+  "text": "注意到山东民办高校烟台科技学院教师跟学生起冲突、互相掌掴这个新闻事件，最令人争议的是，冲突发生之后学校把这位老师开除了，这下炸锅了。虽然说老师首先扇了学生这个行为确实不对，但是只把老师开除而没有开除学生，这个处理方案网友…",
   "meta": "土木坛子 · tumutanzi.com",
   "url": "https://tumutanzi.com/archives/17667/",
   "uid": "rss|https://tumutanzi.com/archives/17667"
@@ -658,18 +730,6 @@
   "meta": "1900'blog · 1900.live",
   "url": "https://1900.live/296-da-xue/",
   "uid": "rss|https://1900.live/296-da-xue"
- },
- {
-  "kind": "rss",
-  "ts": 1796604060,
-  "iso": "2026-12-07T00:41:00",
-  "label": "12.07 08:41",
-  "day": "2026/12/07 08:41",
-  "title": "《寒冰烈焰刀》第四章 火脉破封知身世",
-  "text": "待客堂内，冰砖砌成的墙面泛着冷光。魏玄端坐在檀木椅上，指尖摩挲着拇指的羊脂玉扳指，茶盏在他手边冒着袅袅白气，神色温和得像个专程来叙旧的老友。 “玄清掌门，”他抿了一口热茶，语气慢条斯理，“烈焰谷少主率众闯山、刀兵相向，此…",
-  "meta": "风墨 · vind.ink",
-  "url": "https://vind.ink/AI-Novels/Frostflame04.html",
-  "uid": "rss|https://vind.ink/AI-Novels/Frostflame04.html"
  },
  {
   "kind": "rss",
@@ -1609,18 +1669,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1796103946,
-  "iso": "2026-12-01T05:45:46",
-  "label": "12.01 13:45",
-  "day": "2026/12/01 13:45",
-  "title": "特朗普账户",
-  "text": "看到dell说这个账户开展水平，不到...",
-  "meta": "ACEVS · acevs.com",
-  "url": "https://acevs.com/5401/",
-  "uid": "rss|https://acevs.com/5401"
- },
- {
-  "kind": "rss",
   "ts": 1796083200,
   "iso": "2026-12-01T00:00:00",
   "label": "12.01 08:00",
@@ -1702,18 +1750,6 @@
   "meta": "梁三川 · liangmouyin.com",
   "url": "https://liangmouyin.com/blog/understanding-calorie-deficit/",
   "uid": "rss|https://liangmouyin.com/blog/understanding-calorie-deficit"
- },
- {
-  "kind": "rss",
-  "ts": 1796019420,
-  "iso": "2026-11-30T06:17:00",
-  "label": "11.30 14:17",
-  "day": "2026/11/30 14:17",
-  "title": "很荣幸成为博客汇的管理员",
-  "text": "今天出门散步时收到了一条消息，是博客汇主理人“倦意”发来的。问我有没有兴趣当博客汇的管理员。我有点懵。甚至有点震惊，我只是一个普通的博主，像博客汇这样的聚合平台和我应该只是用户和平台的关系。没想...",
-  "meta": "Sheep5的博客 · sheep5.net",
-  "url": "https://sheep5.net/archives/26113014.html",
-  "uid": "rss|https://sheep5.net/archives/26113014.html"
  },
  {
   "kind": "rss",
@@ -1957,18 +1993,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795865220,
-  "iso": "2026-11-28T11:27:00",
-  "label": "11.28 19:27",
-  "day": "2026/11/28 19:27",
-  "title": "墨水香薰铺",
-  "text": "李野和师傅林算在街上闲逛。李野眼珠子乱转，摸了摸肚子说道，\"师傅，这日子快过不下去了啊。再挣不到钱是不是得去买个破碗，蹲街上了啊。\" \"别慌小野子。\"林算摇了摇手中折扇，慢悠悠说道，\"跟着你师傅我，饿不着你的。\" \"可我…",
-  "meta": "SEISAMUSE · www.seis-jun.xyz",
-  "url": "https://www.seis-jun.xyz/blog/2026-11-28-Shop-of-ink-and-incense.html",
-  "uid": "rss|https://www.seis-jun.xyz/blog/2026-11-28-Shop-of-ink-and-incense.html"
- },
- {
-  "kind": "rss",
   "ts": 1795865186,
   "iso": "2026-11-28T11:26:26",
   "label": "11.28 19:26",
@@ -2142,7 +2166,7 @@
   "label": "11.27 00:00",
   "day": "2026/11/27 00:00",
   "title": "添加了giscus评论功能",
-  "text": "前阵网站换 静态网站架构 时，本来打算取消评论功能，但是一些热心的读者通过各种方式都表达了他们的意愿，意思是既想评论功能但又尊重我的意见，我内心感到有点愧疚和压力。毕竟交流这么多年了，突然关闭这个熟悉的交流通道，大家都不…",
+  "text": "Update（2026年12月11日）：因Giscus上的GitHub给所有评论者发送回复邮件且无法设置，造成评论者不必要的麻烦，现无奈切换到Waline评论系统……",
   "meta": "土木坛子 · tumutanzi.com",
   "url": "https://tumutanzi.com/archives/17661/",
   "uid": "rss|https://tumutanzi.com/archives/17661"
@@ -2674,18 +2698,6 @@
   "meta": "Huo · 9sb.net",
   "url": "https://9sb.net/archives/cleanyourtv-stop-pre-installed-and-recommended-content-on-the-tv-without-rooting.html",
   "uid": "rss|https://9sb.net/archives/cleanyourtv-stop-pre-installed-and-recommended-content-on-the-tv-without-rooting.html"
- },
- {
-  "kind": "rss",
-  "ts": 1795219200,
-  "iso": "2026-11-21T00:00:00",
-  "label": "11.21 08:00",
-  "day": "2026/11/21 08:00",
-  "title": "差点灭绝的药物",
-  "text": "说到「灭绝」一词，人们能想到的东西大概是那些需要传承的东西，比如生命、语言、文化、知识等等。但是，曾经有一种药物也差点惨遭灭绝的命运。灭绝的原因并不是药物的配方失传或者原料耗尽，而是一夜之间药厂突然良品率降到零。",
-  "meta": "I'm Marcus · immarcus.com",
-  "url": "https://www.immarcus.com/blog/drug-near-extinction",
-  "uid": "rss|https://www.immarcus.com/blog/drug-near-extinction"
  },
  {
   "kind": "rss",
@@ -3416,8 +3428,8 @@
   "title": "投资学习",
   "text": "一阳改三观，周三下午这一份科技反攻的大阳线，大概率是本轮调整触底后的右侧信号，虽然我已经满仓躺平，没有子弹加仓。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/639/",
-  "uid": "rss|https://leolin86.com/archives/639"
+  "url": "https://www.leolin86.com/archives/639/",
+  "uid": "rss|https://www.leolin86.com/archives/639"
  },
  {
   "kind": "rss",
@@ -3608,8 +3620,8 @@
   "title": "玩花弄草",
   "text": "10来天没更新，一边忙着给兰花换盆并打理开花的石斛兰和三角梅，一边家里长辈上广州看医生，忙碌而充实，写博客打发时间的功夫都省下了。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/633/",
-  "uid": "rss|https://leolin86.com/archives/633"
+  "url": "https://www.leolin86.com/archives/633/",
+  "uid": "rss|https://www.leolin86.com/archives/633"
  },
  {
   "kind": "rss",
@@ -4213,18 +4225,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1792113768,
-  "iso": "2026-10-16T01:22:48",
-  "label": "10.16 09:22",
-  "day": "2026/10/16 09:22",
-  "title": "出去玩又要花钱",
-  "text": "接着昨天那件事再想，我感觉我爸那句话里，可能还不只是对“工作为什么会积下来”的理解不同，多少也夹杂着一点对我请假出去玩的不认同。 在他的观念里，请假本身就意味着少干活，少干活可能意味着少挣钱。出去旅游又是另一笔支出，交通…",
-  "meta": "落落vici · hux.ink",
-  "url": "https://hux.ink/posts/double-loss/",
-  "uid": "rss|https://hux.ink/posts/double-loss"
- },
- {
-  "kind": "rss",
   "ts": 1792105578,
   "iso": "2026-10-15T23:06:18",
   "label": "10.16 07:06",
@@ -4316,8 +4316,8 @@
   "title": "杂记-20261020",
   "text": "浑浑噩噩的一个月，股市输钱无情绪价值，秋老虎暴晒下的广州，也不适合痛风患者出行，算上国庆假期窝酒店，已经窝了大半个月。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/630/",
-  "uid": "rss|https://leolin86.com/archives/630"
+  "url": "https://www.leolin86.com/archives/630/",
+  "uid": "rss|https://www.leolin86.com/archives/630"
  },
  {
   "kind": "rss",
@@ -4412,8 +4412,8 @@
   "title": "杂记-20261008",
   "text": "10月7日梅西的国家队退役友谊赛，阿根廷方碑广场聚满球迷，当世能有如此影响力的运动员，也仅是梅西了，我们也算是见证了历史，大概率前无古人也后无来者。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/624/",
-  "uid": "rss|https://leolin86.com/archives/624"
+  "url": "https://www.leolin86.com/archives/624/",
+  "uid": "rss|https://www.leolin86.com/archives/624"
  },
  {
   "kind": "rss",
@@ -4496,8 +4496,8 @@
   "title": "国庆南京",
   "text": "今年国庆假期的南京之旅，除抵达当天在酒店附近逛一圈，托痛风的福，后面4日都窝在酒店没出房门半步。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/615/",
-  "uid": "rss|https://leolin86.com/archives/615"
+  "url": "https://www.leolin86.com/archives/615/",
+  "uid": "rss|https://www.leolin86.com/archives/615"
  },
  {
   "kind": "rss",
@@ -4628,8 +4628,8 @@
   "title": "帝国改革",
   "text": "黄宗羲定律指历代税费改革后，农民负担先降后升，最终比改革前更重的历史现象。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/614/",
-  "uid": "rss|https://leolin86.com/archives/614"
+  "url": "https://www.leolin86.com/archives/614/",
+  "uid": "rss|https://www.leolin86.com/archives/614"
  },
  {
   "kind": "rss",
@@ -4664,8 +4664,8 @@
   "title": "杂记-20260924",
   "text": "主卧的网络信号一直不好，这2天闲来无事，JD购买了网络测试仪和AP面板，把主卧的网络信号问题解决。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/602/",
-  "uid": "rss|https://leolin86.com/archives/602"
+  "url": "https://www.leolin86.com/archives/602/",
+  "uid": "rss|https://www.leolin86.com/archives/602"
  },
  {
   "kind": "rss",
@@ -4784,8 +4784,8 @@
   "title": "闲来杂记",
   "text": "1、《明朝那些事》作者石悦：普通人干不成什么事，能成事的都不是普通人。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/599/",
-  "uid": "rss|https://leolin86.com/archives/599"
+  "url": "https://www.leolin86.com/archives/599/",
+  "uid": "rss|https://www.leolin86.com/archives/599"
  },
  {
   "kind": "rss",
@@ -4892,8 +4892,8 @@
   "title": "潮人茶事",
   "text": "潮汕人从小就喝功夫茶，家家户户有一套功夫茶具，人来客往坐下来就开始泡茶，逢年过节更是去哪都喝一整天。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/595/",
-  "uid": "rss|https://leolin86.com/archives/595"
+  "url": "https://www.leolin86.com/archives/595/",
+  "uid": "rss|https://www.leolin86.com/archives/595"
  },
  {
   "kind": "rss",
@@ -5036,8 +5036,8 @@
   "title": "父母难当",
   "text": "同学说小学初中一直散养的儿子送进管理严格的私立高中后被老师洗脑了一周，似乎萌发想好好读书的念头，周末回家主动去买学习辅导书。",
   "meta": "拾风草堂 · www.leolin86.com",
-  "url": "https://leolin86.com/archives/593/",
-  "uid": "rss|https://leolin86.com/archives/593"
+  "url": "https://www.leolin86.com/archives/593/",
+  "uid": "rss|https://www.leolin86.com/archives/593"
  },
  {
   "kind": "rss",
