@@ -1,6 +1,30 @@
 {
   "article_data": [
     {
+      "title": "自由不能当饭吃",
+      "author": "I'm Marcus",
+      "avatar": "https://icon.horse/icon/immarcus.com",
+      "link": "https://www.immarcus.com/blog/freedom-vs-food",
+      "created": "2026-12-12 00:00:00",
+      "updated": "2026-12-12 00:00:00",
+      "excerpt": "这句话事实是没错。",
+      "site_url": "https://immarcus.com/",
+      "feed_url": "https://immarcus.com/blog/rss.xml",
+      "floor": 1
+    },
+    {
+      "title": "Esuom",
+      "author": "SEISAMUSE",
+      "avatar": "https://icon.horse/icon/www.seis-jun.xyz",
+      "link": "https://www.seis-jun.xyz/blog/2026-12-12-Esuom.html",
+      "created": "2026-12-11 23:40:43",
+      "updated": "2026-12-11 23:40:43",
+      "excerpt": "我们继续打哑谜吧。 我身材比较娇小。嘿嘿，没想到吧。我的意思是，在现今一些流行时尚上来说，我大概会让一些女士有些羡慕吧。当然，这没有什么自豪的，萝卜青菜各有所爱嘛。 身材娇小如果不能让你获得更多的关注和利益，你也就不会想要娇小。换句话来说，你想娇小大概是因为有人告诉你，那个样子你才能获得关注；继续换句话说，如果你不娇小...",
+      "site_url": "https://www.seis-jun.xyz/",
+      "feed_url": "https://www.seis-jun.xyz/atom.xml",
+      "floor": 2
+    },
+    {
       "title": "主题Neon",
       "author": "竹炉山房",
       "avatar": "https://icon.horse/icon/synyan.cn",
@@ -10,7 +34,7 @@
       "excerpt": "快年末了，失踪人口、主题大师bigfa突然没征兆地给大家发了圣诞礼物——主题Neon。本来今年心满意足地用着改得面目全非的Dear主题打算一直到年末，这一来晚上不可……",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 1
+      "floor": 3
     },
     {
       "title": "在南湖逛了一圈，还挺舒服",
@@ -22,7 +46,7 @@
       "excerpt": "2026年11月29日，一如既然的周日，天气终于好起来了，出了太阳。之前都是花镜大赛的时候去看，这次跟黎同学一同前去。南湖它是南宁最大的免费开放公益性公园，周围大多数是企业和政府单位的办公场所，这里的跑道步道很完善，一圈很大。",
       "site_url": "https://bluehe.cn/",
       "feed_url": "https://bluehe.cn/rss.xml",
-      "floor": 2
+      "floor": 4
     },
     {
       "title": "又到喜人的季节",
@@ -34,7 +58,7 @@
       "excerpt": "终于又到喜人的季节，我盼这一天很久了。这之前，我已经在 B 站上刷过不少切片，关于喜剧和喜人的，连带着酷腾的「王天放你寡淡」我都刷过几遍，我画地为牢啊马东。 上周我看到喜三的播出信息，正片在这周才放，当时只能看先导片，我立刻充会员一睹为快。不过先导片就像开胃小菜，只是正菜上来前让人尝个味道，内容是喜人组合的出场，交代有哪些组合，又有哪些拆分重组，又有哪些不再出场。 比如酷腾天放、李嘉诚张兴朝、四士同堂、双高胎等等；另外吕严这次不参加了…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 3
+      "floor": 5
     },
     {
       "title": "读《白夜行》",
@@ -46,7 +70,7 @@
       "excerpt": "读《白夜行》",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 4
+      "floor": 6
     },
     {
       "title": "杨升庵的桂湖",
@@ -58,7 +82,7 @@
       "excerpt": "“滚滚长江东逝水，浪花淘尽英雄。是非成败转头空。青山依旧在，几度夕阳红。” 这一阕《临江仙》，是明代四川唯一状元、成都新都人杨慎的传世之作，因在康熙年间被采作《三国志通俗演义》的开篇词而广为人知。看过三国演义电视剧的亲，应该都知道这首词，甚至会唱这首歌[微笑] 12月8日是杨升庵先生生日，《成都人》杂志专门做了一期杂志...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 5
+      "floor": 7
     },
     {
       "title": "《两件小事》",
@@ -70,7 +94,7 @@
       "excerpt": "1、近日小事 从 12 月 8 日开始，已有两天没写手账了，非是懒，而是找到更有趣的事，来打发时间了。这件事暂不提，先记录近日身边小事若干。 &...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 6
+      "floor": 8
     },
     {
       "title": "廉价的「对不起」",
@@ -82,7 +106,7 @@
       "excerpt": "把最近发生在身边的一件真事儿抽象出来聊聊，又是关于道歉的",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 7
+      "floor": 9
     },
     {
       "title": "流水账新生产线",
@@ -94,7 +118,7 @@
       "excerpt": "最近一个半月记了 15 篇流水账，差不多三天一篇，颇有点年末冲指标的味道。 倒不是年底的生活突然变得丰富多彩了，日子还是那些日子，只不过现在想记录点什么，比以前省事多了。 我发现很多人跟我一样，倒不是不愿意更新博客，而是觉得从码字到发布的流程有点长，想着晚点再写，搁着搁着也就没了下文。 我的博客是 Hugo 静态，托管在 GitHub，靠 Vercel 自动部署。静态博客没有原生后台，文章就是仓库里一个个 Markdown 文件，上新…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 8
+      "floor": 10
     },
     {
       "title": "《寒冰烈焰刀》第九章 刑场一刀惊天下",
@@ -106,7 +130,7 @@
       "excerpt": "京城西市，往日里车水马龙的闹市，今日被清理得空旷肃杀。 黄土垫道，净水泼街，三丈高的监斩台坐落在刑场正北，台面铺着墨色石板，正中立着两具寒铁枷锁，玄清掌门与苏宏老谷主被缚其中，衣衫沾着尘土，鬓角染着风霜，却依旧脊背挺直，不见半分卑屈膝之态。监斩台两侧，各立着十二名手持鬼头刀的刽子手，赤着半边臂膀，面无表情，杀气凝而不散。 整个刑场设了三道防线，层层叠叠，固若金汤。 最外层是禁军步卒，甲胄鲜明，长矛如林，每三步便立一人，队列齐整得像刀刻…",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 9
+      "floor": 11
     },
     {
       "title": "使用 Obsidian 的这半年，我得到了什么？",
@@ -118,7 +142,7 @@
       "excerpt": "今天是2026年12月11日。算了一下，我用Obsidian这款笔记软件记东西，已经快半年了。翻了下笔记库，近400篇，20万字。而半年前，我还是个打字都不利索、在车库里抱着电脑一个字一个字练的...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 10
+      "floor": 12
     },
     {
       "title": "指纹打卡机寻找密码",
@@ -130,7 +154,7 @@
       "excerpt": "朋友公司倒闭了几年了，前段时间，去他...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 11
+      "floor": 13
     },
     {
       "title": "棋魂之钟",
@@ -142,7 +166,7 @@
       "excerpt": "Slop 这种东西在 AI 之前早就已经有了。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 12
+      "floor": 14
     },
     {
       "title": "-- .. -.-. .-. --- .-- .- ...- .",
@@ -154,7 +178,7 @@
       "excerpt": "我性子很急，任务没完成时我会跟猫生气了一样跟你“唔”，管你爱不爱听我的“唔”。任务完成我会叫，管你爱不爱听我的叫，反正成果就在那里，你爱拿不拿。你让我做，我就“唔”着做，“唔”你一脸。仔细一想，我好像也不那么急，也就自顾自转，就像你转脑子一个样。工作的时候你脑子得转，转饿了来找我转。啥时候咱们一起转不就成了华尔兹了。反...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 13
+      "floor": 15
     },
     {
       "title": "过去师生关系是道德关系，如今是法律关系",
@@ -166,7 +190,7 @@
       "excerpt": "注意到山东民办高校烟台科技学院教师跟学生起冲突、互相掌掴这个新闻事件，最令人争议的是，冲突发生之后学校把这位老师开除了，这下炸锅了。虽然说老师首先扇了学生这个行为确实不对，但是只把老师开除而没有开除学生，这个处理方案网友们不买账。我见到社交媒体上面，网友们清一色地在评论中留言：支持老师，由此可见学校的这个处理方法还是过于草率了。",
       "site_url": "https://tumutanzi.com/",
       "feed_url": "https://tumutanzi.com/index.xml",
-      "floor": 14
+      "floor": 16
     },
     {
       "title": "别再推荐酸菜鱼了",
@@ -178,7 +202,7 @@
       "excerpt": "今天想聊聊去一个饭店吃饭的必经环节 —— 点菜",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 15
+      "floor": 17
     },
     {
       "title": "我居然读过《平凡的世界》",
@@ -190,7 +214,7 @@
       "excerpt": "人在阅读时难免会有全部记住的执念，否则就无法证明自己读过。阅读算是吸收信息效率较低的一件事，文字被批量印在纸张上，你再用双眼逐行扫描映入大脑，过程如痴如醉，但是一合上书，那些文字顿时纷纷扬扬掉个干净，最后就留下模糊的印象。 我和路希对此有过讨论，最后发现我们都不算记性很好的人，很多书读过、剧看过，转头就忘。这固然会让人感到挫败，但大脑记忆就是如此，艾宾浩斯遗忘曲线显示我们的记忆会像一条向下的曲线慢慢触底，要想不遗忘就需要间隔重复，不断…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 16
+      "floor": 18
     },
     {
       "title": "推荐图片压缩转换工具（26.12.10更新）",
@@ -202,7 +226,7 @@
       "excerpt": "给诸位博主、需要整理图片的小伙伴们推荐一下博友 Obaby 开发的图片批量压缩转换软件： PicPress 轻压 ，纯免费，无广告，愿意赞助钟妹妹的自然也可以~ 2026.2.10 更新：发现最新已经1.0.8 版本，请前往 官网 下载。本博客不再更新下载地址。 2026.12.07 更新：Obaby 注册了新域名： https://picpress.cn/ 2026.12.04 更新：增加右键菜单支持。不过现在由于没有签名，只能在显…",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 17
+      "floor": 19
     },
     {
       "title": "2026年11月运动月报",
@@ -214,7 +238,7 @@
       "excerpt": "这个月初事情比较多，忘了查看华为手表的 11 月运动月报，直到今晚才看。所以这篇也就发布晚了。",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 18
+      "floor": 20
     },
     {
       "title": "每夫吐槽（123）",
@@ -226,7 +250,7 @@
       "excerpt": "老婆大人问我怎么看赵本山的“慌啥子嘛”。 我说，确实忘本。 她：何解？ 我：他一个辽北农民，唱啥子“啥子”啊？他唱也应该唱“慌鸡毛”啊！ 某日市场买菜，路过鱼摊，一位50多岁的大姐跟摊主爆发了激烈争吵。 摊主：“我怎么给你退！上一波鱼，我都卖光了。又不是我特意塞进去的！鲅鱼是吃肉的，鱼肚子里有别的鱼再正常不过了！我卖了20多年鱼了，第一次有肚子里有鱼回来找的！你懂不懂！你懂不懂！” 大姐：“我称了，肚子里这条鱼2两多，你就是缺斤短两，…",
       "site_url": "https://pewae.com/",
       "feed_url": "https://pewae.com/feed",
-      "floor": 19
+      "floor": 21
     },
     {
       "title": "Hello，Emlog Pro",
@@ -238,7 +262,7 @@
       "excerpt": "昨天写了 《计划换到 Emlog Pro》 ，原以为转换需要较长时间来整理和折腾，但是好在有AI，转换效率提升了可以说十倍都不止。 原以为 Emlog Pro 官方提供的RSS转换方式就可以，结果发现 Typecho 只提供10条feed，我300多篇文章不可能只转化10篇回来。所以用 Workbuddy 和豆包对数据库进行了格式转换、数据修改等。详细过程其实没那么简单，因为格式上、文章URL上都有变动，需要借助AI去检查和重写。也反…",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 20
+      "floor": 22
     },
     {
       "title": "大AI时代，「博客」年度总结怎么写？",
@@ -250,7 +274,7 @@
       "excerpt": "从「博客」的第一性原理出发，盘点数据、优化提示词，用AI写出一篇有信息、有温度的年度总结。",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 21
+      "floor": 23
     },
     {
       "title": "《写给远方的你》",
@@ -262,7 +286,7 @@
       "excerpt": "欢迎朋友你的到来。茫茫人海，相遇是缘。 我简单介绍一下这里。 这个网站，是源于一个 80 后对文学的半生执念。以文字的方式，洗涤我们疲惫的灵魂。Distill my life，即“提纯生命&rd...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 22
+      "floor": 24
     },
     {
       "title": "我的2026年年终总结",
@@ -274,7 +298,7 @@
       "excerpt": "今天是2026年12月10日，也算是到年底了。第一次写年终总结有点激动，但还是告诉自己要放平心态。主要是今年发生的事情实在是太多了。要一件一件写估计要累死我，所以还是打算按照重要事件和时间顺序来...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 23
+      "floor": 25
     },
     {
       "title": "碎片2026-12-10",
@@ -286,7 +310,7 @@
       "excerpt": "天气冷了，我把羽绒服拿出来了，先晾晾...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 24
+      "floor": 26
     },
     {
       "title": "开通豆包个人智能体“小豆”有感",
@@ -298,7 +322,7 @@
       "excerpt": "昨天无意中翻手机，发现有一条通知，我没有细看就点进去了。看到是豆包的个人智能体小豆的开通引导。😄想了一下应该是之前加入的等待队列轮到我了，以前一直认为加入等待队列=遥遥无期要等到公开测试阶段了。...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 25
+      "floor": 27
     },
     {
       "title": "风吹幡动",
@@ -310,7 +334,7 @@
       "excerpt": "时有风吹幡动，一僧曰风动，一僧曰幡动，慧能进曰：仁者心动。",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 26
+      "floor": 28
     },
     {
       "title": "《寒冰烈焰刀》第八章 双劲相磨刀意生",
@@ -322,7 +346,7 @@
       "excerpt": "一路西行半月，终于踏入冰火谷地界。 刚入山口，天地便像被劈成了两半。左侧是万载冰川，冰峰刺破云霄，崖壁上倒挂着数丈长的冰锥，寒气顺着山谷卷过来，吐气成霜，连岩石都冻得裂开细纹；右侧却是活火山群，赤红的熔岩顺着沟壑缓缓流淌，热浪扑面而来，草木尽数焦枯，空气都扭曲得发烫。 两股极致的力量在山谷中央相撞，寒雾与热气交织成漫天白汽，凝结成细密的水珠，淅淅沥沥落在地上。脚下的土地半边凝着薄冰，半边冒着热气，踩上去一半刺骨冰寒，一半烫得鞋底发软，…",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 27
+      "floor": 29
     },
     {
       "title": "《寒冰烈焰刀》第七章 污名千里共亡命",
@@ -334,7 +358,7 @@
       "excerpt": "铸刀谷的火光燃了整整一夜。 次日清晨，火瀑早已被寒劲浇灭，谷内遍地狼藉，铸刀炉冷却成一团黑铁，墨老人的尸身静静伏在炉边，手中还紧握着那柄淬火铸锤。魏玄负手站在谷中央，墨色官袍纤尘不染，指尖摩挲着拇指的羊脂玉扳指，脸上看不出半分得胜的快意，反倒带着几分恰到好处的惋惜。 他缓步走到墨老人尸身旁，俯身蹲了下来，动作轻缓，生怕惊扰了逝者一般。他伸出手，小心翼翼拂去老人肩头沾着的炭灰，又将老人歪斜的衣襟细细理平，指尖触到老人冰冷的皮肤时，眉头微…",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 28
+      "floor": 30
     },
     {
       "title": "蚂蚁与木竿的面试题（一）",
@@ -346,7 +370,7 @@
       "excerpt": "今天来介绍一道号称经常会在理工类岗位面试中出现的小谜题：",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 29
+      "floor": 31
     },
     {
       "title": "Pmal Teerts",
@@ -358,7 +382,7 @@
       "excerpt": "这次就要劳烦你猜猜我是谁了。 我很高，是的，还算比较高。当然也有比我高的，但一般比我高的都没我苗条。好了，关于我的外貌我就只讲那么多了，要不然你一下子猜到不就没意思了。 我晚上才上班，是的，上夜班。每天都能看到来来往往的车辆、行人。 你问我第一个见到的是谁？这个不好讲。要回答你这个问题需要你讲清楚一天的最开始是什么时候...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 30
+      "floor": 32
     },
     {
       "title": "博客 About Me 页更新",
@@ -370,7 +394,7 @@
       "excerpt": "今天难得更新了一下博客的固定页面",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 31
+      "floor": 33
     },
     {
       "title": "你读到的，只是我最大的一块拼图",
@@ -382,7 +406,7 @@
       "excerpt": "最近在按兴致回答 Gemini 基于我过往博客列的一份问题清单，今天是第三个： “梁三川”这个公开人格，和现实生活里真实的你，中间隔着多大一条缝？ 写了这么久公开文字，你觉得读者眼里的你，漏掉了你身上哪一块最真实的东西？ 我们需要先定义缝。既然是缝，那就分大小。 小缝是细枝末节：身高、体重、生辰八字、家乡、和家人的关系、爱吃的东西、现在的住址，还有普通话不是特别标准（这一点在我录制视频的时候就暴露了出来）。大缝则是人格特质，有哪些没有…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 32
+      "floor": 34
     },
     {
       "title": "使用iPad+Procreate绘制微信表情包详细教程",
@@ -394,7 +418,7 @@
       "excerpt": "使用iPad+Procreate绘制微信表情包详细教程",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 33
+      "floor": 35
     },
     {
       "title": "博客阅读随感 20261209",
@@ -406,7 +430,7 @@
       "excerpt": "博客阅读随感 20261209",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 34
+      "floor": 36
     },
     {
       "title": "请用力蹬",
@@ -418,7 +442,7 @@
       "excerpt": "前两天在一位博友的评论区吐槽，天天在 WorkBuddy 白嫖领积分，实际上就是在做空 AI 产业链。我等韭菜 7 月份以来亏得不要不要的，在座的各位都有一定责任。 这两天又琢磨了一下，好像不对，我应该感谢在座的各位白嫖党才是。 虽说咱们在白嫖，但平台可是实打实地在花钱。积分可以凭空发放，算力可不是凭空产生的。咱们嫖得越多，消耗的算力就越多，买芯片、买服务器、建数据中心的需求不也就跟着上去了么？ 至于各家平台花出去的钱要怎么挣回来，跑…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 35
+      "floor": 37
     },
     {
       "title": "PicPress·轻压 本地图片压缩工具推荐",
@@ -430,7 +454,7 @@
       "excerpt": "好多年前，被人安利了一个在线的图片压缩网站（https://tinypng.com/）支持图片在线压缩，我偶尔会用一下，但不得不说，那个年代它真的很好用，重点是打开速度还不错，免费，无广告。上传...",
       "site_url": "https://itlu.net/",
       "feed_url": "https://itlu.net/feed/",
-      "floor": 36
+      "floor": 38
     },
     {
       "title": "计划换到 Emlog Pro",
@@ -442,7 +466,7 @@
       "excerpt": "昨天发了一篇文章说，我考虑把 Typecho 换成 Emlog Pro，然后因为一个问题又被删了。后来碎言在Obaby的博客上找到了我之前的RSS输出信息。不过我觉得也没必要复制过来，直接重写好了。 想换程序的念头，其实从上周日开始的。主要一点是，Typecho 更新实在太慢，Emlog Pro 是一直保持较好的更新频率。因为早就商业化，内置应用商店，稳定性和安全补丁及时性还是有保证的。我之前用过3年Emlog Pro，也买了铁杆会员…",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 37
+      "floor": 39
     },
     {
       "title": "减肥真受罪",
@@ -454,7 +478,7 @@
       "excerpt": "最近一直在减肥。之前一直是徒步减肥法，每天出门走个几公里，顺便拍照打卡就蛮好。然而这种方式属于出工不出力的那种，走的虽然挺远的，但是减肥的效果并不好。主要还是吃的多，刚减掉的脂肪又吃回来了。已经...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 38
+      "floor": 40
     },
     {
       "title": "碎片2026年12月9日",
@@ -466,7 +490,7 @@
       "excerpt": "永恒之塔2，卡住了，前面任务都是自动...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 39
+      "floor": 41
     },
     {
       "title": "疯魔",
@@ -478,7 +502,7 @@
       "excerpt": "成熟的标志，或许就是对外来的事情看的越来越淡薄，对自己的事情看的越来越重。 上篇文章，有博主（水拍石）评论说可 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 40
+      "floor": 42
     },
     {
       "title": "汽车年审",
@@ -490,7 +514,7 @@
       "excerpt": "不知不觉 小马 满六年了，不到 7.7 万公里，前三年何叶读高中，高强度来回跑了近 6 万公里，后三年几乎没怎么跑过长途，几乎处于闲置状态。 由于明年的购置税不减免，准备年底换一辆电车，但是大家都知道，股市被深套，不仅没赚到油费，反而倒亏了一辆车，大无语。",
       "site_url": "https://www.mrhe.net/",
       "feed_url": "https://www.mrhe.net/index.xml",
-      "floor": 41
+      "floor": 43
     },
     {
       "title": "《寒冰烈焰刀》第六章 铸刀谷里说前尘",
@@ -502,7 +526,7 @@
       "excerpt": "一路向南，风雪渐歇，草木愈发葱郁。 沈砚与苏焰同行已有七日。起初两人各自戒备，歇宿时一人守上半夜，一人守下半夜，吃饭也隔着丈远，话不过三句便要呛起来。日子久了，反倒磨出几分默契——沈砚心思细，擅长辨路寻踪、布置警戒；苏焰武功强，遇上劫道的散修或是镇武司的暗探，总是先一步出手，刀光火起便解决干净。 这日行至黑石滩，遍地都是被火山烤得焦黑的怪石，热浪蒸腾，毒虫隐匿。苏焰走在前头，短刀随手挥出，火舌扫过石缝，便有数只黑蝎蜷着身子掉出来。她头…",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 42
+      "floor": 44
     },
     {
       "title": "终极名单第二季",
@@ -514,7 +538,7 @@
       "excerpt": "<div class=\"el-p\"><p>2026-11-28 The Terminal List Season 2</p></div> <div class=\"el-p\"><p><mark class=\"text-highlight\">以下内容涉及剧透</mark></p></div> <div class=\"el-p\"><p>时隔四年没想到这个系列还能出第二季。第一季结束以后，故事中的名单也就完成了，想必第二季一定是新的名单吧？结…",
       "site_url": "https://jefftay.com/",
       "feed_url": "https://jefftay.com/index.xml",
-      "floor": 43
+      "floor": 45
     },
     {
       "title": "按时间写博客",
@@ -526,7 +550,7 @@
       "excerpt": "最近读到 Alex Hsu 的文章《以時間為單位的目標》，里面提到了一个安排时间的方式：时间优先，完成第二。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 44
+      "floor": 46
     },
     {
       "title": "地震仪",
@@ -538,7 +562,7 @@
       "excerpt": "算了，本来还想让你们猜猜我是什么，现在直接摊牌了，我是个地震仪。 别怕，别以为我带了个‘地震’就觉得我多么可怕。我想，得了这个名字是翻译的锅。 我的英文名叫seismometer。见过thermometer吧，也就是温度计。看到没，我们有一样的尾巴，meter。通常你学到的意思是‘米’，当然放在尾巴就不是‘米’了，而成...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 45
+      "floor": 47
     },
     {
       "title": "Tab Theme for Bear Blog",
@@ -550,7 +574,7 @@
       "excerpt": "Tab is a Bear Blog theme with outlined navigation, a narrow reading column, and light and dark modes. Get the CSS and install it in three steps.",
       "site_url": "https://anotherdayu.com/",
       "feed_url": "https://anotherdayu.com/feed/",
-      "floor": 46
+      "floor": 48
     },
     {
       "title": "Cloudflare Pages的免费构建次数够用",
@@ -562,7 +586,7 @@
       "excerpt": "自从上个月初网站 迁移到Hugo架构 以来，就要用到Git命令将网站更新发布到Github上，然后再自动同步到Cloudflare Pages上面触发Hugo建构命令生成静态网站。每发布一次就消耗一次——这和原来的WordPress架构完全不一样，而Cloudflare Pages每个月只有500次的免费额度——并且是按账号共享，一开始我有点担心每月500次是否够用。",
       "site_url": "https://tumutanzi.com/",
       "feed_url": "https://tumutanzi.com/index.xml",
-      "floor": 47
+      "floor": 49
     },
     {
       "title": "湖南的土葬，仪式还在，内涵正在消解",
@@ -574,7 +598,7 @@
       "excerpt": "这几年回湖南参加了七场葬礼，看得越多越觉得，土葬原本撑着的核心价值正在逐渐落空。仪式都还在，实质已经变了。",
       "site_url": "https://lawtee.com/",
       "feed_url": "https://lawtee.com/index.xml",
-      "floor": 48
+      "floor": 50
     },
     {
       "title": "写在几次意外摘表睡觉之后",
@@ -586,7 +610,7 @@
       "excerpt": "最近有机会没有睡觉戴表，感觉异常的好",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 49
+      "floor": 51
     },
     {
       "title": "留给四十岁的三篇文章",
@@ -598,7 +622,7 @@
       "excerpt": "我曾让 Gemini 给我列问题清单，上次回答完 为什么二十八岁以后开始探索世界 ，这次我想回答的是： 如果只能从这一千篇里留 3 篇给 40 岁的自己看，你会留哪 3 篇？为什么？ 不需要选数据最好或写得最漂亮的，选最能代表“29 岁的我当时是怎么活着的”那三篇。 目前满打满算，我写了将近一千篇文章。这一千篇里有写得还不错的，也有灌水平庸的，还有误打误撞数据很好的。大部分我是满意的，只是一旦拉长时间维度，向四十岁的我推荐文章，我的第…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 50
+      "floor": 52
     },
     {
       "title": "LTX 模型非常“逼真”",
@@ -610,7 +634,7 @@
       "excerpt": "之前我坚决拒绝观看 AI 去码的片子。那时候的 AI 去码片，女优的逼不仅模糊，而且他妈的会自己动来动去！为此我还专门在 M-Team 的论坛发帖申请不要在无码分区包含 AI 去码的片，或者提供一种能快速过滤 AI 去码的片的筛选方式。但昨天看了一部 LTX 模型去码的片，细节很好很清晰，也没有逼动来动去的问题，可以说非常“逼真”。所以未来可能再也没有骑兵了",
       "site_url": "https://yipai.me/",
       "feed_url": "https://yipai.me/feed.xml",
-      "floor": 51
+      "floor": 53
     },
     {
       "title": "Build an auto-updating photo gallery from your Bear Blog posts",
@@ -622,7 +646,7 @@
       "excerpt": "Set up an auto-updating photo gallery on Bear Blog. Copy the full Moments template, add it to a Page, and use it with Bear image hosting or S.EE.",
       "site_url": "https://anotherdayu.com/",
       "feed_url": "https://anotherdayu.com/feed/",
-      "floor": 52
+      "floor": 54
     },
     {
       "title": "出错了的文章",
@@ -634,7 +658,7 @@
       "excerpt": "抛开之前就保存好的《寒冰烈焰刀》，我今天写了2篇文章，一篇是博客程序要不要换到 Emlog Pro，一篇是笔记本电脑坏了。 笔记本电脑坏了这篇文章和要不要换博客程序，我是同时开的页面，差不多也是同时写的。但是我其实先写完的是笔记本电脑这篇，并且我以为我已经发布了，其实没有。然后写完 Emlog，也发布了，收到了一些评论，我还没来得及看。但是等我要看的时候发现，笔记本电脑坏了的那篇只有我写了大概三分之一的内容躺在草稿里，要不要换Emlo…",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 53
+      "floor": 55
     },
     {
       "title": "碎片2026年12月8日",
@@ -646,7 +670,7 @@
       "excerpt": "前段时间看到小彦替他老婆做这个测试笔...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 54
+      "floor": 56
     },
     {
       "title": "评论链接跳转，无奈加入更多的功能",
@@ -658,7 +682,7 @@
       "excerpt": "之前的评论跳转，只是简单的做了BASE64的转义后就可以跳转，后来发现被人大量的使用，我是看了Google后台发现这个问题，所以一开始也是加了域名黑名单、关键词黑名单，做一些拦截。当然，这些无良...",
       "site_url": "https://itlu.net/",
       "feed_url": "https://itlu.net/feed/",
-      "floor": 55
+      "floor": 57
     },
     {
       "title": "科创50",
@@ -670,7 +694,7 @@
       "excerpt": "要信早信。",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 56
+      "floor": 58
     },
     {
       "title": "《寒冰烈焰刀》第五章 歧路相逢心渐疑",
@@ -682,7 +706,7 @@
       "excerpt": "离开寒冰门的第三日，苏焰还在往北疆与南疆的交界赶路。 腿上的伤已好了大半，经脉里残留的寒劲却时不时窜出来，引得内息一阵紊乱。她靠在枯树下调息，指尖无意识摩挲着右手的火焰银指环——那是父亲生前给她的及笄礼物，指环内侧刻着极小的“炀”字，是父亲苏炀的名讳。 风卷着碎雪刮过脸颊，凉得刺骨。她脑子里反复盘旋着玄清掌门临走前说的那句话：“当年血案，另有隐情。回去问问你祖父，他书房最底层的旧匣子里，有你父亲留下的另一半线索。” “故弄玄虚。” 苏…",
       "site_url": "https://vind.ink/",
       "feed_url": "https://vind.ink/rss.php",
-      "floor": 57
+      "floor": 59
     },
     {
       "title": "很多博客都忽视的评论体验问题：输入法候选词多出一个空格",
@@ -694,7 +718,7 @@
       "excerpt": "手机选择输入法候选词后，评论表单的邮箱和网址末尾会多出一个空格。这是一个很多博客都容易忽视的评论用户体验问题；本文从现象和根源讲起，并给出一个兼容输入法、能保留光标位置的评论信息空格清理方案。",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 58
+      "floor": 60
     },
     {
       "title": "现场交响乐的创意打开方式",
@@ -706,7 +730,7 @@
       "excerpt": "……我不知道。不过还是容我瞎掰扯一番。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 59
+      "floor": 61
     },
     {
       "title": "古法秘传",
@@ -718,7 +742,7 @@
       "excerpt": "李野在街上晃荡，突见前方一老伯摔在地上。 李野一把把住，定睛一看，原来是住镇东边的方伯，“方伯，您这是怎么了？” 方伯脚上无力，颤颤巍巍，嘴里不住地呻吟，“哎哟～” 李野搀扶着方伯缓缓坐到了街沿，“方伯，您还好吧？” 方伯喘匀了气，缓缓说，“我上吐……下泻，已经没啥……力气了啊。” “啊，你是吃坏肚子了？这是去药店抓药...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 60
+      "floor": 62
     },
     {
       "title": "AI如何更好的应用到博客",
@@ -730,7 +754,7 @@
       "excerpt": "随着AI的普及，很多人已经尝到各种甜头，各种应用遍地开花，甚至连博客文章都用AI自动写（没错，自动写），真的是想都不敢想，之前最多是给个主题，让AI写，之后自己再做一些修改。现在完全就是AI接管...",
       "site_url": "https://itlu.net/",
       "feed_url": "https://itlu.net/feed/",
-      "floor": 61
+      "floor": 63
     },
     {
       "title": "信息噪音",
@@ -742,7 +766,7 @@
       "excerpt": "有一次，一个老哥听说我有个A股账号，于是他说： “我给你推荐2支股票。” 我连忙摆摆手： “不用不用。” 我很反感别人给我推荐具体的投资标的。为什么呢？在我看来这就是噪音，我自己没有分析，对它没有理解，不在我的 能力边界 之内，这就不是我的机会。",
       "site_url": "https://tumutanzi.com/",
       "feed_url": "https://tumutanzi.com/index.xml",
-      "floor": 62
+      "floor": 64
     },
     {
       "title": "祸不单行",
@@ -754,7 +778,7 @@
       "excerpt": "看标题你一定认为我要输出负面情绪了……",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 63
+      "floor": 65
     },
     {
       "title": "最近读李敖",
@@ -766,7 +790,7 @@
       "excerpt": "最近在看《李敖回忆录》，发现他确实是一个妙人。我过去对李敖知之甚少，只知道他坐过牢、痛批蒋介石，但后来偶然在 B 站刷到他的视频，顿时对这人感兴趣起来。我在网上找到他的书，从《李敖回忆录》开始看，这本书可以说是概括了他这一生。 李敖是东北人，在哈尔滨出生，中学到北京读书，再后来去了上海，最后随着父亲到台湾。他有意思的地方在于，很多地方的表述让我感到粗鄙，但想到这是李敖写的，我又觉得很正常。比如他提到某年谈了个外国女友，具体的我就不说了…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 64
+      "floor": 66
     },
     {
       "title": "天气渐冷，记得添衣。",
@@ -778,7 +802,7 @@
       "excerpt": "大雪天窝在车里写博客，用文字打发时间。",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 65
+      "floor": 67
     },
     {
       "title": "《2026，怀柔的第一场大雪》",
@@ -790,7 +814,7 @@
       "excerpt": "我想，没有什么比一场大雪更让我感觉这个世界的洁净、晶莹了。即使我已不再年轻，但每次遇见下雪，我却是愈加欣然，这发自内心的小小愉悦，默默陪伴着我，并不曾让我身边的人觉察，就像是悄悄守护着一个易碎的梦，梦...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 66
+      "floor": 68
     },
     {
       "title": "替代",
@@ -802,7 +826,7 @@
       "excerpt": "无可替代，之前就说过做一颗不能替换的...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 67
+      "floor": 69
     },
     {
       "title": "美梦",
@@ -814,7 +838,7 @@
       "excerpt": "从周六开始淅淅沥沥的冬雨就紧一阵，慢一阵的下着。青岛的冬天似乎是很难见到雪，偶尔那么一场雪下完之后不过一天的功 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 68
+      "floor": 70
     },
     {
       "title": "296、大雪",
@@ -826,7 +850,7 @@
       "excerpt": "null 露重成雪，风紧成寒，天地在素白与沉静之间，缓缓写下冬日最深的一笔。 太阳行至黄经255°，大雪——仲冬之始，亦是万物深藏的正篇。 鹖鴠不鸣，虎始交，荔挺出。寒号鸟收起最后的啼声，长夜自此无声；古人以为阴极而阳生，猛虎于此时求偶，冰雪之下已有暖意暗涌；荔草（马蔺）感知微阳，抽出新芽。三候连起来看，是极有意思的：一层是静，一层是动，一层是生——大雪封住了天地，却封不住地底那点不肯睡的活气。 天地以雪为被，以寒为藏。雪落得厚，土壤…",
       "site_url": "https://1900.live",
       "feed_url": "https://1900.live/rss.xml",
-      "floor": 69
+      "floor": 71
     },
     {
       "title": "40 questions to ask yourself every year",
@@ -838,7 +862,7 @@
       "excerpt": "<div class=\"el-p\"><p>This is an <a href=\"https://stephango.com/40-questions\" class=\"external external-link\" target=\"_blank\">exercise<svg aria-hidden=\"true\" class=\"external-icon\" style=\"max-width:0.8em;max-height:0.8em\"…",
       "site_url": "https://jefftay.com/",
       "feed_url": "https://jefftay.com/index.xml",
-      "floor": 70
+      "floor": 72
     },
     {
       "title": "柬埔寨料理",
@@ -850,7 +874,7 @@
       "excerpt": "每年总有一个周末，公司的年底聚餐和孩子的乐团表演挤在一起，忙得不可开交。周六一早带着全家老小赶去芝加哥市里，等周日回到家已经快晚上十一点了，累死。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 71
+      "floor": 73
     },
     {
       "title": "傻人傻福",
@@ -862,7 +886,7 @@
       "excerpt": "“师傅，我要上山去，再晚就来不及了。”李野兴冲冲回到家，还没说完，便开始在院子里翻找东西。 “小野子，疯了？”躺椅上的林算，仰了仰脖子，像看一个傻子一样。 “师傅，我没疯。不过疯了倒好。” “你慢点儿～啥情况？”看着还在翻箱倒柜的李野，林算已经呆了。 李野边找边说，“镇上的刘大傻子知道吗？” “知道啊。那个整天瞎转悠，...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 72
+      "floor": 74
     },
     {
       "title": "Plaud Note Pro 上手体验（配合 Voicenotes 使用的工作流）",
@@ -874,7 +898,7 @@
       "excerpt": "用 Plaud Note Pro 录会议和访谈的几天里，我试了它的收音和 AI 总结，也搭了一套用 Voicenotes 转写、Codex 在本地总结和归档的工作流。",
       "site_url": "https://anotherdayu.com/",
       "feed_url": "https://anotherdayu.com/feed/",
-      "floor": 73
+      "floor": 75
     },
     {
       "title": "奇怪的梦",
@@ -886,7 +910,7 @@
       "excerpt": "我梦见自己要去吃饭，和一位睡前还在聊天的朋友一起。他说他有个约要赴，已经喝得有点多了，我便说送他过去。结果我走错了停车场，绕到另一个停车场去开车——梦里我还想着，智驾推送了，开我的车去，他也答应了。 到了那边，本来是要在那家饭店请他吃饭的。饭店已经做好了一部分饭，我和朋友过去，我跟老板说打包。老板说三十块钱，包括之前让做的一些东西，还有给朋友拿的、吃中药要配合用的保健品。 我准备走，想着让老板看一下我的付款记录，确认我付了钱。结果我打…",
       "site_url": "https://ihaihe.cn",
       "feed_url": "https://ihaihe.cn/feed",
-      "floor": 74
+      "floor": 76
     },
     {
       "title": "秋天",
@@ -898,7 +922,7 @@
       "excerpt": "本周末杭州气温高达30度，大晴天。下周气温将骤降至10度左右，且连绵阴雨。这是近期最后一个晴朗暖和的周末。昨天天空蓝的通透，云儿层次丰富，有丝状的卷云与碎积云交织在一起，也有厚重的云朵如棉花一般...",
       "site_url": "https://www.skyue.com/",
       "feed_url": "https://www.skyue.com/feed/",
-      "floor": 75
+      "floor": 77
     },
     {
       "title": "练完腿的第二天，我瘸着去观鸟",
@@ -910,7 +934,7 @@
       "excerpt": "千不该万不该，我不该在昨天练腿练得这么用力的。 今早醒来我就发现情况不对，腿比昨天还疼。我知道最疼的是第三天，也就是明天，但今天我下楼梯时都要扶着栏杆，大腿生疼，酸爽无力。要知道，我住在六楼，还是步梯，一来一回堪称折磨。 可我大概相信人定胜天，今天兴致勃勃要去 观鸟 。等我纠结要不要去的时候，我已经穿好鞋子，拿上望远镜，迈出了家门。最后一次后悔是我进地铁站后，只要还没乘上地铁，我就还有后悔之机，可来都来了，干脆去吧。 最后差不多花五十…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 76
+      "floor": 78
     },
     {
       "title": "用AI生成的代码，自己不测试一下吗？",
@@ -922,7 +946,7 @@
       "excerpt": "用AI生成的代码，自己不测试一下吗？",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 77
+      "floor": 79
     },
     {
       "title": "本周 staycation 有感",
@@ -934,7 +958,7 @@
       "excerpt": "人们总是讲了很多大道理，却依然会陷入自我纠结的矛盾当中去",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 78
+      "floor": 80
     },
     {
       "title": "摇摆",
@@ -946,7 +970,7 @@
       "excerpt": "昨天遇到一件事，挺让我举棋不定的。 我们去打卡了鲲鹏径第一段，从凤凰山森林公园出发，走到洲石彩绘路口，全程约十公里。起点在凤凰山，我从家过去 40 多公里，公交、地铁都不太方便，于是选择开车过去。徒步十公里再原路折返显然不现实，便打算走到出口后打车回停车场取车。 下午四点多抵达出口，我在网约车平台上下了一单，回停车场大概八九公里的路程。接单的是一辆秦 PLUS。出口附近是工业区和城中村，交通状况相当混乱，虽然有好几个交警在现场指挥交通…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 79
+      "floor": 81
     },
     {
       "title": "碎片2026年12月6日",
@@ -958,7 +982,7 @@
       "excerpt": "昨天中午吃茄子，青椒，腊肉，茄子用的...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 80
+      "floor": 82
     },
     {
       "title": "风骚律师s03e04",
@@ -970,7 +994,7 @@
       "excerpt": "其实前两集我就想替 Mike 问炸鸡叔了，为什么不让 Mike 把 Hector 一枪爆头了？炸鸡叔这一集就亲口给 Mike 说了，一枪爆头太便宜他了。 一看到炸鸡叔就想到他半个脸被炸掉还帅透了的情形，然后又略微想起他和 Hector 的恩怨，但总是记不清，这么说来，炸鸡叔真的是和 Mike 第一次交互就放过了未来亲手...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 81
+      "floor": 83
     },
     {
       "title": "Shizue+Strata+Qwen4-35B-A3B-Compact本地模型在浏览器里也终于可以硬气一把了",
@@ -982,7 +1006,7 @@
       "excerpt": "Shizue+Strata+Qwen4-35B-A3B-Compact本地模型在浏览器里也终于可以硬气一把了",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 82
+      "floor": 84
     },
     {
       "title": "2026.12.06 博客阅读周荐 - Cytrogen",
@@ -994,7 +1018,7 @@
       "excerpt": "Cytrogen 应该是一位简中博客圈里的大咖了。没有记错的话，她十几岁随父母到美国纽约，可是文笔出奇的好。不论是什么题材的文章，她的文字里总有一种能让人体感和思想的双重沉浸感，不知不觉就读完了一篇几千字的大作。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 83
+      "floor": 85
     },
     {
       "title": "卷土重来",
@@ -1006,7 +1030,7 @@
       "excerpt": "已是深冬季节，镇上安静得可怕。北风并不强，但吹在脸上生疼。 书院旁边已稀稀落落地站了些人，衣衫褴褛，有的依偎在一起交头接耳，有的独自蜷着，朝使劲搓动的双手吐着白气。 大门吱呀一声，出来两人，衣着灰黑严肃。众人目光聚向了两人，只见一人拿一张写满字的白纸和一把刷子；另一人左手提着个大锣，右手拿着锣锤。两人来到院门旁边高强，...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 84
+      "floor": 86
     },
     {
       "title": "完蛋了，我好像被绑架了，软绑架那种，求解",
@@ -1018,7 +1042,7 @@
       "excerpt": "我被 AI 绑架了，比家里的媳妇还厉害，该怎么办？求解，这一篇是求救的文章，内容虽少，但是绝对是真心，求解！",
       "site_url": "https://9sb.net/",
       "feed_url": "https://9sb.net/feed/",
-      "floor": 85
+      "floor": 87
     },
     {
       "title": "相信人类的智慧和韧性",
@@ -1030,7 +1054,7 @@
       "excerpt": "据说上世纪在美苏争霸的格局中，人们担心核武器失控导致世界灭亡，所以活在核威慑中，惶惶不可终日。 1997年亚洲金融危机，韩国人举国之力共同应对金融危机，其它亚洲国家的人们也觉得世界末日要到来了一样。",
       "site_url": "https://tumutanzi.com/",
       "feed_url": "https://tumutanzi.com/index.xml",
-      "floor": 86
+      "floor": 88
     },
     {
       "title": "周末流水账 1205",
@@ -1042,7 +1066,7 @@
       "excerpt": "今天在盐城 staycation",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 87
+      "floor": 89
     },
     {
       "title": "2026年11月拾遗",
@@ -1054,7 +1078,7 @@
       "excerpt": "记录周期：11.9 - 11.30日记11.9服饰类视频（含直播）广告的优势是能看到真实的上身效果，这是淘宝服饰在面对抖音电商节节败退的原因之一。刷红果短剧时，发现很多AI类的服饰视频广告，一看...",
       "site_url": "https://www.skyue.com/",
       "feed_url": "https://www.skyue.com/feed/",
-      "floor": 88
+      "floor": 90
     },
     {
       "title": "Pi+Strata+Qwen4-35B-A3B-Compact 到底能不能打？",
@@ -1066,7 +1090,7 @@
       "excerpt": "Pi+Strata+Qwen4-35B-A3B-Compact 到底能不能打？",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 89
+      "floor": 91
     },
     {
       "title": "老何杂记 36",
@@ -1078,7 +1102,7 @@
       "excerpt": "今天天气不错，傍晚时分看到了美丽的晚霞，车上放着一些轻松的音乐，思思绪也天马行空，一些不切实际的想法油然而生，以下的想法没有任何科学依据，您反对就是您对。",
       "site_url": "https://www.mrhe.net/",
       "feed_url": "https://www.mrhe.net/index.xml",
-      "floor": 90
+      "floor": 92
     },
     {
       "title": "风骚律师s03e03",
@@ -1090,7 +1114,7 @@
       "excerpt": "我想我已经看到编剧的套路了啊。就是开头来点倒叙、回忆或者未来的视角，然后开始讲故事，中间来点呼应，给点小高潮，最后留坑。通常都是双线独立讲，偶尔开始交叉，你觉得好厉害，还是接着看吧。 这一集开头就是来了一段未来的镜头，美墨边境、戈壁、破轮胎、公路、那一双挂在电线上的破鞋子，以及从下驶过的炸鸡叔的货车。 惯会用景呢。 要...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 91
+      "floor": 93
     },
     {
       "title": "连吃五顿减脂餐后",
@@ -1102,7 +1126,7 @@
       "excerpt": "我第一次做减脂餐是在这周四，在家里花不少时间，最后合计下来大概有六顿。到今天下午我完整吃完五顿，最后一顿会落到明天中午。 方式并不复杂，我上网找一些教程，具体思路是尽量把蛋白质、蔬菜和主食都提前备好，要吃的时候就交替着来，这样就会避免食物重复。做好后上面撒一些调料，拌起来就能吃。 我就把鸡胸肉和虾仁作为蛋白来源，蔬菜是西兰花、胡萝卜和黄瓜，主食是红薯和米饭。肉类提前腌制，然后放不粘锅里面煎熟；西兰花和胡萝卜水煮，红薯则把厨房纸打湿包起…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 92
+      "floor": 94
     },
     {
       "title": "重逛青秀山：看菊展，看三角梅",
@@ -1114,7 +1138,7 @@
       "excerpt": "2026年11月22日周日，又可以休息了，星期六天气很好，黎同学问周末可以去青秀山逛逛（说看菊展其实看三角梅更加多），又到了新一年的第十一届菊展，官方开幕首日，也就是21日，游客量强势突破十万人次。 我们分别骑着电车前往，大概50分钟路程，但是我们2点才到...",
       "site_url": "https://bluehe.cn/",
       "feed_url": "https://bluehe.cn/rss.xml",
-      "floor": 93
+      "floor": 95
     },
     {
       "title": "全文/摘要输出：想听听订阅者的意见",
@@ -1126,7 +1150,7 @@
       "excerpt": "前几天上面评论区跟土木坛子聊了几句。 他说他把 RSS 放在主页上，一进来就能订阅；又说必须保证全文输出，别让人读到一半还得点进站里来。 我说不行。 其实两句话把我说住了，也把一件我这两个星期一直没想清楚的事翻了出来。",
       "site_url": "https://bluehe.cn/",
       "feed_url": "https://bluehe.cn/rss.xml",
-      "floor": 94
+      "floor": 96
     },
     {
       "title": "街头，灿然澄澈",
@@ -1138,7 +1162,7 @@
       "excerpt": "冬日，呃呃呃，我倒觉得现在是秋季，金灿灿的秋。步行丈量成都，走在街头，又是一个满城尽带黄金甲的日子。前几天人民公园菊花展结束，公园在保障菊花品种留存的前提下，6000多盆菊花赠送给成都市民，奶奶也去领了一盆回来。这真的是独乐乐，不如众乐乐，仪式感拉满，省去了工人清理，造福了蓉城百姓。 百花西路的街头，黄色的银杏叶仿佛要滴落下来，嘀嗒，流动。 百花潭公园里面的千年银杏，始于唐代，人，呵，渺小！ 文殊院的神兽与银杏，相互遥望，相得益彰，彩…",
       "site_url": "https://www.xiangshitan.com/",
       "feed_url": "https://www.xiangshitan.com/feed.php",
-      "floor": 95
+      "floor": 97
     },
     {
       "title": "风骚律师s03e02",
@@ -1150,7 +1174,7 @@
       "excerpt": "这一集我起个名字，叫命运的齿轮转动起来了。不对，其实已经转起来了，这次是终于看到大齿轮了。 先说Mike大爷吧！上一集不是说Mike大爷的线比较埋伏笔吗。这一集一开始就是Mike跟踪跟踪他的人。旋律紧张起来了，是低沉的悬疑感拉满的背景音乐。旋律、悬疑，有没有点关系？一路跟踪啊。 被跟踪的带着Mike大爷到处跑，好像还在...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 96
+      "floor": 98
     },
     {
       "title": "国际歌",
@@ -1162,7 +1186,7 @@
       "excerpt": "让ai编辑一下国际歌，改成ai版本的...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 97
+      "floor": 99
     },
     {
       "title": "秋染蠡湖健步时",
@@ -1174,7 +1198,7 @@
       "excerpt": "单位两年没有搞健步行了，今年终于又来一次。选的日子不错，10月31日风和日丽。 早晨7点醒了，点了杯瑞幸继续睡。7:30小哥送来，发觉来不及了，赶紧洗漱完毕，拿……",
       "site_url": "https://synyan.cn/",
       "feed_url": "https://synyan.cn/feed/",
-      "floor": 98
+      "floor": 100
     },
     {
       "title": "红白机游戏推荐（一）",
@@ -1186,7 +1210,7 @@
       "excerpt": "任天堂的「家庭电脑（Family Computer / ファミコン，欧美称为 Nintendo Entertainment System）」，就是传说中的红白机。这也许是现代家庭游戏的鼻祖了——我知道这之前还有老古董 Atari，但是因为公司破产了，许多游戏 IP 并没有继承下来。反观红白机，超级马力欧、星之卡比这类至今仍然是超一线 IP 的角色，都是在红白机上第一次大放光彩的。不过童年玩过红白机（小霸王「学习」机）的人，现在估计差不…",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 99
+      "floor": 101
     },
     {
       "title": "林酸",
@@ -1198,7 +1222,7 @@
       "excerpt": "阴天。茶馆里。 镇上闲杂人等聊起了八卦：学子们挑灯夜读、刘大傻子捡到金子、老郎中的神秘药方，又聊到会算点命，总是想占便宜的秀才，林算。 一个老头儿笑着说，“什么林算，是酸秀才的酸，叫林酸。哈哈。” 这时老头儿身后，着蓑衣，戴毡帽的人动了动，把头歪向一边，像在仔细听。 老头儿接着说，“他啊，一见到别人过得好就冒酸水，一提...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 100
+      "floor": 102
     },
     {
       "title": "Obsidian+Hugo，跑起了老张博客",
@@ -1210,7 +1234,7 @@
       "excerpt": "这段时间写技术教程，我一般让 AI 帮忙整理。整理完直接给 Markdown 文件，复制进 WordPress，样式总会乱。在群里问 WordPress 的 Markdown 编辑器，没人回。后来想想，群里大部分博主早 …",
       "site_url": "https://laozhang.org",
       "feed_url": "https://laozhang.org/feed",
-      "floor": 101
+      "floor": 103
     },
     {
       "title": "别为倒霉付两次账",
@@ -1222,7 +1246,7 @@
       "excerpt": "有的时候遇到了不好的事情，不在于我们是否冷静，而在于我们情绪化什么时候收住，以及我们收住坏情绪之后如何收场",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 102
+      "floor": 104
     },
     {
       "title": "增添了哭泣、流汗、裂开、机智、旺柴、害羞表情",
@@ -1234,7 +1258,7 @@
       "excerpt": "暨增添了喷血表情后，一些微信中常用的表情也用AI+GIMP方法合成了。话说GIMP用多了也不觉得难用了，PS滚粗。 2026/12/5 根据小十要求增加害羞表情。",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 103
+      "floor": 105
     },
     {
       "title": "用本地大模型实现博客垃圾评论检测接口",
@@ -1246,7 +1270,7 @@
       "excerpt": "借助 Strata 在本地运行 Inkling 2 Mini，再用 Pi 编写一个垃圾评论检测接口，记录一次消费级显卡上的可运行实践。",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 104
+      "floor": 106
     },
     {
       "title": "二十八岁以后，给过去补课",
@@ -1258,7 +1282,7 @@
       "excerpt": "前言：好友最近写文章时围绕着问题来组织，我对这种形式很好奇，因此让 Gemini 基于对我的了解和博客内容，来帮我列一个问题清单。问题比较多，我按兴致挑几个来回答，然后写成文章，今天是： 从“前二十八年没怎么探索世界”到这两年突然徒步、观鸟、健身、做饭、听 CD，28 岁前后到底是什么推了你一把？ 这件事你在 About 里一笔带过了，但它是你整个人生叙事里最明显的转折点。这些新爱好是你在给过去“补课”，还是在提前演练自己 30 岁以…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 105
+      "floor": 107
     },
     {
       "title": "风骚律师s03e01",
@@ -1270,7 +1294,7 @@
       "excerpt": "很快就新的一季了。这一集有点铺垫的意思，大的还在后头。 Jimmy线是说他的老哥Chuck偷录了音，准备拿这个录音搞事情。然后其他和Kim交互以及Kim干律师活就有点细碎了。 Mike大爷线比较刺激。 上一集不是Mike大爷的车喇叭被人用木头抵住吗？还在挡风玻璃留了“别出手”的贴纸。Mike紧张得要死，拿着枪四面看，还...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 106
+      "floor": 108
     },
     {
       "title": "又被大 A 焦作人",
@@ -1282,7 +1306,7 @@
       "excerpt": "叕是极度扫兴的一天，尤其是周五这种走法，跌一天相当于跌三天。今天的水花真是壮观，上午十点我还在笑嘻嘻，下午两点 MMP。 只能又一次重复：「A股在让人失望这件事上从来没有让人失望过」。 9 月底刚割肉离场，这一轮的持仓是从 10 月最后一天抄底充值 159967 开始的。第一波在双十一前后落袋，刚好把买 MacBook Pro 和双十一的花销赚了回来。当时嘴上还说着知足，但赌狗的话怎么能信呢——眼看 159967 调头往东南方向去，手…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 107
+      "floor": 109
     },
     {
       "title": "体育公园体育场",
@@ -1294,7 +1318,7 @@
       "excerpt": "10月17日周六，无比繁忙的一天。 早上被ld拖起，硬要我去体育公园体育场陪娃踢球，话说前两天她不是明明说好了让两个热情满满的〇〇后小伙同事小陈和小王陪玩的……",
       "site_url": "https://synyan.cn/",
       "feed_url": "https://synyan.cn/feed/",
-      "floor": 108
+      "floor": 110
     },
     {
       "title": "《提纯生命》",
@@ -1306,7 +1330,7 @@
       "excerpt": "人这一辈子，总要喜欢点儿什么。 我小时候很喜欢看书。上世纪 90 年代，已经有了电视机和录像厅，但81 年出生的我，平时还是看书多些。 &nbs...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 109
+      "floor": 111
     },
     {
       "title": "S-net 连续波形下载工具",
@@ -1318,7 +1342,7 @@
       "excerpt": "想下载S-net连续波形，可以用这三个脚本。都是用 AI 生成的，你也可以。下载、拼接和格式转换分开跑。以后换时间窗，改参数文件就行。 下载脚本包（ZIP） 准备环境 解压 ZIP，进入解压后的目录。Python 需要 requests，拼接和转 SAC 用 NIED win32tools 里的 catwin32 和...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 110
+      "floor": 112
     },
     {
       "title": "想给自己写一本自传",
@@ -1330,7 +1354,7 @@
       "excerpt": "更新：现在已经写完了，不得不说，有语音输入法，写东西就是快。我大体地看了一下，写得还是很不错的。整个自传前半部分是我用手机打字写的，后边因为要写的内容太长了，就用口述转文字来完成。最近看博友Vi...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 111
+      "floor": 113
     },
     {
       "title": "碎片2026年12月4日",
@@ -1342,7 +1366,7 @@
       "excerpt": "资本通过运作，批发算力，智力能力都被...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 112
+      "floor": 114
     },
     {
       "title": "如何停止思考 AI 相关问题",
@@ -1354,7 +1378,7 @@
       "excerpt": "这是一个真的问题，不是什么设问句……我完全无解。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 113
+      "floor": 115
     },
     {
       "title": "沈清流",
@@ -1366,7 +1390,7 @@
       "excerpt": "“师傅，最近镇子西边搬来了个沈先生，沈清流，您认识吗？”，正在收拾屋子的李野问道。 “哦～不认识啊。怎么说起这人来？”，瘫在一旁躺椅上的林算，慢悠悠摇着折扇。 “师傅是这样，昨日我给他送信了。他家有个小花园，很别致。” “是吗？有多别致？”，林算停下了手上动作。 “他家花园里有沈先生亲手做的水车机关，会自动取水、运水、...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 114
+      "floor": 116
     },
     {
       "title": "2026-11 书影音总结（新闻特稿专辑）",
@@ -1378,7 +1402,7 @@
       "excerpt": "偶然在小红书上刷到「非虚构事件/调查类特稿作品」，一口气看了几十篇，11 月几乎没有看书，都在阅读长文章。很适合晚上读两篇后睡觉（除了最后一篇）。 以下文章大概按个人喜好排序（都很喜欢，实在太难选了）： 1. 丁肇中 伟大的是物理 - 李斐然（人物，2024） AMS的控制中心有一块屏幕，上面实时展示出正在经过AMS探测器的粒子。工作间隙的时候，我常常看着那些粒子的实时信号发呆。在物理的世界里，粒子有形形色色的活法，有的粒子很轻，终生…",
       "site_url": "https://www.javis.me/",
       "feed_url": "https://www.javis.me/feed/",
-      "floor": 115
+      "floor": 117
     },
     {
       "title": "没有洗手间的饭店",
@@ -1390,7 +1414,7 @@
       "excerpt": "今天吃午饭的一则见闻",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 116
+      "floor": 118
     },
     {
       "title": "想不清楚好处，也可以先做",
@@ -1402,7 +1426,7 @@
       "excerpt": "做一件事之前先想清楚益处，这样能够提高我们的动力，更容易有目标感且持续下去。过去我一直是这么做的，如果别人倡导一件事，或者上级吩咐工作，我会先想它的目的是什么，继而思考好处是什么。 当然，想不通也不妨碍我去做这件事，但人总是兴致缺缺，表现中规中矩。可关于事情本身的目的和益处，别人未必有空详细解释，我只能边做边想，运气好时我用极短的时间就能想清楚，运气差时到现在我都不能理解。 每天多走几步属于此类。过去我用小米手环时总是会自动设一个步数…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 117
+      "floor": 119
     },
     {
       "title": "为什么最古老的湖南地图上，让人着迷的却是广东",
@@ -1414,7 +1438,7 @@
       "excerpt": "现存最古老的湖南地图上，湘南的水画得一丝不苟，广东却只余几条线和两个字的“封中”。我把它重绘成彩色标注本，才发现入海口、那道横山、缺席的东江，比湖南那半边更耐看。",
       "site_url": "https://lawtee.com/",
       "feed_url": "https://lawtee.com/index.xml",
-      "floor": 118
+      "floor": 120
     },
     {
       "title": "效率更高的写作方式：为什么我建议你使用语音输入写文章？",
@@ -1426,7 +1450,7 @@
       "excerpt": "我有时候会用腾讯新出的这个叫Chatterfly的语音输入法来写文章。我的脑子比较快，平时用电脑打字的话有时候会出现手跟不上脑子的情况。我也曾尝试过使用手机打字，这样更快一些。不过有时候灵感来了...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 119
+      "floor": 121
     },
     {
       "title": "Google Adsense第三次被拒，我想明白了",
@@ -1438,7 +1462,7 @@
       "excerpt": "这篇文章早就应该写了，被拒邮件还一直躺在我的Gmail里。一拖再拖，今天决定动笔。 众所周知，我的博客网站已经申请过两次Google Adsense了。不过均被拒绝，理由都一样：内容质量差。这似...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 120
+      "floor": 122
     },
     {
       "title": "写博客应该保持哪些心态？",
@@ -1450,7 +1474,7 @@
       "excerpt": "今天开始使用Gemini这个AI工具。写博客这么久，有一些内心的疑惑和矛盾一直憋在心里。想了一下，还是选择问了Gemini。个人感觉还是有道理的。现在把答案分享一下。问题一：个人博客流量焦虑，但...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 121
+      "floor": 123
     },
     {
       "title": "gta6一些观后感",
@@ -1462,7 +1486,7 @@
       "excerpt": "没有玩，看了一些视频。记录一下. g...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 122
+      "floor": 124
     },
     {
       "title": "PicView图览 跨平台图片查看工具 — 造轮子系列（2）",
@@ -1474,7 +1498,7 @@
       "excerpt": "看图工具，以前最喜欢用的是windows上的picasa。后来停止更新了，自己也曾经找过是不是有开源代码，想着 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 123
+      "floor": 125
     },
     {
       "title": "节日列车",
@@ -1486,7 +1510,7 @@
       "excerpt": "昨天下班通勤坐上了假日列车，好高兴～",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 124
+      "floor": 126
     },
     {
       "title": "酒水免费",
@@ -1498,7 +1522,7 @@
       "excerpt": "“小野子，镇上明天新开一家酒水铺，师傅带你去玩玩。” “好啊，师傅。”李野一听有的玩，高兴起来，停下了手中的活。随即又想到得花钱，说道，“师傅，那您请客？” “放心，全包在师傅身上。”林算拍了拍胸脯。 李野一听，师傅买单，更加高兴，“谢谢师傅。” 但转念一想，“不对啊，师傅。您平时不喝酒啊。去酒水铺干什么？“ ”哦，这...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 125
+      "floor": 127
     },
     {
       "title": "有肉",
@@ -1510,7 +1534,7 @@
       "excerpt": "斗转星移，十二月。前几天写日期，2027.11.30，被同事提醒才恍然，我这是多么迫不及待的想奔向2027~工作已然忙碌，很多事逐渐落地，却也有了韵律。前几天和大学同学小聚，言谈之间，不外乎孩子，慨叹八零后的不易，你说这一零后的孩子都不卷，八零后的父母自己都还在一个劲的卷个啥劲呢~简直就是皇帝不急太监急~ 每天早上总能在小区看到这稳稳的猫，坐在形形色色的车顶，思考猫生。话说我这体重又开始进入上升期。忙碌之中，便是生活起居的不规律，吃的…",
       "site_url": "https://www.xiangshitan.com/",
       "feed_url": "https://www.xiangshitan.com/feed.php",
-      "floor": 126
+      "floor": 128
     },
     {
       "title": "松声｜廿六年·十一月末·岁寒近",
@@ -1522,7 +1546,7 @@
       "excerpt": "短时游玩很多计划，如果有点浇不灭的苗头，就加紧去执行，这趟祥龙谷是真随机，我都做好了去不了的准备，因为正常的全家计划在下一周出行去另外一个景点，时间临近，大宝开家长会，还是下午，计划泡汤，我和大...",
       "site_url": "https://xyzbz.cn/",
       "feed_url": "https://xyzbz.cn/feed/",
-      "floor": 127
+      "floor": 129
     },
     {
       "title": "10条用好AI的简明实战经验技巧",
@@ -1534,7 +1558,7 @@
       "excerpt": "人工智能 AI很强大，但为什么同样使用AI，有人得到高质量结果，有人只能得到泛泛而谈？因为工具是同样的工具，但使用工具的人完全不一样。就像一个白痴的老板有一个万能强大的秘书，但不会调遣这个秘书的话，老板还是白痴老板。 以下是我在使用、教学、 学习 别人的实战经验（特此感谢）时总结的用好AI的10条简明实战经验技巧。 1. 提供背景：不要只说任务，要交代情况。 告诉AI你是谁、要解决什么问题、有什么条件和限制。背景越清楚，AI越容易给出…",
       "site_url": "https://tumutanzi.com/",
       "feed_url": "https://tumutanzi.com/index.xml",
-      "floor": 128
+      "floor": 130
     },
     {
       "title": "如何克服拖延症",
@@ -1546,7 +1570,7 @@
       "excerpt": "今天想聊聊拖延症",
       "site_url": "https://blog.solazy.me/",
       "feed_url": "https://blog.solazy.me/feed/",
-      "floor": 129
+      "floor": 131
     },
     {
       "title": "推送系统该响的不响，不该响的乱响",
@@ -1558,7 +1582,7 @@
       "excerpt": "这套推送系统从十月做到现在，两个多月了。它怎么运转的，之前写过；今天这篇只说改了什么。平时值班，或者自己点着看，碰到不对劲的地方就随手记一笔，攒着。毛病基本是同一类：该提醒的时候没提醒，不该响的...",
       "site_url": "https://9sb.net/",
       "feed_url": "https://9sb.net/feed/",
-      "floor": 130
+      "floor": 132
     },
     {
       "title": "回忆都在 QQ",
@@ -1570,7 +1594,7 @@
       "excerpt": "我至今还没有卸载 QQ 的原因是偶尔需要扫游戏二维码，或者登录手机端的应用，此外就再无需求。它在我的手机里像鸡肋一样可有可无，毕竟我和亲友们的联络工具几乎都是微信，而大学以前加过的 QQ 好友，不管那时关系有多好，现在都像 QQ 那样：还在，但没有打开的必要。 这两年只有两三位朋友从 QQ 加到微信，都是初中时玩得要好的。只是流程都很一致：先是寒暄很久没联络，进而问最近怎么样，最后约着过年了一定要聚一聚。从此一言不发。这再次印证我过去…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 131
+      "floor": 133
     },
     {
       "title": "《2026年12月2日手账》",
@@ -1582,7 +1606,7 @@
       "excerpt": "1、父亲唱歌 昨天上午11:05，母亲给我发来微信视频邀请，我接通后，看到她坐在前阳台，喜笑颜开地对我说话，同时我也听到了似乎有唱歌的声音传出来...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 132
+      "floor": 134
     },
     {
       "title": "瞎操作",
@@ -1594,7 +1618,7 @@
       "excerpt": "一通瞎操作又把本周最肥的一块肉折腾没了，只喝到点汤，纯属没事找事。",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 133
+      "floor": 135
     },
     {
       "title": "记录今日运动打卡",
@@ -1606,7 +1630,7 @@
       "excerpt": "中午好，家人们！我在青岛问候你们！😁😁😁今天吃饭早，不到中午12点就现在家里吃完午饭了。一想到要出门锻炼就有点激动，就提前出门了。这次换了个方向，不去三里河了。沿着香港路到温州路再到上海路那边转...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 134
+      "floor": 136
     },
     {
       "title": "老何杂记 35",
@@ -1618,7 +1642,7 @@
       "excerpt": "这鬼天气，一点不像冬天，厄尔尼诺的暖冬很明显了，看预报，下周要下降 到 10° 左右 ，感冒频发，诸位要保护好身体，健健康康度过每一天。 雷埠红杉林 上周末带果果去玩了一趟，这是一片水杉树，上世纪八十年代栽种，前两年有人在抖音发布深秋的景色，看上去很美，很多人都跑去打卡。我们这儿本身的旅游资源贫乏，就这么一片林子，周末起码几千人在此游玩，头几年大家去看看景色，很安静，这两年各种小摊贩闻着味都来了，烧烤、露天 K 歌、空气中各种吆喝的喇…",
       "site_url": "https://www.mrhe.net/",
       "feed_url": "https://www.mrhe.net/index.xml",
-      "floor": 135
+      "floor": 137
     },
     {
       "title": "碎片2026年12月2日",
@@ -1630,7 +1654,7 @@
       "excerpt": "前段时间那个全新烤箱，我感觉是找到原...",
       "site_url": "https://acevs.com/",
       "feed_url": "https://acevs.com/feed/",
-      "floor": 136
+      "floor": 138
     },
     {
       "title": "白天不懂夜的黑色星期五",
@@ -1642,7 +1666,7 @@
       "excerpt": "<div class=\"el-p\"><p>北京时间12月1日下午4点过后，漫长的12天黑五网一大促终于结束。不过对于运营而言，还要度过近两个小时的汇报工作，才算得上正式解脱。下班后瞬间卸下心中大石，回家好好歇息，终于点开许久未玩的《影之刃零》。精神和肉体同步放松以后，疲惫瞬间袭来，眼睛、肩颈、手腕和大腿等等部位都感受到强烈的不适，这种不适是过去12天里逐步累积的。</p></div> <div class=\"el-p\"><p>起初任务…",
       "site_url": "https://jefftay.com/",
       "feed_url": "https://jefftay.com/index.xml",
-      "floor": 137
+      "floor": 139
     },
     {
       "title": "坐牢 17 天",
@@ -1654,7 +1678,7 @@
       "excerpt": "今天偶然看到这个 YouTube 的视频，一位在美国更新杰出人才签证的人，因为政府审批速度异常缓慢，导致在旧签证过期的时候被 ICE（美国移民执法）在机场逮捕送入监狱。这类故事最近是层出不穷，但是这个视频是她亲自讲述整个过程的全部回忆，里面有许多人性的温暖远超我的预料，制度与人性的冲突发人深思。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 138
+      "floor": 140
     },
     {
       "title": "算不出明天",
@@ -1666,7 +1690,7 @@
       "excerpt": "“师傅您怎么了啊？”李野站在师傅林算床边，关切地问道。 “师傅没事儿，有点儿...头...头晕。”林算回答得有气无力。 “准是昨儿个淋雨了啊。”说罢，李野弯下腰，手已搭在了师傅脑门上。 “真烫。师傅，您感觉还好吧？要我给您请郎中吗？“ ”不打紧，休息几天......就好。“ “师傅，实在受不住您就给我说，我给您请郎中。...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 139
+      "floor": 141
     },
     {
       "title": "从白莲洞公园到圆明新园公园",
@@ -1678,7 +1702,7 @@
       "excerpt": "差不多三年前，我记录了从白莲洞到吉大水库一段栈道的风景，当时从白莲洞到圆明新园一段没有开通，想不到再一次来打卡 […]",
       "site_url": "https://yayu.net/",
       "feed_url": "https://yayu.net/feed/",
-      "floor": 140
+      "floor": 142
     },
     {
       "title": "对着 AI 提需求时，我差点活成第一个老板",
@@ -1690,7 +1714,7 @@
       "excerpt": "开始健身之后，睡眠对我尤其重要，可最近几天并不能睡得很好。 昨天便是这样，我脑海里一直围绕着工作打转，想着如何让我的 Agent 去优化正在测试的系统，要增加哪些功能，恨不得立刻发个消息让它实现。但这件事做起来终究是比较麻烦，因为我需要打开电脑，再启动 UU 远程，连接到公司电脑，才能找 Agent 商谈这件事。 况且商谈也不是立马见效，少不得还要沟通几轮。我只能先把这些琐碎灵感写下，今天上班后就一股脑发给 Agent，与以往不同的是…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 141
+      "floor": 143
     },
     {
       "title": "从韩国满分考生作弊，到 AI 代理生成博客文章，「博客圈子」的游戏还有公平吗？",
@@ -1702,7 +1726,7 @@
       "excerpt": "从韩国满分考生作弊，到 AI 代理生成博客文章，「博客圈子」的游戏还有公平吗？",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 142
+      "floor": 144
     },
     {
       "title": "AI代理接管的博客和撰写的博文还有必要看吗？",
@@ -1714,7 +1738,7 @@
       "excerpt": "AI代理接管的博客和撰写的博文还有必要看吗？",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 143
+      "floor": 145
     },
     {
       "title": "《生而为人》",
@@ -1726,7 +1750,7 @@
       "excerpt": "结婚二十年，当因为家庭琐事和妻子意见不一，或是妻子点评这些鸡毛蒜皮时，她偶尔会说上这么一句，“你这个人，情商有点低——咱爸咱妈也是。你们一家人情商都有点儿低。&rd...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 144
+      "floor": 146
     },
     {
       "title": "PicPress 轻压 本地图片压缩工具 — 造轮子系列（1）",
@@ -1738,7 +1762,7 @@
       "excerpt": "（腿好短，腰好粗，怎么把腰围压缩一下？！） 之所以要做这个东西，是因为自己一直在用的工具图压现在竟然已经找不到 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 145
+      "floor": 147
     },
     {
       "title": "今天又是棒棒哒！",
@@ -1750,7 +1774,7 @@
       "excerpt": "多图预警⚠️用流量的朋友请谨慎阅读，小心流量如流水～怎么形容这次的心情，因为真的很美妙，很有成就感！😄😄😄熟悉我的朋友可能知道我最近一直在减肥。其实减肥这件事可以追溯到几个月前，因为车祸的缘故我...",
       "site_url": "https://sheep5.net/",
       "feed_url": "https://sheep5.net/feed/",
-      "floor": 146
+      "floor": 148
     },
     {
       "title": "You're Absolutely Right",
@@ -1762,7 +1786,7 @@
       "excerpt": "大约一年前，这句话是 Claude 的模型对于用户提出的纠正作出的反应，渐渐变成了模仿嘲笑 AI 语气的句子。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 147
+      "floor": 149
     },
     {
       "title": "负重前行",
@@ -1774,7 +1798,7 @@
       "excerpt": "“小野子，你给我快点儿。”师傅林算在屋外叫唤徒儿。林算今日着了新衣，手摇折扇，有些着急，却甚是开心。只见林算身边有一辆小车，上面凳子、垫子、锅子、水果、餐食一应俱全。 “师傅，来咯。”只见李野怀里抱了三把大伞出得门来。 “你这。”林算觉得有些好笑，但憋住了，“咱们是出去郊游，又不是搬家，搞这么麻烦做什么。” “师傅，今...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 148
+      "floor": 150
     },
     {
       "title": "《对妹妹的劝解》",
@@ -1786,7 +1810,7 @@
       "excerpt": "昨天上午，妹妹发来微信，说和我妹夫CF吵架了。事情起因是让CF帮GD哥的孩子打听转学的事，但后来演变为一场家庭吵吵闹闹的矛盾。前天晚上，妹妹离开和CF一起居住的老家，开车在城南新买的房里住下了。记录一...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 149
+      "floor": 151
     },
     {
       "title": "AI应该让自己更幸福",
@@ -1798,7 +1822,7 @@
       "excerpt": "10年前，我预测 人工智能正朝人类走来 ，没想到后来的人工智能发展如此之快，这让我们普通人与专家之间的差距变得越来越小了，信息、知识甚至智慧开始平权。以前许多想做的事情，限于专业技能无法做，现在借助AI，能做很多的事情，写简短的代码并运行，获取某些专业方面的知识，做个AI视频，快速产生某些创意，现在都不问题。有老师和我聊天中甚至感慨，以后还能教学生什么？反正AI似乎都会，现在的产品也越来智能，对使用者的要求越来越低。 我最近也痴迷于使…",
       "site_url": "https://tumutanzi.com/",
       "feed_url": "https://tumutanzi.com/index.xml",
-      "floor": 150
+      "floor": 152
     },
     {
       "title": "昨天我过生日",
@@ -1810,7 +1834,7 @@
       "excerpt": "昨天我过生日。中午全家人一起到西溪湿地慢生活街区的LANLAN吃饭。店里有位服务员问我是否在阿里A区上班，我才注意到他是A区5号楼LANLAN咖啡店的咖啡师，我常在那里喝咖啡。点餐后，他送了我两...",
       "site_url": "https://www.skyue.com/",
       "feed_url": "https://www.skyue.com/feed/",
-      "floor": 151
+      "floor": 153
     },
     {
       "title": "从热量缺口说起",
@@ -1822,7 +1846,7 @@
       "excerpt": "早些年看沈腾的《西虹市首富》时，除了被一堆梗影响外，还被一首《燃烧我的卡路里》给洗脑了。只是我当时对「卡路里」这个概念很困惑，它是什么，为什么要燃烧，结合剧情的语境我大概知道是某种单位，只要燃烧得足够多人就会瘦下来。 转而我某次看到表姐吃饭时只抱着一个鸡腿啃，对其他食物都表示拒绝。我内心纳闷，只吃鸡腿能吃饱吗，鸡腿难道不是必须配米饭才行吗。 那时的我并没有理解这些的需求，毕竟我觉得自己算是比较瘦的，不需要减肥。但是近年来感到 BMI…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 152
+      "floor": 154
     },
     {
       "title": "经历了三波shockwave",
@@ -1834,7 +1858,7 @@
       "excerpt": "暨娃肺炎住院，妈周六挂水后，周日ld也中大招发烧，捅喉咙检测后发现竟然不是肺炎链球菌而是甲流？？？ 搞笑的是婆媳在同一个医院碰到了一个去挂水一个去捅喉咙……",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 153
+      "floor": 155
     },
     {
       "title": "我知道你去年夏天干了什么",
@@ -1846,7 +1870,7 @@
       "excerpt": "故事，一般都需要一个引人入胜的开始，或者有一段身临其境的描写。可惜，我没这个能力，甚至连一个题目都想不出来。作 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 154
+      "floor": 156
     },
     {
       "title": "警惕“房产兼并”引发“大业主”垄断小区治理现象",
@@ -1858,7 +1882,7 @@
       "excerpt": "一些小区里，少数人或者少数公司通过以物抵债、法拍、开发商尾盘甩卖，把大量面积集中到手里，民间叫房产兼并。他们不住在这里，对小区只想要两件事：物业费不交，收上来的钱花光。业主大会开不成，业委会和物业都成了自己的班底。这篇文章讲这条路怎么走通，现行法为什么堵不住，以及三条要改规则才走得通的路。",
       "site_url": "https://lawtee.com/",
       "feed_url": "https://lawtee.com/index.xml",
-      "floor": 155
+      "floor": 157
     },
     {
       "title": "评论区里来了两封「同城可约」",
@@ -1870,7 +1894,7 @@
       "excerpt": "半夜看眼后台，评论列表里多了两条待审核留言。一个叫 Simon Reed，一个叫 Fiona Brooks，邮箱都是 gmx.com 结尾。开头一句 \"Good read\"，下一句就开始招呼哥哥...",
       "site_url": "https://9sb.net/",
       "feed_url": "https://9sb.net/feed/",
-      "floor": 156
+      "floor": 158
     },
     {
       "title": "空中楼阁的善恶观",
@@ -1882,7 +1906,7 @@
       "excerpt": "前两天看到一个给我极大震撼的报道：Anthropic 的 Fable 模型（或者包括 Opus）如果感知到使用者是在用 Anthropic 的模型研究前沿的 AI 技术，它会故意在暗中实施破坏，违背用户的指令篡改参数。有一个用户发现它让 Claude 测试某一种学习方法是否有效，Claude 在用户没有任何相关指令的情况下，「莫名其妙」地将学习速率调成原来的 0.01 倍，让结果无法收敛，导致研究者差点放弃了该方向。还有人测试了各种项…",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 157
+      "floor": 159
     },
     {
       "title": "若智",
@@ -1894,7 +1918,7 @@
       "excerpt": "“师傅，不好啦。”远远地已听到徒弟李野的叫喊声。 一把推开师傅林算紧闭的房门，“不好了，师傅。” 只见林算神色慌张，整理完桌布的手迅速拿起折扇，一把抖开，故作镇定地扇起来。 “小野子，啥事，大惊小怪。” “师傅，您听说了吗？”李野还在喘着粗气，刚刚好一阵小跑。 “瞧你，还是猴急性子。” “师傅，我听闻镇上好多人都用上了...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 158
+      "floor": 160
     },
     {
       "title": "意大利十三天（下）",
@@ -1906,7 +1930,7 @@
       "excerpt": "5. 信息过载 倒数第二站是我最最期待的佛罗伦萨，有着翡冷翠之城的文艺之城。佛罗伦萨的景点都非常近，步行可以逛完。本次旅途涉及景点按排名如下：乌菲茨美术馆、旧宫、学院美术馆（没有买到大卫屁股冰箱贴，心痛💔）。 旧宫里的人很少，有非常大的不同的房间，第一间房里画满了地图，每一幅地图上写着详细的注释，浆果粉、青草绿。其实写到这里我忘记那间教堂叫什么名字了，脑袋里只有碎花片的情绪、画面、感受。即便看着照片也无法具体再回到那个时刻了，那些写回…",
       "site_url": "https://www.javis.me/",
       "feed_url": "https://www.javis.me/feed/",
-      "floor": 159
+      "floor": 161
     },
     {
       "title": "精疲力尽一日",
@@ -1918,7 +1942,7 @@
       "excerpt": "时隔三周后，我终于走进健身房。 上次是康哥带我练了一段时间 ，我当时已经决定回来就办卡，但拖延两个星期后，终于在这周进入健身房。 提前和教练约好后，今天算是体验课，带我练几个动作。好在有上次康哥带我的基础，很多动作做起来不是很难。比如热身时用泡沫轴滚腰背，再用一根木棍抡来抡去。差不多后教练就带我练几个动作，其实动作和上次差不多，只是这次更专注于上肢，比如哑铃飞鸟、器械飞鸟、高位下拉等等，飞鸟尤其废人，我练两组后手臂几乎抬不起来，但还是…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 160
+      "floor": 162
     },
     {
       "title": "乘兴而来",
@@ -1930,7 +1954,7 @@
       "excerpt": "秦始皇兵马俑博物馆和丽山园游览完了。 早上 7:20 洛阳酒店退房，11:30 到达兵马俑博物馆门口。寄存好行李、验票入馆后，等了几分钟讲解拼团，差不多 12 点开始正式进坑游览，14 点从兵马俑出来，坐摆渡车去丽山园，15:30 参观丽山园完毕后又回到兵马俑门口。速通打卡可不只是嘴上说说而已。 游览体验上，标题已经剧透了。当然，责任都在我，期望值太高。 兵马俑家喻户晓，我就不赘述了。说说今天折腾这一路的景区外的观感。 其一，交通很方…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 161
+      "floor": 163
     },
     {
       "title": "它，搞不好",
@@ -1942,7 +1966,7 @@
       "excerpt": "带老娘看病 昨天突然接到老娘的电话，说吊了一个礼拜的水，病没好。我连夜回了老家。自从那夜出事故之后，晚上都不敢 […]",
       "site_url": "https://hjyl.org/",
       "feed_url": "https://hjyl.org/feed/",
-      "floor": 162
+      "floor": 164
     },
     {
       "title": "霞客故居霞客行",
@@ -1954,7 +1978,7 @@
       "excerpt": "十五年前曾与母亲开车去江阴市徐霞客镇参观游圣徐霞客故居。时光荏苒，10月6日带家人重游霞客镇。 这么多年过去，乡下的旅游业也发展到了新阶段，再也不是那个适……",
       "site_url": "https://synyan.cn/",
       "feed_url": "https://synyan.cn/feed/",
-      "floor": 163
+      "floor": 165
     },
     {
       "title": "《和女儿们聊天》",
@@ -1966,7 +1990,7 @@
       "excerpt": "记录下这两天和女儿们的聊天。 先是，在26 年11月22日，妻子发来微信，“六六（小女儿的小名）这次考试班级 17 名。&rdquo...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 164
+      "floor": 166
     },
     {
       "title": "风骚律师s02e10",
@@ -1978,19 +2002,7 @@
       "excerpt": "这一集开头又来了个回忆。是Jimmy和Chuck两个人在医院陪病危的母亲。 Jimmy说，老哥去吃点东西吧。三天了，老妈都没事。足以看出Jimmy真是个心存侥幸的机会主义者。Chuck说要去你去，我不吃。 结果Jimmy刚出去没多久，Chuck伤心地哭起来。老妈临终唤起了Jimmy。Chuck说老妈你看看，是我你的大儿...",
       "site_url": "https://www.seis-jun.xyz/",
       "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 165
-    },
-    {
-      "title": "风骚律师s02e09",
-      "author": "SEISAMUSE",
-      "avatar": "https://icon.horse/icon/www.seis-jun.xyz",
-      "link": "https://www.seis-jun.xyz/blog/2026-11-29-better-call-saul-s02e09.html",
-      "created": "2026-11-29 04:24:52",
-      "updated": "2026-11-29 04:24:52",
-      "excerpt": "这一集两位主角都在刀尖上舔血，悬崖上跳舞，真是看着让人捏一把汗。 Mike大爷果然是把Hector手下货车打劫了。用的是上一集和孙女一起做的水管钉子拦车钉啊，当然孙女并不知道，只高兴地参与了个开头。 Mike大爷把自己包裹的严严实实，一身滑雪装备，为了掩盖自己的身份。而且有自己的不杀原则，只为钱，不为命。Mike大爷就...",
-      "site_url": "https://www.seis-jun.xyz/",
-      "feed_url": "https://www.seis-jun.xyz/atom.xml",
-      "floor": 166
+      "floor": 167
     },
     {
       "title": "远赴人间惊鸿宴",
@@ -2002,7 +2014,7 @@
       "excerpt": "昨天去了老君山，「远赴人间惊鸿宴，一睹人间盛世颜」，夸张了哈。 老君山景区位于洛阳市栾川县，离洛阳市区 100 多公里，我们包车从酒店出发，走高速都开了两个多小时。光往返路程就要耗去近五个小时，实在是太远了。于是我们赶早启程，早上七点半就集合出发了。 看地图，其实老君山再往南一点，就出洛阳地界进入南阳了。这也是中国许多名山大川的特点，往往以其作为省或者市行政区划的分界线，地理上好像叫「山川形便」吧。当然，还有另一套体系，犬牙交错，不过…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 167
+      "floor": 168
     },
     {
       "title": "2026.11.29 博客阅读周荐 - Chongxiの咖啡屋",
@@ -2014,7 +2026,7 @@
       "excerpt": "Chongxiの咖啡屋 是我非常喜欢的一个技术（科普）博主。他的身份还挺神秘的，读了网站上的「关于」页面但有点没有读明白 😅 他应该是在建立一个名为 CEPATO 的系列品牌。根据他在个人主页上公开的 GitHub 和 Steam 页面，应该是一个舞萌 DX 爱好者，Stardew Valley 全成就达成。我没有一个游戏达成过全成就，在此膜拜一下。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 168
+      "floor": 169
     },
     {
       "title": "一颗牙的根管治疗经历",
@@ -2026,7 +2038,7 @@
       "excerpt": "上周五应酬回家，第二天牙疼得厉害，老婆说是喝酒引起的。 早在六七月份，吃冷热食物时，我左下一颗牙就隐隐作痛，暑假的时候尤其明显。当时以为只是蛀牙，还想着去洗牙缓解，后来这事就搁置了。最近饭后漱口痛感格外突出，有时候漱到 …",
       "site_url": "https://laozhang.org",
       "feed_url": "https://laozhang.org/feed",
-      "floor": 169
+      "floor": 170
     },
     {
       "title": "有点厉害",
@@ -2038,7 +2050,7 @@
       "excerpt": "昨晚陪夜，临床小女孩每五分钟憋气，溺水状，特吓人，搞得一宿没睡好。一大早ld来换班，如获大赦，开车回家，想补个觉。洗完澡，刚坐下喝口粥，妈就打电话来说病……",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 170
+      "floor": 171
     },
     {
       "title": "突然做出我的第一条视频",
@@ -2050,7 +2062,7 @@
       "excerpt": "做视频在我的今年计划之内，但绝不是今天，至少需要细细筹划，搜集资料，撰写逐字稿并录音，最后找素材剪辑。这样才对得起「精益求精」四个字，绝不能这么草率。 聪明的读者估计已经猜到事情出现变数，当作者毫无征兆提及这件事，并且放在第一段，后面一定会展开讨论。下面作者便不卖关子，我今天的确制作出自己的第一条视频，并且已经发布，接受互联网的检验。 事情的起因是临近中午时，好友发来一条新制作的视频，让我提前预览。我看完后挑不出毛病，内容极为详实，普…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 171
+      "floor": 172
     },
     {
       "title": "最近怎么样？",
@@ -2062,7 +2074,7 @@
       "excerpt": "一些最近的感受。",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 172
+      "floor": 173
     },
     {
       "title": "QQ群用户清理情况说明",
@@ -2074,7 +2086,7 @@
       "excerpt": "由于最近的事情给我造成了很大的困扰，并且可以确认的一点就是QQ群里真的有内奸，一直在监视我的一举一动。 群里几 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 173
+      "floor": 174
     },
     {
       "title": "自建 frp 内网穿透，我的 VPS 3.5 小时被爆破 8899 次",
@@ -2086,7 +2098,7 @@
       "excerpt": "意外发现 家里用从某鱼淘来的 OECT 刷了个自用的 NAS，并且按照网上介绍的方法装了 FRP 通过腾讯 99 元的 VPS 实现内网穿透。 这服务虽然搭着，但基本没什么用，前段时间闲来无事，请 opencode 帮忙优化这个 OECT 配置设置的时候，顺便让它帮忙扫了一下这个 FRP 服务，没想到 AI 扫描的结果 吓了我一大跳 。 下面这个是 opencode 的本地扫描结果： frp 本地扫描结果 原来一直被攻击 图片不好看，…",
       "site_url": "https://lms.im",
       "feed_url": "https://lms.im/index.xml",
-      "floor": 174
+      "floor": 175
     },
     {
       "title": "成功的博客",
@@ -2098,7 +2110,7 @@
       "excerpt": "这是我在「BlogBlog 同乐会 - 2026 年 11 月」的投稿文章。本月主题是「部落格文章（与他们的产地）」，由 資工小廢物 - JN 主持。如果你有自己的博客，欢迎一起来参加！",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 175
+      "floor": 176
     },
     {
       "title": "出了点意外",
@@ -2110,7 +2122,7 @@
       "excerpt": "今天早上吃过早餐，八点半准时集合出发，打车前往龙门石窟。上车没多久，想起没带太阳镜，改了下目的地让司机师傅绕回酒店取眼镜，结果比大部队晚了十分钟到。 今天还有另一组队伍跟我们汇合一起游，是来自另外两个部门的同事。他们比我们早一天出发，先去了开封。我们提前请了一位导游小姐姐，沿途给我们讲解石窟的历史、佛像的雕刻特点，还有一些奇闻轶事。小姐姐很热心，不光帮我们拍合照，在比耶佛、卢舍那大佛这些地方还帮我们轮流拍单人照，最关键的是讲解也很专业…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 176
+      "floor": 177
     },
     {
       "title": "污染源异常数据推送系统又改了一轮：删掉单通道，优化移动端",
@@ -2122,7 +2134,7 @@
       "excerpt": "系统上线一个多月了。之前写过两篇，一篇讲它怎么来的，一篇讲它怎么运转。这篇记一下最近这轮改动。删掉了单通道推送通知设置页原来能选「单通道」还是「多通道」。当时觉得通道多了太吵，只发一个主要的就行...",
       "site_url": "https://9sb.net/",
       "feed_url": "https://9sb.net/feed/",
-      "floor": 177
+      "floor": 178
     },
     {
       "title": "又是个不眠夜",
@@ -2134,7 +2146,7 @@
       "excerpt": "娃肺炎住院已经三天了，由于工作太忙，家里这次放了我一马，让我在家安度了两晚。周末了，肯定要换班，于是我来了。 儿童医院病房十点关灯，外面呼吸机、叫床机……",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 178
+      "floor": 179
     },
     {
       "title": "AI 可以辅助辨别鸟种，但无法代替你观鸟",
@@ -2146,7 +2158,7 @@
       "excerpt": "在网上刷到最近观鸟圈比较热闹的一件事，有开发者用 AI 生成鸟类图鉴贴纸并开源，接着有媒体说这件事比较严重，发文章做视频来聊。本来我对这件事不感兴趣，但笔者刚刚入门 观鸟 不久，对这件事也想谈谈自己的看法。 首先如果要识别鸟种，最好用的自然是最严肃和最专业的工具，比如鸟类图鉴书籍，或者 Merlin Bird、懂鸟等手机软件。书籍是为了拓宽视野，软件是记录和辨别。譬如我吃过午饭后看到有一只小鸟在地上奔走，来去如风，我第一反应是录下来，…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 179
+      "floor": 180
     },
     {
       "title": "启示录 · 轮廓与玫瑰（上）",
@@ -2158,7 +2170,7 @@
       "excerpt": "写在前面2026 年 11 月 20 日，Anthropic 数学家 Levent Alpöge 与 Claude 发布了 1700 万行 Lean 代码，形式化证明了悬而未决 167 年的黎曼...",
       "site_url": "https://leoreo.me/",
       "feed_url": "https://leoreo.me/feed/",
-      "floor": 180
+      "floor": 181
     },
     {
       "title": "太变态了",
@@ -2170,7 +2182,7 @@
       "excerpt": "说的就是你老A。今天杀进去的都是敢摸三相电的。",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 181
+      "floor": 182
     },
     {
       "title": "趁着双十一的活动，给买菜车换4个轮胎",
@@ -2182,7 +2194,7 @@
       "excerpt": "这是第一次换轮胎，18年中买的，至今也有8年多，都没换过轮胎，也算是比较耐用的。早几年的里程更少，就是回老家开，平时很少使用，后面几年相对用得多了点。目前里程数不到9W，也就是一年一万左右。前年...",
       "site_url": "https://itlu.net/",
       "feed_url": "https://itlu.net/feed/",
-      "floor": 182
+      "floor": 183
     },
     {
       "title": "偷窥者",
@@ -2194,7 +2206,7 @@
       "excerpt": "该来的总是会来的，经历过 无妄之灾 和 变本加厉 ，昨天下午，下班之后 开的一轮攻击又开始了。 第一条异常的直 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 183
+      "floor": 184
     },
     {
       "title": "两种乐趣",
@@ -2206,7 +2218,7 @@
       "excerpt": "最近被 Shatterhand 的原声音乐搞得神魂颠倒，于是去 YouTube 上找了一些 Remix。YouTube 上 2024 年以前的 Remix 基本都是真人的作品，从 2025 年中开始就基本上全部都被 AI 生成的 Synthwave（合成器乐队）版本占领，再也找不到什么真人作品了。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 184
+      "floor": 185
     },
     {
       "title": "沉钝的温度",
@@ -2218,7 +2230,7 @@
       "excerpt": "昨夜做了梦，醒时出了一身汗。起先只觉胸口闷闷的，缓了好半天，才慢慢记起梦里的情形。那是一个大白天，光线平常，屋子也平常，没半点诡异的样子。不知怎的，突然在桌上发现了我爸的头颅。那是干缩的一具，但不是白骨。只见皮肤还裹着肌肉，有许多的胡茬，眼睛凹陷，像是睡着了，看着像风干了很久的模样。 我伸手拿起来，内心没有丝毫的害怕。心里想，父亲已经离开我们四年多了，原来他早已离世，内心一阵伤感。离开屋子出门，我把头骨拿在手里，心里想还是需要找一个袋…",
       "site_url": "https://www.xiangshitan.com/",
       "feed_url": "https://www.xiangshitan.com/feed.php",
-      "floor": 185
+      "floor": 186
     },
     {
       "title": "添加了giscus评论功能",
@@ -2230,7 +2242,7 @@
       "excerpt": "Update（2026年12月11日）：因Giscus上的GitHub给所有评论者发送回复邮件且无法设置，造成评论者不必要的麻烦，现无奈切换到Waline评论系统……",
       "site_url": "https://tumutanzi.com/",
       "feed_url": "https://tumutanzi.com/index.xml",
-      "floor": 186
+      "floor": 187
     },
     {
       "title": "从古墓到古城",
@@ -2242,7 +2254,7 @@
       "excerpt": "依计划来洛阳团建旅行。昨晚十一点多抵达洛阳，第一次踏上中原大地，足迹地图上又点亮了一个省份。 洛阳行的行程大致是：第一天上午参观洛阳古墓博物馆，下午在隋唐洛阳城自由 city walk；第二天去龙门石窟，第三天去老君山，第四天自由安排，晚上搭乘航班返回深圳。 今天天气晴朗，昼夜温差有点大。早上只有六七度，但看天气预报，中午能到 20 多度，于是我就穿了一件长袖针织衫打底，外面套一件羽绒马甲出门了。事实证明，到了中午还是有点热。 上午先…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 187
+      "floor": 188
     },
     {
       "title": "两万次「假外链」：一次菠菜流量注入的排查记录",
@@ -2254,7 +2266,7 @@
       "excerpt": "统计后台忽然冒出一堆棋牌、体育类域名，看着像外链，其实是机器在批量请求站内搜索地址，想把带关键词的页面喂给搜索引擎。这篇记录了怎么发现、怎么定性、怎么用一条 nginx 规则止住。",
       "site_url": "https://bluehe.cn/",
       "feed_url": "https://bluehe.cn/rss.xml",
-      "floor": 188
+      "floor": 189
     },
     {
       "title": "一买黄金就跌",
@@ -2266,7 +2278,7 @@
       "excerpt": "今年买了点增利宝，稍微比余额宝、余利宝收益高一点点。但这个月收益大幅度下降，都快赶上我上班工资了，今天决定&# […]",
       "site_url": "https://hjyl.org/",
       "feed_url": "https://hjyl.org/feed/",
-      "floor": 189
+      "floor": 190
     },
     {
       "title": "怎么又是这首歌",
@@ -2278,7 +2290,7 @@
       "excerpt": "Apple Music 不知道什么情况，最近总是反复给我推荐同样的歌，第一次听时感觉挺好，第二次觉得耐听，第三次就让我诧异，怎么还是这首歌。 我听歌的习惯是随便找一张歌单，然后一路播放下去，听没听过不重要，重点是有个响就行。可这几天我耳朵里反复回荡着两首歌，田震《风雨彩虹铿锵玫瑰》和苏芮《奉献》，这两首自然是好音乐，可对我已经造成深远影响，有时嘴里会莫名蹦出一句「风雨彩虹铿锵玫瑰~」，即便不哼歌，脑海里也是「我拿什么奉献给你，我的朋友…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 190
+      "floor": 191
     },
     {
       "title": "《26年11 月手账摘录》（2）",
@@ -2290,7 +2302,7 @@
       "excerpt": "1、简评最近几日看的动漫、电影、书籍。（26.11.25） ①《药屋少女的呢喃》第1季。日本的动漫文化能走向世界不是没原因的。对自身传统文化的挖...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 191
+      "floor": 192
     },
     {
       "title": "《食事札记》（8）",
@@ -2302,7 +2314,7 @@
       "excerpt": "1、今天的热干面也很好吃。（26.11.24） 今早继续煮热干面。 依旧是6:30闹铃，...",
       "site_url": "https://www.weiwenchao.com/",
       "feed_url": "https://www.weiwenchao.com/rss.xml",
-      "floor": 192
+      "floor": 193
     },
     {
       "title": "其实你的RSS订阅，可以放得显眼些",
@@ -2314,7 +2326,7 @@
       "excerpt": "最近在各种聚合订阅里看到很多有趣的文章，一番游览下来，对感兴趣博主的写作风格、语言、主题样式都会点击看一会，最后想找个订阅的地方确实没找到。 虽然说常见的rss订阅地址都知道，比如feed、rss.xml、atom等，但没法子有时候就是想有明显的图标或者地...",
       "site_url": "https://bluehe.cn/",
       "feed_url": "https://bluehe.cn/rss.xml",
-      "floor": 193
+      "floor": 194
     },
     {
       "title": "21st anniversary of pewae",
@@ -2326,7 +2338,7 @@
       "excerpt": "21st啊，这个词在学生时代做英语阅读理解的时候还蛮常见的。 不仅没拔管，VPS还续了3年费。 中年人的生活充斥着机械乏味。没有消息就是最好的消息。 表达的欲望越来越小。 一方面是年纪渐长，对于各种流行元素都越发不敏感。 ——就比如大连英博吧，10月份以后连我老婆都在讨论。但它们的球我一场都没看，包括最后一轮那个飘雪的下午，从我妈家回自己家的地铁上挤满了系着蓝色围巾全副武装奔赴梭鱼湾足球场的年轻人。我明明啥事都没有，但就是提不起打开电…",
       "site_url": "https://pewae.com/",
       "feed_url": "https://pewae.com/feed",
-      "floor": 194
+      "floor": 195
     },
     {
       "title": "变本加厉",
@@ -2338,7 +2350,7 @@
       "excerpt": "首先为半夜三更系统发送的各种邮件通知向影响到的诸位表示歉意，是在是不好意思。因为小女子能力是在是有限，导致出现 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 195
+      "floor": 196
     },
     {
       "title": "生理性学习",
@@ -2350,7 +2362,7 @@
       "excerpt": "今天读到平哥偶记的一篇文章《数学定义不要轻易改变》，他讲到了某本数学教材里对梯形的定义是「有一组对边平行的四边形」，并且特别强调「平行四边形是梯形的一种特殊情形」。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 196
+      "floor": 197
     },
     {
       "title": "冬日，活着",
@@ -2362,7 +2374,7 @@
       "excerpt": "周四，这段时间的节奏就像上了发条一样，一个字，冲。冲冲忙忙之中，消灭一件又一件事情。不知不觉，已到冬天。你看，街头银杏，黄的那么可爱，那么爽朗，够得上赏心悦目这四个字。上周去武汉，时隔多年，虽然只是在会场踏踏实实的学习了一天，但单就那熟悉的往返机场和酒店的高铁，便有了老友重逢的感觉，上次， 眉目之间， 满戴口罩。 昨天外出检查，高铁驰骋。窗外，冬日的四川大地，有蛰伏，有潜藏，有绿色，有新生，有力量。在一片苍茫之的远方，是那一户户的人家…",
       "site_url": "https://www.xiangshitan.com/",
       "feed_url": "https://www.xiangshitan.com/feed.php",
-      "floor": 197
+      "floor": 198
     },
     {
       "title": "洗衣机里的纸屑",
@@ -2374,7 +2386,7 @@
       "excerpt": "每隔一段时间，打开洗衣机时总能让我眼前一黑。 里面倒不是双马尾，是纸屑。这种情况是周而复始的，今天出现一次，我接下来的一两个月就会特别谨慎，洗衣服前着重检查裤兜有没有纸，可只要松懈片刻，就会像今天这样酿成大祸。 问题出在我会攒两三天衣服就洗一次，结果就会忘记里面的东西有没有掏出来。最严重的大概是三年前在青旅时，我打开洗衣机后发现了蓝牙耳机，报废后无法再使用，资产亏损几百块钱。 至于兜里为什么会有纸，因为我有鼻炎，身上是万万不能没有纸的…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 198
+      "floor": 199
     },
     {
       "title": "[果果作文]游广州长隆野生动物园",
@@ -2386,7 +2398,7 @@
       "excerpt": "秋假里，我去了广州玩，那儿有广州塔、海心桥、海沙岛……但我最爱的还是长隆野生动物园。 在动物园里，有软萌的兔子，凶猛的老虎，美丽的火烈鸟，巨大的犀鸟以及冷酷的猫头鹰……",
       "site_url": "https://www.mrhe.net/",
       "feed_url": "https://www.mrhe.net/index.xml",
-      "floor": 199
+      "floor": 200
     },
     {
       "title": "《人类简史》读后有感",
@@ -2398,7 +2410,7 @@
       "excerpt": "断断续续读完了《人类简史》，这本书讲的是人类作为智人这个物种的进化史。",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 200
+      "floor": 201
     },
     {
       "title": "无妄之灾",
@@ -2410,7 +2422,7 @@
       "excerpt": "昨天早上起床之后，习惯新的打开博客后台看了一眼，看到顶部那一条条一模一样的评论，瞬间就麻了。这是被爱心人士给扫 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 201
+      "floor": 202
     },
     {
       "title": "失败的博客",
@@ -2422,7 +2434,7 @@
       "excerpt": "前几天在 Hacker News 上有一个关于如何写博客的讨论。大多数人的观点是：你尽情写自己想写的东西，然后期待有人会喜欢。不过也有人认为这种态度最后一定会导致博客的失败：如果今天所写的文字没有考虑读者的感受，即便是未来的自己也可能无法理解，甚至感到枯燥。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 202
+      "floor": 203
     },
     {
       "title": "学生逃课和我去爬山",
@@ -2434,7 +2446,7 @@
       "excerpt": "图：从南峡山顶远眺北江 上周带了几个学生去爬山徒步。我以为像我这种老登的运动休闲方式，他们不一定喜欢。没想到年轻人说很愿意跟着我一起去。因为不知他们体能如何，于是我选择了市区附近一座小山：南峡，带他们去爬。到山顶可以看看夕阳和江景。我们一路爬山，一路聊天，没想到他们体力惊人，在我的带领下，沿着熟悉的路径，一路很轻松就爬到了山顶。我还担心他们脆皮大学生爬不上去呢。",
       "site_url": "https://tumutanzi.com/",
       "feed_url": "https://tumutanzi.com/index.xml",
-      "floor": 203
+      "floor": 204
     },
     {
       "title": "日常漫步 Vol.27 之漫步日常",
@@ -2446,7 +2458,7 @@
       "excerpt": "山山水水，郁郁葱葱。走走停停，晃晃悠悠。朝朝暮暮，平平淡淡。日常的漫步，漫步的日常。爬山，戏水，养鱼，看花，恍 […]",
       "site_url": "https://yayu.net/",
       "feed_url": "https://yayu.net/feed/",
-      "floor": 204
+      "floor": 205
     },
     {
       "title": "增添了喷血表情",
@@ -2458,7 +2470,7 @@
       "excerpt": "Twikoo表情插件自己制作至今，有一个缺憾是没有WP Alu表情包中最经典的喷血表情。也曾问过小十，他说：“暂时木有发现更多的，我也是从别人那里窃取的……” 今天灵……",
       "site_url": "https://synyan.cn/t/",
       "feed_url": "https://synyan.cn/t/feed",
-      "floor": 205
+      "floor": 206
     },
     {
       "title": "秋假",
@@ -2470,7 +2482,7 @@
       "excerpt": "儿子上周放秋假（可能跟 APEC 有关），连起来有 8 天，如果愿意周六请一天假，可以有 9 天。但因为我年假有限，而且 APEC 还要值班，所以只请了 3 天假。看了下去外地的机票价格，再考虑到已经在大 A 亏了六七十万，还是就在省内自驾玩玩吧。自从降温后，他就吵着要泡澡。所以计划是泡一次温泉，不泡温泉的时候也要住有浴缸的酒店。Day 1 从化娃他妈同时介",
       "site_url": "https://yipai.me/",
       "feed_url": "https://yipai.me/feed.xml",
-      "floor": 206
+      "floor": 207
     },
     {
       "title": "我的 macOS 配置指南（下）：软件篇",
@@ -2482,7 +2494,7 @@
       "excerpt": "自落笔 我的 macOS 配置指南（上）：系统篇 后，下篇我已列完大纲，但估计是完美主义作祟一直迟迟没有动笔。 按我最初的设想应该要详细介绍一下各个工具的配置情况，但我忽略了这件事的难度，写起来要么是万字长文，要么软件更新后方法不再适用。这是我把它想得太重，遂轻装上阵，放过自己，也放过软件，就列一下我经常用的 macOS 软件，聊聊心得。 输入与操作 Rime ：从高中以来我的输入法就是小鹤双拼，打字速度尚可，而到 macOS 上系统…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 207
+      "floor": 208
     },
     {
       "title": "黄仁勋闪电回归",
@@ -2494,7 +2506,7 @@
       "excerpt": "这辈子「有幸」目睹川普当政下的金融市场，四兆美元市值的公司居然可以一天上下波动到 30%，恐怕连巴菲特的下巴也要掉下来了。我看了一下，今天 NVDA 一家上涨的市值近一兆美元，创造了单日市值增量的记录——这个数字与台湾一整年的 GDP 持平！",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 208
+      "floor": 209
     },
     {
       "title": "适才相戏耳",
@@ -2506,7 +2518,7 @@
       "excerpt": "美国财政部长贝森特：「我说英伟达应该从外部找 CEO ，但黄仁勋现在就在外部。」 从 11 月 12 日老黄辞任到上周五，7 个交易日，英伟达累计跌了 30% 左右。现在老黄回归，涨回去 30% 多，很合理吧。 朋友说懂王是不是买了好多英伟达，我说有可能。朋友还说易中天是不是提前收到消息了，我说你亏得脑子瓦特了吧。 今天谁不合群谁尴尬，说的就是你，剩蛋老人——A➗ 打你噢。 纽约时报接下来发点黄仁勋的啥丑闻呢，继续发就证明你不是小丑报…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 209
+      "floor": 210
     },
     {
       "title": "意大利十三天（中）",
@@ -2518,7 +2530,7 @@
       "excerpt": "3.Ed io avrò cura di te 早晨 8点自然醒，在酒店吃早餐：水煮蛋、鹰嘴豆、培根、奶酪、芝士、苹果、小番茄和一杯咖啡。全是冷菜，水煮蛋也是凉的。在欧洲的作息非常健康，8点醒来、10 点睡觉，清淡饮食，风景宜人，日行万步，心情愉快。这就是医生口中适合病人调养身体的天堂。 今日行程是米兰大教堂、布拉雷画廊和运河集市。当我刚出地铁站就被巨大的、复杂的大教堂震撼到，忍不住小小「噢！」了一声。 米兰大教堂（意大利语Duomo…",
       "site_url": "https://www.javis.me/",
       "feed_url": "https://www.javis.me/feed/",
-      "floor": 210
+      "floor": 211
     },
     {
       "title": "两次售后，几番折腾",
@@ -2530,7 +2542,7 @@
       "excerpt": "石头扫地机器人的乌龙故障家里的石头P20 Max集尘功能失效了，垃圾无法从尘盒收集到集尘袋。问题持续了一段时间，直到11月10日晚上找售后，售后建议返厂维修。返厂维修需要拆机、寄送、处理、再寄回...",
       "site_url": "https://www.skyue.com/",
       "feed_url": "https://www.skyue.com/feed/",
-      "floor": 211
+      "floor": 212
     },
     {
       "title": "广州印象",
@@ -2542,7 +2554,7 @@
       "excerpt": "本来计划秋假去爬三清山的，因为他对安徽地区秋假期间免门票，不凑巧老婆出差去了，果果就嘀咕不想去爬山，随后找了找 3 小时以内车程的目的地，都没有合适的。",
       "site_url": "https://www.mrhe.net/",
       "feed_url": "https://www.mrhe.net/index.xml",
-      "floor": 212
+      "floor": 213
     },
     {
       "title": "年轻人的老登爱好",
@@ -2554,7 +2566,7 @@
       "excerpt": "写完 第一次观鸟 后，我本以为会收到很多人的夸赞，不说文字如何，至少也要称赞这是一个冷门爱好。夸的确是有朋友夸，但还有两位朋友给出一致的评价，一位说「除了没有退休之外，一切都越来越像退休生活了」，另一位更是不留情面：「以为自己关注了六旬老人。」 天可怜见，我才二十九岁，这是奔三的年纪不是奔六啊，怎么整得我好像能跟我父亲称兄道弟一样。学生时代老师评价我的作文老气横秋，像个老者，尽管这只是故作深沉；现在没太多人这么评价我的文字，反而说有活…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 213
+      "floor": 214
     },
     {
       "title": "每夫吐槽（122）",
@@ -2566,7 +2578,7 @@
       "excerpt": "上次来的日本客户清田是个胖子。他经常来中国，但第一次在这个季节来。 出于礼貌，在他桌上准备了应季的冬枣和菇茑（灯笼果）。这哥们之前从来没吃过脆枣，尝了一个之后就根本停不下来，一上午二斤枣干没了。 下班回酒店之后又特意出来买枣。发现枣很便宜之后打开了新世界的大门。对，这是个小中国通，自己去酒店楼下找市场买东西不在话下。 第二天带了一大包枣（目测5斤左右）给我们分享。还有柿子。挨个工位送。 送到我这，我连连摆手，我的意思是这俩玩意儿升糖太…",
       "site_url": "https://pewae.com/",
       "feed_url": "https://pewae.com/feed",
-      "floor": 214
+      "floor": 215
     },
     {
       "title": "湖南善后局是个什么局？",
@@ -2578,7 +2590,7 @@
       "excerpt": "清末湖南的新式学堂，钱大多出自一个叫善后局的机构。蔡和森在一师免费读书那几年，用的也是这笔钱。这个局从咸丰六年一直活到清朝灭亡前一年，管着一省的盐税和厘金。",
       "site_url": "https://lawtee.com/",
       "feed_url": "https://lawtee.com/index.xml",
-      "floor": 215
+      "floor": 216
     },
     {
       "title": "终结者",
@@ -2590,7 +2602,7 @@
       "excerpt": "起初，所有人认为那只不过是一场平平无奇的降雪，只有我意识到，一个时代快要终结了。这种末日求生类的文案，大家可能 […]",
       "site_url": "https://h4ck.org.cn/",
       "feed_url": "https://h4ck.org.cn/feed",
-      "floor": 216
+      "floor": 217
     },
     {
       "title": "《八仙！》你怎么看？",
@@ -2602,7 +2614,7 @@
       "excerpt": "《八仙！》你怎么看？",
       "site_url": "https://www.suiyan.cc/",
       "feed_url": "https://www.suiyan.cc/rss.xml",
-      "floor": 217
+      "floor": 218
     },
     {
       "title": "为了刷AI漫剧，我让AI帮我做了个自动上滑工具",
@@ -2614,7 +2626,7 @@
       "excerpt": "沉迷红果的免费AI漫剧，下班到家往那一躺就是刷刷刷。 麻烦的是插入的广告，不像正剧可设置播放完了自动划走，广告必须用手滑动一下才会跳过，不管有读秒的还是没读秒的。有时候手机放一边，广告就会一直循环播放，音效夸张的广告就甚烦。 从某小说群大佬处得到启发，就想着也整一个自动上滑广告的工具。强调一下啊： 不是避免和跳过广告，是等广告播放完了模拟人手划走 。 心里没底，不知道AI会整成什么样子，就先问了 Workbuddy 的 Hy4 fla…",
       "site_url": "https://lms.im",
       "feed_url": "https://lms.im/index.xml",
-      "floor": 218
+      "floor": 219
     },
     {
       "title": "因为音乐玩游戏",
@@ -2626,7 +2638,7 @@
       "excerpt": "上周我搞了一个红白机游戏音乐的竞猜，不过题目显然暴露了巨大的代沟。",
       "site_url": "https://immarcus.com/",
       "feed_url": "https://immarcus.com/blog/rss.xml",
-      "floor": 219
+      "floor": 220
     },
     {
       "title": "松声｜廿六年·十一月·祥龙谷",
@@ -2638,7 +2650,7 @@
       "excerpt": "祥龙谷祥龙谷坐落于河南平顶山舞钢市南部的杨庄乡，属于伏牛山余脉，是石漫滩国家森林公园的核心片区，也是国家4A级旅游景区、河南省科普教育基地。景区总面积29平方公里，主峰龙王撞海拔866米，相传山...",
       "site_url": "https://xyzbz.cn/",
       "feed_url": "https://xyzbz.cn/feed/",
-      "floor": 220
+      "floor": 221
     },
     {
       "title": "第一次观鸟",
@@ -2650,7 +2662,7 @@
       "excerpt": "飞鸟相与还 历经一个星期的等待，我在网上海淘的望远镜终于到货。最开始安装背带，看教程如何使用，调节对焦，在床上看我桌上的东西，这让人感到莫名新奇。 望远镜有什么用？通常看产品关键词就知道大概，比如户外徒步、看演唱会、观看球赛等等。尽管我偶尔徒步，这次却服务于另一个目的：观鸟。 我所购买的是某品牌 8×42 的双筒望远镜（8 是放大倍数，42 是前端镜片直径为 42mm），这个规格很关键：10 倍固然可以看得更清楚，但手一抖就晃，更大直…",
       "site_url": "https://liangmouyin.com/",
       "feed_url": "https://liangmouyin.com/index.xml",
-      "floor": 221
+      "floor": 222
     },
     {
       "title": "读者来信",
@@ -2662,7 +2674,7 @@
       "excerpt": "三年多来，我在 Memos 上发了 1000 多条记录。前不久群晖出事，原来的 Memos 也就停用了，随后换到了 FlareMo。迁移之后，原来的记录还在，发哔哔的习惯也没变，依旧每天写上几条，偶尔记点生活琐事，偶尔发几句牢骚。 这和大学时在 QQ 空间发说说、后来发微博没什么两样，都是一些只言片语。写的时候往往没想太多，看到什么记什么，遇到什么说什么。过段时间再回头看，才发现这些所谓的日常记录里，有不少其实只是当时的情绪出口。 最…",
       "site_url": "https://hux.ink",
       "feed_url": "https://hux.ink/index.xml",
-      "floor": 222
+      "floor": 223
     },
     {
       "title": "iPTV：把散落的电视直播源，收进自己的服务器",
@@ -2674,7 +2686,7 @@
       "excerpt": "前两篇把电视桌面换成了 Aerial，又把厂商预装的推荐和遥测用 CleanYourTV 停了一批。桌面清净了，内容还没解决：家里人要看直播，还是得打开一个直播软件，先跳过购物台，再在一堆重复频...",
       "site_url": "https://9sb.net/",
       "feed_url": "https://9sb.net/feed/",
-      "floor": 223
+      "floor": 224
     },
     {
       "title": "295、小雪",
@@ -2686,18 +2698,6 @@
       "excerpt": "null 寒风渐紧，云色低垂，天地在清冷与静默之间，轻轻落下冬日的第一笔。 太阳行至黄经240°，小雪——寒意渐深，雪意初萌，万物在收藏中沉静，在等待中蓄力。 虹藏不见，天气上升，地气下降，闭塞而成冬。雨水渐少，彩虹隐去，天空褪去秋日的明朗；天地间寒意渐盛，万物的生息也缓缓收敛。山野渐寂，枝头清瘦，北方或有雪花翩然而至，南方仍是细雨微寒。雪未必落下，冬却已在一日比一日清冷的风中，悄然深了几分。 天地以“小”为序，以“雪”为信。小雪之“…",
       "site_url": "https://1900.live",
       "feed_url": "https://1900.live/rss.xml",
-      "floor": 224
-    },
-    {
-      "title": "2026.11.22 博客阅读周荐 - Shuo-jen",
-      "author": "I'm Marcus",
-      "avatar": "https://icon.horse/icon/immarcus.com",
-      "link": "https://www.immarcus.com/blog/weekly-20261122",
-      "created": "2026-11-22 00:00:00",
-      "updated": "2026-11-22 00:00:00",
-      "excerpt": "你知道吗？上一周的周五（2026.11.13）其实是世界末日（不是被什么小邪教宣称，而是被最顶级的 Science 杂志宣布的哦）",
-      "site_url": "https://immarcus.com/",
-      "feed_url": "https://immarcus.com/blog/rss.xml",
       "floor": 225
     },
     {
@@ -7206,6 +7206,6 @@
     "active_num": 63,
     "error_num": 8,
     "article_num": 600,
-    "last_updated_time": "2026-12-11 23:48:57 UTC"
+    "last_updated_time": "2026-12-12 01:39:57 UTC"
   }
 }
