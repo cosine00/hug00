@@ -15,7 +15,12 @@
  * 窗口：从「构建当天」往前推 56 周（起点对齐周一），终点再加 6 天余量。
  * 首页固定 52×7 = 364 格、最后一格是访问当天，所以数据覆盖 364 天以上即可。
  *
- * 日期一律按字符串（iso 前 10 位）切，不用本地时区函数，免得在 UTC 机器上差一天。
+ * 日期口径：timeline.json 里的 iso 是 UTC（由 toISOString 产出），而时间线那边
+ * 显示、归档都按东八区（label / day 里手动 +8）。这里以前图省事直接切 iso 字符串，
+ * 结果 0~8 点发的哔哔会被算进前一天、时刻也早 8 小时（早上 7:30 发的那条在热力图上
+ * 成了昨晚 23:30）。所以统一先换算到东八区再切日期和时分。
+ * 换算用固定偏移 +08:00，不碰构建机时区：Vercel / Actions 都是 UTC，用本地时区
+ * 函数反而会在北京时间 0~8 点这段把「今天」算成昨天，窗口尾巴整体错一格。
  */
 
 import fs from 'node:fs';
@@ -46,10 +51,31 @@ function fromUtc(ms) {
   return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`;
 }
 
+/* 东八区固定偏移。站内所有「哪一天」的判断都以北京时间为准（时间线的
+   label / day 也是这么算的），所以这里不读系统时区。 */
+const TZ_OFFSET = 8 * 3600 * 1000;
+
+/** UTC 的 ISO8601（"2026-12-11T23:30:11"）→ 东八区的 { date, time }。
+ *  解析失败返回 null，交给调用方跳过，别写进空日期把索引搞乱。 */
+function localParts(isoStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/.exec(String(isoStr || ''));
+  if (!m) return null;
+  const d = new Date(
+    Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) + TZ_OFFSET
+  );
+  const p = (n) => String(n).padStart(2, '0');
+  return {
+    date: `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`,
+    time: `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`,
+  };
+}
+
 /* --------------------------------- 窗口 --------------------------------- */
 
-const now = new Date();
-const todayMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+/* 「今天」按北京时间取：构建机是 UTC 时，用 getFullYear()/getDate() 会在
+   北京时间 0~8 点这段拿到前一天，窗口整体前移一格。 */
+const todayStr = localParts(new Date().toISOString()).date;
+const todayMs = toUtc(todayStr);
 const dow = (new Date(todayMs).getUTCDay() + 6) % 7; // 0 = 周一 … 6 = 周日
 
 const startMs = todayMs - dow * DAY - 56 * 7 * DAY;
@@ -132,15 +158,17 @@ function readJson(file) {
 }
 
 // 1) 时间线六类（不含「发生」）
+//    iso 是 UTC，先落到东八区再取日期/时刻（见文件头「日期口径」）。
 const timeline = readJson('assets/timeline.json') || [];
 for (const item of timeline) {
   if (!KINDS.includes(item.kind)) continue;
-  const iso = String(item.iso || '');
+  const at = localParts(item.iso);
+  if (!at) continue;
   const isMemo = item.kind === 'memo';
   const meta = clip(item.meta || '', 40);
 
-  push(item.kind, iso.slice(0, 10), {
-    t: iso.slice(11, 16),
+  push(item.kind, at.date, {
+    t: at.time,
     n: clip(item.title || item.text || '', 60),
     u: item.url,
     // 哔哔弹窗要显示整段，其余给摘要即可

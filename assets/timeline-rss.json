@@ -1,6 +1,114 @@
 [
  {
   "kind": "rss",
+  "ts": 1797033600,
+  "iso": "2026-12-12T00:00:00",
+  "label": "12.12 08:00",
+  "day": "2026/12/12 08:00",
+  "title": "自由不能当饭吃",
+  "text": "这句话事实是没错。",
+  "meta": "I'm Marcus · immarcus.com",
+  "url": "https://www.immarcus.com/blog/freedom-vs-food",
+  "uid": "rss|https://www.immarcus.com/blog/freedom-vs-food"
+ },
+ {
+  "kind": "rss",
+  "ts": 1797032443,
+  "iso": "2026-12-11T23:40:43",
+  "label": "12.12 07:40",
+  "day": "2026/12/12 07:40",
+  "title": "Esuom",
+  "text": "我们继续打哑谜吧。 我身材比较娇小。嘿嘿，没想到吧。我的意思是，在现今一些流行时尚上来说，我大概会让一些女士有些羡慕吧。当然，这没有什么自豪的，萝卜青菜各有所爱嘛。 身材娇小如果不能让你获得更多的关注和利益，你也就不会想…",
+  "meta": "SEISAMUSE · www.seis-jun.xyz",
+  "url": "https://www.seis-jun.xyz/blog/2026-12-12-Esuom.html",
+  "uid": "rss|https://www.seis-jun.xyz/blog/2026-12-12-Esuom.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1797012761,
+  "iso": "2026-12-11T18:12:41",
+  "label": "12.12 02:12",
+  "day": "2026/12/12 02:12",
+  "title": "主题Neon",
+  "text": "快年末了，失踪人口、主题大师bigfa突然没征兆地给大家发了圣诞礼物——主题Neon。本来今年心满意足地用着改得面目全非的Dear主题打算一直到年末，这一来晚上不可……",
+  "meta": "竹炉山房 · synyan.cn/t",
+  "url": "https://synyan.cn/t/64609",
+  "uid": "rss|https://synyan.cn/t/64609"
+ },
+ {
+  "kind": "rss",
+  "ts": 1797001380,
+  "iso": "2026-12-11T15:03:00",
+  "label": "12.11 23:03",
+  "day": "2026/12/11 23:03",
+  "title": "在南湖逛了一圈，还挺舒服",
+  "text": "2026年11月29日，一如既然的周日，天气终于好起来了，出了太阳。之前都是花镜大赛的时候去看，这次跟黎同学一同前去。南湖它是南宁最大的免费开放公益性公园，周围大多数是企业和政府单位的办公场所，这里的跑道步道很完善，一圈…",
+  "meta": "云心怀鹤 · bluehe.cn",
+  "url": "https://bluehe.cn/archives/south-lake-park",
+  "uid": "rss|https://bluehe.cn/archives/south-lake-park"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796994000,
+  "iso": "2026-12-11T13:00:00",
+  "label": "12.11 21:00",
+  "day": "2026/12/11 21:00",
+  "title": "又到喜人的季节",
+  "text": "终于又到喜人的季节，我盼这一天很久了。这之前，我已经在 B 站上刷过不少切片，关于喜剧和喜人的，连带着酷腾的「王天放你寡淡」我都刷过几遍，我画地为牢啊马东。 上周我看到喜三的播出信息，正片在这周才放，当时只能看先导片，我…",
+  "meta": "梁三川 · liangmouyin.com",
+  "url": "https://liangmouyin.com/blog/new-season-of-xiren/",
+  "uid": "rss|https://liangmouyin.com/blog/new-season-of-xiren"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796990678,
+  "iso": "2026-12-11T12:04:38",
+  "label": "12.11 20:04",
+  "day": "2026/12/11 20:04",
+  "title": "读《白夜行》",
+  "text": "读《白夜行》",
+  "meta": "碎言 · www.suiyan.cc",
+  "url": "https://www.suiyan.cc/blog/20261211200438",
+  "uid": "rss|https://www.suiyan.cc/blog/20261211200438"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796983889,
+  "iso": "2026-12-11T10:11:29",
+  "label": "12.11 18:11",
+  "day": "2026/12/11 18:11",
+  "title": "杨升庵的桂湖",
+  "text": "“滚滚长江东逝水，浪花淘尽英雄。是非成败转头空。青山依旧在，几度夕阳红。” 这一阕《临江仙》，是明代四川唯一状元、成都新都人杨慎的传世之作，因在康熙年间被采作《三国志通俗演义》的开篇词而广为人知。看过三国演义电视剧的亲…",
+  "meta": "SEISAMUSE · www.seis-jun.xyz",
+  "url": "https://www.seis-jun.xyz/blog/2026-12-11-GuiHu-Park.html",
+  "uid": "rss|https://www.seis-jun.xyz/blog/2026-12-11-GuiHu-Park.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796983260,
+  "iso": "2026-12-11T10:01:00",
+  "label": "12.11 18:01",
+  "day": "2026/12/11 18:01",
+  "title": "《两件小事》",
+  "text": "1、近日小事 从 12 月 8 日开始，已有两天没写手账了，非是懒，而是找到更有趣的事，来打发时间了。这件事暂不提，先记录近日身边小事若干。 &...",
+  "meta": "魏文超's Blog · www.weiwenchao.com",
+  "url": "https://www.weiwenchao.com/3088.html",
+  "uid": "rss|https://www.weiwenchao.com/3088.html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796976000,
+  "iso": "2026-12-11T08:00:00",
+  "label": "12.11 16:00",
+  "day": "2026/12/11 16:00",
+  "title": "廉价的「对不起」",
+  "text": "把最近发生在身边的一件真事儿抽象出来聊聊，又是关于道歉的",
+  "meta": "So!azy · blog.solazy.me",
+  "url": "https://blog.solazy.me/20261211/",
+  "uid": "rss|https://blog.solazy.me/20261211"
+ },
+ {
+  "kind": "rss",
   "ts": 1796961958,
   "iso": "2026-12-11T04:05:58",
   "label": "12.11 12:05",
@@ -70,6 +178,30 @@
   "meta": "SEISAMUSE · www.seis-jun.xyz",
   "url": "https://www.seis-jun.xyz/blog/2026-12-11---..-.-..-.---.--.-...-..html",
   "uid": "rss|https://www.seis-jun.xyz/blog/2026-12-11---..-.-..-.---.--.-...-..html"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796918400,
+  "iso": "2026-12-10T16:00:00",
+  "label": "12.11 00:00",
+  "day": "2026/12/11 00:00",
+  "title": "过去师生关系是道德关系，如今是法律关系",
+  "text": "注意到山东民办高校烟台科技学院教师跟学生起冲突、互相掌掴这个新闻事件，最令人争议的是，冲突发生之后学校把这位老师开除了，这下炸锅了。虽然说老师首先扇了学生这个行为确实不对，但是只把老师开除而没有开除学生，这个处理方案网友…",
+  "meta": "土木坛子 · tumutanzi.com",
+  "url": "https://tumutanzi.com/archives/17667/",
+  "uid": "rss|https://tumutanzi.com/archives/17667"
+ },
+ {
+  "kind": "rss",
+  "ts": 1796914800,
+  "iso": "2026-12-10T15:00:00",
+  "label": "12.10 23:00",
+  "day": "2026/12/10 23:00",
+  "title": "别再推荐酸菜鱼了",
+  "text": "今天想聊聊去一个饭店吃饭的必经环节 —— 点菜",
+  "meta": "So!azy · blog.solazy.me",
+  "url": "https://blog.solazy.me/20261210/",
+  "uid": "rss|https://blog.solazy.me/20261210"
  },
  {
   "kind": "rss",
@@ -250,18 +382,6 @@
   "meta": "SEISAMUSE · www.seis-jun.xyz",
   "url": "https://www.seis-jun.xyz/blog/2026-12-10-Pmal-Teerts.html",
   "uid": "rss|https://www.seis-jun.xyz/blog/2026-12-10-Pmal-Teerts.html"
- },
- {
-  "kind": "rss",
-  "ts": 1796832000,
-  "iso": "2026-12-09T16:00:00",
-  "label": "12.10 00:00",
-  "day": "2026/12/10 00:00",
-  "title": "过去师生关系是道德关系，如今是法律关系",
-  "text": "注意到山东民办高校烟台科技学院教师跟学生起冲突、互相掌掴这个新闻事件，最令人争议的是，冲突发生之后学校把这位老师开除了，这下炸锅了。虽然说老师首先扇了学生这个行为确实不对，但是只把老师开除而没有开除学生，这个处理方案网友…",
-  "meta": "土木坛子 · tumutanzi.com",
-  "url": "https://tumutanzi.com/archives/17667/",
-  "uid": "rss|https://tumutanzi.com/archives/17667"
  },
  {
   "kind": "rss",
@@ -1074,7 +1194,7 @@
   "label": "12.05 14:28",
   "day": "2026/12/05 14:28",
   "title": "秋染蠡湖健步时",
-  "text": "单位两年没有搞健步行了，今年终于又来一次。选的日子不错，10月31日风和日丽。 早晨7点醒了，点了杯瑞幸继续睡...",
+  "text": "单位两年没有搞健步行了，今年终于又来一次。选的日子不错，10月31日风和日丽。 早晨7点醒了，点了杯瑞幸继续睡。7:30小哥送来，发觉来不及了，赶紧洗漱完毕，拿……",
   "meta": "旅行漫记 · synyan.cn",
   "url": "https://synyan.cn/119500/",
   "uid": "rss|https://synyan.cn/119500"
@@ -1134,7 +1254,7 @@
   "label": "12.04 21:39",
   "day": "2026/12/04 21:39",
   "title": "增添了哭泣、流汗、裂开、机智、旺柴、害羞表情",
-  "text": "暨增添了喷血表情后，一些微信中常用的表情也用AI+GIMP方法合成了。话说GIMP用多了也不觉得难用了，PS滚...",
+  "text": "暨增添了喷血表情后，一些微信中常用的表情也用AI+GIMP方法合成了。话说GIMP用多了也不觉得难用了，PS滚粗。 2026/12/5 根据小十要求增加害羞表情。",
   "meta": "竹炉山房 · synyan.cn/t",
   "url": "https://synyan.cn/t/64454",
   "uid": "rss|https://synyan.cn/t/64454"
@@ -1194,7 +1314,7 @@
   "label": "12.04 17:40",
   "day": "2026/12/04 17:40",
   "title": "体育公园体育场",
-  "text": "10月17日周六，无比繁忙的一天。 早上被ld拖起，硬要我去体育公园体育场陪娃踢球，话说前两天她不是明明说好了...",
+  "text": "10月17日周六，无比繁忙的一天。 早上被ld拖起，硬要我去体育公园体育场陪娃踢球，话说前两天她不是明明说好了让两个热情满满的〇〇后小伙同事小陈和小王陪玩的……",
   "meta": "旅行漫记 · synyan.cn",
   "url": "https://synyan.cn/119437/",
   "uid": "rss|https://synyan.cn/119437"
@@ -1585,18 +1705,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1796133600,
-  "iso": "2026-12-01T14:00:00",
-  "label": "12.01 22:00",
-  "day": "2026/12/01 22:00",
-  "title": "清者无法自清",
-  "text": "清者无法自清，也没必要自证",
-  "meta": "So!azy · blog.solazy.me",
-  "url": "https://blog.solazy.me/20261201/",
-  "uid": "rss|https://blog.solazy.me/20261201"
- },
- {
-  "kind": "rss",
   "ts": 1796130000,
   "iso": "2026-12-01T13:00:00",
   "label": "12.01 21:00",
@@ -1729,18 +1837,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1796050800,
-  "iso": "2026-11-30T15:00:00",
-  "label": "11.30 23:00",
-  "day": "2026/11/30 23:00",
-  "title": "用错地方的小聪明",
-  "text": "能力有限从来不是原罪，真正让人受不了的，是明明没看懂牌局，却总忍不住想打出一张自以为惊艳的怪牌。",
-  "meta": "So!azy · blog.solazy.me",
-  "url": "https://blog.solazy.me/20261130/",
-  "uid": "rss|https://blog.solazy.me/20261130"
- },
- {
-  "kind": "rss",
   "ts": 1796043600,
   "iso": "2026-11-30T13:00:00",
   "label": "11.30 21:00",
@@ -1758,7 +1854,7 @@
   "label": "11.30 11:41",
   "day": "2026/11/30 11:41",
   "title": "经历了三波shockwave",
-  "text": "暨娃肺炎住院，妈周六挂水后，周日ld也中大招发烧，捅喉咙检测后发现竟然不是肺炎链球菌而是甲流？？？ 搞笑的是婆...",
+  "text": "暨娃肺炎住院，妈周六挂水后，周日ld也中大招发烧，捅喉咙检测后发现竟然不是肺炎链球菌而是甲流？？？ 搞笑的是婆媳在同一个医院碰到了一个去挂水一个去捅喉咙……",
   "meta": "竹炉山房 · synyan.cn/t",
   "url": "https://synyan.cn/t/64439",
   "uid": "rss|https://synyan.cn/t/64439"
@@ -1878,7 +1974,7 @@
   "label": "11.29 17:01",
   "day": "2026/11/29 17:01",
   "title": "霞客故居霞客行",
-  "text": "十五年前曾与母亲开车去江阴市徐霞客镇参观游圣徐霞客故居。时光荏苒，10月6日带家人重游霞客镇。 这么多年过去，...",
+  "text": "十五年前曾与母亲开车去江阴市徐霞客镇参观游圣徐霞客故居。时光荏苒，10月6日带家人重游霞客镇。 这么多年过去，乡下的旅游业也发展到了新阶段，再也不是那个适……",
   "meta": "旅行漫记 · synyan.cn",
   "url": "https://synyan.cn/119296/",
   "uid": "rss|https://synyan.cn/119296"
@@ -1906,30 +2002,6 @@
   "meta": "SEISAMUSE · www.seis-jun.xyz",
   "url": "https://www.seis-jun.xyz/blog/2026-11-29-better-call-saul-s02e10.html",
   "uid": "rss|https://www.seis-jun.xyz/blog/2026-11-29-better-call-saul-s02e10.html"
- },
- {
-  "kind": "rss",
-  "ts": 1795926292,
-  "iso": "2026-11-29T04:24:52",
-  "label": "11.29 12:24",
-  "day": "2026/11/29 12:24",
-  "title": "风骚律师s02e09",
-  "text": "这一集两位主角都在刀尖上舔血，悬崖上跳舞，真是看着让人捏一把汗。 Mike大爷果然是把Hector手下货车打劫了。用的是上一集和孙女一起做的水管钉子拦车钉啊，当然孙女并不知道，只高兴地参与了个开头。 Mike大爷把自己包…",
-  "meta": "SEISAMUSE · www.seis-jun.xyz",
-  "url": "https://www.seis-jun.xyz/blog/2026-11-29-better-call-saul-s02e09.html",
-  "uid": "rss|https://www.seis-jun.xyz/blog/2026-11-29-better-call-saul-s02e09.html"
- },
- {
-  "kind": "rss",
-  "ts": 1795920136,
-  "iso": "2026-11-29T02:42:16",
-  "label": "11.29 10:42",
-  "day": "2026/11/29 10:42",
-  "title": "永不当爹",
-  "text": "“不好了，林师傅。。。”王小二急匆匆来到茶铺，向躺椅上的林算报告道，“林师傅，你家徒弟李野要跟张家婆子打起来了。你快去看看啊。” “小二，快带我去。”林算睁开双眼，收起折扇，严肃起来。 来到街上，只见李野怒睁圆眼，冲着张…",
-  "meta": "SEISAMUSE · www.seis-jun.xyz",
-  "url": "https://www.seis-jun.xyz/blog/2026-11-29-never-play-Dad.html",
-  "uid": "rss|https://www.seis-jun.xyz/blog/2026-11-29-never-play-Dad.html"
  },
  {
   "kind": "rss",
@@ -1974,7 +2046,7 @@
   "label": "11.28 23:01",
   "day": "2026/11/28 23:01",
   "title": "有点厉害",
-  "text": "昨晚陪夜，临床小女孩每五分钟憋气，溺水状，特吓人，搞得一宿没睡好。一大早ld来换班，如获大赦，开车回家，想补个...",
+  "text": "昨晚陪夜，临床小女孩每五分钟憋气，溺水状，特吓人，搞得一宿没睡好。一大早ld来换班，如获大赦，开车回家，想补个觉。洗完澡，刚坐下喝口粥，妈就打电话来说病……",
   "meta": "竹炉山房 · synyan.cn/t",
   "url": "https://synyan.cn/t/64429",
   "uid": "rss|https://synyan.cn/t/64429"
@@ -2070,7 +2142,7 @@
   "label": "11.27 22:48",
   "day": "2026/11/27 22:48",
   "title": "又是个不眠夜",
-  "text": "娃肺炎住院已经三天了，由于工作太忙，家里这次放了我一马，让我在家安度了两晚。周末了，肯定要换班，于是我来了。 ...",
+  "text": "娃肺炎住院已经三天了，由于工作太忙，家里这次放了我一马，让我在家安度了两晚。周末了，肯定要换班，于是我来了。 儿童医院病房十点关灯，外面呼吸机、叫床机……",
   "meta": "竹炉山房 · synyan.cn/t",
   "url": "https://synyan.cn/t/64421",
   "uid": "rss|https://synyan.cn/t/64421"
@@ -2394,7 +2466,7 @@
   "label": "11.24 22:40",
   "day": "2026/11/24 22:40",
   "title": "增添了喷血表情",
-  "text": "Twikoo表情插件自己制作至今，有一个缺憾是没有WP Alu表情包中最经典的喷血表情。也曾问过小十，他说：“...",
+  "text": "Twikoo表情插件自己制作至今，有一个缺憾是没有WP Alu表情包中最经典的喷血表情。也曾问过小十，他说：“暂时木有发现更多的，我也是从别人那里窃取的……” 今天灵……",
   "meta": "竹炉山房 · synyan.cn/t",
   "url": "https://synyan.cn/t/64406",
   "uid": "rss|https://synyan.cn/t/64406"
@@ -2485,18 +2557,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795441432,
-  "iso": "2026-11-23T13:43:52",
-  "label": "11.23 21:43",
-  "day": "2026/11/23 21:43",
-  "title": "鸡一天",
-  "text": "ld套牢ＸＸ智能几个月了。周五听我的怂恿买了三手，说回点小血。早盘差点割在最低点，好在咬牙坚持住，尾盘赚了10...",
-  "meta": "竹炉山房 · synyan.cn/t",
-  "url": "https://synyan.cn/t/64403",
-  "uid": "rss|https://synyan.cn/t/64403"
- },
- {
-  "kind": "rss",
   "ts": 1795438800,
   "iso": "2026-11-23T13:00:00",
   "label": "11.23 21:00",
@@ -2530,18 +2590,6 @@
   "meta": "老T博客 · lawtee.com",
   "url": "https://lawtee.com/article/hunan-shanhouju/",
   "uid": "rss|https://lawtee.com/article/hunan-shanhouju"
- },
- {
-  "kind": "rss",
-  "ts": 1795422540,
-  "iso": "2026-11-23T08:29:00",
-  "label": "11.23 16:29",
-  "day": "2026/11/23 16:29",
-  "title": "《冬日杂思》（1)",
-  "text": "1、 《小菜园》 昨天，刘鹏给我发来一段46秒的视频。 视频里，他向我展示了一小块菜园。...",
-  "meta": "魏文超's Blog · www.weiwenchao.com",
-  "url": "https://www.weiwenchao.com/3034.html",
-  "uid": "rss|https://www.weiwenchao.com/3034.html"
  },
  {
   "kind": "rss",
@@ -2653,30 +2701,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1795305600,
-  "iso": "2026-11-22T00:00:00",
-  "label": "11.22 08:00",
-  "day": "2026/11/22 08:00",
-  "title": "2026.11.22 博客阅读周荐 - Shuo-jen",
-  "text": "你知道吗？上一周的周五（2026.11.13）其实是世界末日（不是被什么小邪教宣称，而是被最顶级的 Science 杂志宣布的哦）",
-  "meta": "I'm Marcus · immarcus.com",
-  "url": "https://www.immarcus.com/blog/weekly-20261122",
-  "uid": "rss|https://www.immarcus.com/blog/weekly-20261122"
- },
- {
-  "kind": "rss",
-  "ts": 1795266000,
-  "iso": "2026-11-21T13:00:00",
-  "label": "11.21 21:00",
-  "day": "2026/11/21 21:00",
-  "title": "使用 RSS 阅读器的九个心得",
-  "text": "1、 同时使用两个 RSS 阅读器 。以我为例， NetNewsWire 订阅偏严肃性内容，个人博客、科技周刊、YouTube 长视频，大多载体比较长，属于需要花时间来阅读的。 2、 Folo 订阅微博、Twitter…",
-  "meta": "梁三川 · liangmouyin.com",
-  "url": "https://liangmouyin.com/blog/rss-reader-tips/",
-  "uid": "rss|https://liangmouyin.com/blog/rss-reader-tips"
- },
- {
-  "kind": "rss",
   "ts": 1795264798,
   "iso": "2026-11-21T12:39:58",
   "label": "11.21 20:39",
@@ -2706,7 +2730,7 @@
   "label": "11.20 22:14",
   "day": "2026/11/20 22:14",
   "title": "太华山新四军馆",
-  "text": "10月4日，常州小舅舅再次组织大家庭去宜兴太华镇参观太华山新四军和苏南抗日根据地纪念馆。 说来我们家组团参观红...",
+  "text": "10月4日，常州小舅舅再次组织大家庭去宜兴太华镇参观太华山新四军和苏南抗日根据地纪念馆。 说来我们家组团参观红色基地已很有年头，这大约是拜外公外婆曾是江南……",
   "meta": "旅行漫记 · synyan.cn",
   "url": "https://synyan.cn/119122/",
   "uid": "rss|https://synyan.cn/119122"
@@ -3018,7 +3042,7 @@
   "label": "11.15 00:14",
   "day": "2026/11/15 00:14",
   "title": "一大会址新天地",
-  "text": "逛完尼康和富士，想着去星光器材城摸摸奥之心最新的PEN，一路向南，走到一半走不动了。看到路边有“淮海红色街区”...",
+  "text": "逛完尼康和富士，想着去星光器材城摸摸奥之心最新的PEN，一路向南，走到一半走不动了。看到路边有“淮海红色街区”的字雕，瞅了一眼地图，一大会址和新天地就在不……",
   "meta": "旅行漫记 · synyan.cn",
   "url": "https://synyan.cn/118988/",
   "uid": "rss|https://synyan.cn/118988"
@@ -3126,7 +3150,7 @@
   "label": "11.13 10:58",
   "day": "2026/11/13 10:58",
   "title": "淮海路上寻镜处",
-  "text": "结束了大半天的上博美洲展参观，距离火车发车还早得很，便带着相机冒着寒风走一公里，去找淮海中路尼康旗舰店耍一下新...",
+  "text": "结束了大半天的上博美洲展参观，距离火车发车还早得很，便带着相机冒着寒风走一公里，去找淮海中路尼康旗舰店耍一下新的机镜。 话说很久没拿着大块头相机到上海……",
   "meta": "旅行漫记 · synyan.cn",
   "url": "https://synyan.cn/118934/",
   "uid": "rss|https://synyan.cn/118934"
@@ -3454,18 +3478,6 @@
   "meta": "Moreality's Blog · blog.roccoshi.top",
   "url": "https://moreality.net/posts/27347/",
   "uid": "rss|https://moreality.net/posts/27347"
- },
- {
-  "kind": "rss",
-  "ts": 1793668080,
-  "iso": "2026-11-03T01:08:00",
-  "label": "11.03 09:08",
-  "day": "2026/11/03 09:08",
-  "title": "是我们在使用AI，还是AI驯化了我们？",
-  "text": "是我们在使用 AI，还是 AI 驯化了我们？",
-  "meta": "碎言 · www.suiyan.cc",
-  "url": "https://www.suiyan.cc/blog/20261103090800",
-  "uid": "rss|https://www.suiyan.cc/blog/20261103090800"
  },
  {
   "kind": "rss",
@@ -4069,18 +4081,6 @@
  },
  {
   "kind": "rss",
-  "ts": 1792512960,
-  "iso": "2026-10-20T16:16:00",
-  "label": "10.21 00:16",
-  "day": "2026/10/21 00:16",
-  "title": "AI把我的想法，变成了看得见的东西",
-  "text": "熟悉的网友都知道，Pigeon的作者不更新，升级到PHP 8.0之后影响更大，主题以及插件很多功能都用不了，去年我只能换了一个其他主题过渡，可以用但是不满意。到如今，没想到AI发展速度那么快，有想法没能力的我，这就是把想…",
-  "meta": "云心怀鹤 · bluehe.cn",
-  "url": "https://bluehe.cn/archives/website-optimization",
-  "uid": "rss|https://bluehe.cn/archives/website-optimization"
- },
- {
-  "kind": "rss",
   "ts": 1792509184,
   "iso": "2026-10-20T15:13:04",
   "label": "10.20 23:13",
@@ -4206,7 +4206,7 @@
   "label": "10.17 18:35",
   "day": "2026/10/17 18:35",
   "title": "上博美洲文明展",
-  "text": "上博暨2024年办了《金字塔之巅：古埃及文明大展》后，今年暑期又联合墨西哥和秘鲁相关国家机构，推出了《世界树之...",
+  "text": "上博暨2024年办了《金字塔之巅：古埃及文明大展》后，今年暑期又联合墨西哥和秘鲁相关国家机构，推出了《世界树之巅：美洲文明展》，也是两年来第二个重量级大展……",
   "meta": "旅行漫记 · synyan.cn",
   "url": "https://synyan.cn/118102/",
   "uid": "rss|https://synyan.cn/118102"
@@ -4302,7 +4302,7 @@
   "label": "10.13 23:35",
   "day": "2026/10/13 23:35",
   "title": "国庆胶片影崇安",
-  "text": "国庆假期，手痒买了三卷新出的国产乐凯C400彩卷，装进Contax TVS，在崇安区随影了几处，并记流水账二篇...",
+  "text": "国庆假期，手痒买了三卷新出的国产乐凯C400彩卷，装进Contax TVS，在崇安区随影了几处，并记流水账二篇。 10月2日 开车去凤凰城谷田牛·朝鲜族烤肉招待ld闺蜜，路……",
   "meta": "旅行漫记 · synyan.cn",
   "url": "https://synyan.cn/117793/",
   "uid": "rss|https://synyan.cn/117793"
@@ -4362,7 +4362,7 @@
   "label": "10.11 09:32",
   "day": "2026/10/11 09:32",
   "title": "谢埭荡荷塘寻鲜",
-  "text": "9月27日，中秋节小长假最后一日，天气阴沉。 本来想着今天可能要下大雨就不出去了，但ld说这不还没下么，嚷着去...",
+  "text": "9月27日，中秋节小长假最后一日，天气阴沉。 本来想着今天可能要下大雨就不出去了，但ld说这不还没下么，嚷着去锡山区谢埭荡村的咖啡店打卡。那就出发。 开了48……",
   "meta": "旅行漫记 · synyan.cn",
   "url": "https://synyan.cn/117720/",
   "uid": "rss|https://synyan.cn/117720"
